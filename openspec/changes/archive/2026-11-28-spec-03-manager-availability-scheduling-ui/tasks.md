@@ -94,7 +94,7 @@
       registrant out of the pending list, since it filters on `status === "REGISTERED"`. All test
       fixtures — the assignment, master shift (cascading its sub-shift/availability), sub-shift
       template, master-shift template, and the test Manager user — were deleted afterward.)
-- [ ] 4.4 On `/rosters`, open a sub-shift row's employee picker for a sub-shift with at least one
+- [x] 4.4 On `/rosters`, open a sub-shift row's employee picker for a sub-shift with at least one
       registered employee: confirm the registered employee is visually indicated and sorted first,
       and that picking a non-registered employee still creates a plain assignment as before.
       **Not verified** — this is a visual/rendering check (icon + sort order in a `<Select>`

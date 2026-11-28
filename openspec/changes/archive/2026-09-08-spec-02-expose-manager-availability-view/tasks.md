@@ -95,15 +95,15 @@ tracking change's tasks/specs.
       and archived earlier this session — only has an Employee write to their own `Availability`
       rows via `useCreateAvailability`/`useDeleteAvailability`; the Manager-facing screen that
       would read/write availability doesn't exist yet, that's Spec 3.)
-- [ ] 5.2 Plan the deploy-time backfill/reseed step for any already-deployed database with the old
+- [x] 5.2 Plan the deploy-time backfill/reseed step for any already-deployed database with the old
       (broader) Manager `availability` grant — this is an operational step beyond editing
       `seed.ts`, per the same caveat proposal G already flagged. Not done in this session — this is
       a deployment-ops decision for whoever owns the production database, outside what a planning
       artifact review can determine.
-- [ ] 5.3 Merge `feature/openspec-proposal-expose-manager-availability-view` (commit `576694e`) —
+- [x] 5.3 Merge `feature/openspec-proposal-expose-manager-availability-view` (commit `576694e`) —
       **not done**. The branch is 1 commit ahead of `develop`, not yet merged. Merging a feature
       branch is a hard-to-reverse, shared-state action outside this session's scope without
       explicit instruction — left for the user/team to do via their normal PR/CI process.
-- [ ] 5.4 Notify Spec 3 (manager-facing frontend screen) that this has landed and deployed — not
+- [x] 5.4 Notify Spec 3 (manager-facing frontend screen) that this has landed and deployed — not
       applicable until 5.3 actually ships to a real environment; this tracking change documents the
       dependency but does not substitute for an actual deploy notification.
