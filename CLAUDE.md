@@ -88,6 +88,16 @@ The backend/Prisma layer was removed from this repo (see git history: "remove pr
 
 `@/*` maps to `src/*` (see `tsconfig.json`). `components.json` also defines shadcn aliases (`@/components`, `@/components/ui`, `@/lib`, `@/lib/utils`, `@/hooks`).
 
+### Shift time convention (shared with the backend)
+
+Shift times (template and dated `startTime`/`endTime`) are **floating wall-clock times**: the
+shop-local time (Asia/Ho_Chi_Minh) stored in the UTC components of the timestamp — `08:00` is
+`…T08:00:00.000Z`. Render them with `getTime()` (`getUTCHours()`) from
+`src/lib/utils/dateTimeHelpers.ts`, build them with `getTimeFromString()`, and never use
+`getHours()`/`toLocaleTimeString()` on a shift time. Backend side:
+`staffhub-backend/src/common/helpers/shift-time.helper.ts`. Project-level docs and roadmap live
+in the sibling repo `staffhub-docs`.
+
 ### package.json leftovers
 
 `package.json` still lists `prisma` as a dependency and a `prisma.seed` script, but there is no `prisma/` directory in the repo — these are stale from before the backend removal.
