@@ -120,27 +120,50 @@ export default function SubShiftTemplateForm({
             )}
           />
         </div>
-        <FormField
-          control={form.control}
-          name="maxAssignments"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Max assignments</FormLabel>
-              <FormControl>
-                <Input
-                  type="number"
-                  min={1}
-                  {...field}
-                  value={field.value ?? ""}
-                  onChange={(e) =>
-                    field.onChange(e.target.value ? Number(e.target.value) : undefined)
-                  }
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="flex flex-row gap-4">
+          <FormField
+            control={form.control}
+            name="requiredHeadcount"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel>Định mức (tối thiểu)</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    min={1}
+                    placeholder="Không đặt"
+                    value={field.value ?? ""}
+                    onChange={(e) =>
+                      field.onChange(e.target.value ? Number(e.target.value) : null)
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxAssignments"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel>Tối đa (tuỳ chọn)</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    min={1}
+                    placeholder="Không giới hạn"
+                    value={field.value ?? ""}
+                    onChange={(e) =>
+                      field.onChange(e.target.value ? Number(e.target.value) : undefined)
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
         <FormField
           control={form.control}
           name="note"

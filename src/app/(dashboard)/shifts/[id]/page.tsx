@@ -79,6 +79,7 @@ export default function ShiftTemplateDetailPage() {
           startTime: source.startTime,
           endTime: source.endTime,
           maxAssignments: source.maxAssignments,
+          requiredHeadcount: source.requiredHeadcount,
           sortOrder: source.sortOrder,
           status: source.status,
           note: source.note,
@@ -101,7 +102,7 @@ export default function ShiftTemplateDetailPage() {
 
   if (isLoading) {
     return (
-      <RequireAbility action="read" subject="Shift">
+      <RequireAbility action="update" subject="master-shift-templates">
         <p className="text-muted-foreground">Loading...</p>
       </RequireAbility>
     );
@@ -109,7 +110,7 @@ export default function ShiftTemplateDetailPage() {
 
   if (!template) {
     return (
-      <RequireAbility action="read" subject="Shift">
+      <RequireAbility action="update" subject="master-shift-templates">
         <div className="flex flex-col gap-4">
           <Button variant="ghost" className="w-fit gap-1 px-2" asChild>
             <Link href="/shifts">
@@ -124,7 +125,7 @@ export default function ShiftTemplateDetailPage() {
   }
 
   return (
-    <RequireAbility action="read" subject="Shift">
+    <RequireAbility action="update" subject="master-shift-templates">
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4">
         <Button variant="ghost" className="w-fit gap-1 px-2" asChild>

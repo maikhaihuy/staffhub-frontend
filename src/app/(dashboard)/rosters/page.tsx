@@ -50,7 +50,7 @@ export default function CalendarsPage() {
   // no branches available
   if (!isFetchingBranches && (!branches || branches.length === 0)) {
     return (
-      <RequireAbility action="read" subject="Roster">
+      <RequireAbility action="update" subject="master-shifts">
         <div className="rounded-lg border border-border bg-card p-8 text-center">
           <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-medium text-foreground mb-2">
@@ -65,7 +65,7 @@ export default function CalendarsPage() {
   }
 
   return (
-    <RequireAbility action="read" subject="Roster">
+    <RequireAbility action="update" subject="master-shifts">
       {isFetchingBranches || !branches ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />

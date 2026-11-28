@@ -13,7 +13,14 @@ const subShiftTemplateBaseSchema = z.object({
   type: z.enum(SUB_SHIFT_TEMPLATE_TYPE),
   startTime: z.string().min(1, "Start time is required"),
   endTime: z.string().min(1, "End time is required"),
-  maxAssignments: z.number().positive().optional(),
+  maxAssignments: z.number().positive().nullable().optional(),
+  // Minimum headcount (định mức); maxAssignments stays the ceiling. null clears it.
+  requiredHeadcount: z
+    .number()
+    .int("Phải là số nguyên")
+    .min(1, "Ít nhất 1")
+    .nullable()
+    .optional(),
   sortOrder: z.number().optional(),
   status: z.enum(SHIFT_STATUS).optional(),
   note: z.string().optional(),
@@ -22,10 +29,18 @@ const subShiftTemplateBaseSchema = z.object({
 // .refine() doesn't compose with .partial() on the same schema, so the
 // end-after-start check lives only on the form/create schema; the update
 // schema stays a plain partial (a patch may not include both fields).
-export const subShiftTemplateFormSchema = subShiftTemplateBaseSchema.refine(
-  (data) => !data.startTime || !data.endTime || data.endTime > data.startTime,
-  { message: "End time must be after start time", path: ["endTime"] }
-);
+export const subShiftTemplateFormSchema = subShiftTemplateBaseSchema
+  .refine(
+    (data) => !data.startTime || !data.endTime || data.endTime > data.startTime,
+    { message: "End time must be after start time", path: ["endTime"] }
+  )
+  .refine(
+    (data) =>
+      data.requiredHeadcount == null ||
+      data.maxAssignments == null ||
+      data.requiredHeadcount <= data.maxAssignments,
+    { message: "Định mức không được lớn hơn số tối đa", path: ["requiredHeadcount"] }
+  );
 
 export const createSubShiftTemplateSchema = subShiftTemplateFormSchema;
 

@@ -61,6 +61,7 @@ const emptyFormValues = (
   startTime: "",
   endTime: "",
   maxAssignments: undefined,
+  requiredHeadcount: null,
   note: "",
 });
 
@@ -296,6 +297,9 @@ function SubShiftTemplateCard({
         </div>
         <span className="text-sm text-muted-foreground">
           {taskTemplates.length} {taskTemplates.length === 1 ? "task" : "tasks"}
+          {subShiftTemplate.requiredHeadcount
+            ? ` · Định mức ${subShiftTemplate.requiredHeadcount}`
+            : ""}
           {subShiftTemplate.maxAssignments ? ` · max ${subShiftTemplate.maxAssignments}` : ""}
         </span>
       </CardContent>

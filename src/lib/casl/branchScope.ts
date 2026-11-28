@@ -1,0 +1,32 @@
+import { AppAbility } from "./ability";
+
+/**
+ * Which branch ids the user may `action` on `subject`, read from the raw CASL
+ * rules. Returns `null` when some rule is unconditioned (e.g. Admin's
+ * manage/all) - i.e. every branch.
+ *
+ * Needed because `/me/abilities` sends Prisma-style conditions
+ * (`{ branchId: { in: [1, 2] } }`), which a Mongo ability can't evaluate
+ * (`in` vs `$in`), so `ability.can(action, subject(type, row))` is not
+ * reliable client-side. The backend still enforces the real scope.
+ */
+export function allowedBranchIds(
+  ability: AppAbility,
+  action: string,
+  subject: string
+): number[] | null {
+  const ids = new Set<number>();
+  for (const rule of ability.rulesFor(action, subject)) {
+    if (rule.inverted) continue;
+    const conditions = rule.conditions as Record<string, unknown> | undefined;
+    if (!conditions || Object.keys(conditions).length === 0) return null;
+    const branchId = conditions.branchId;
+    if (typeof branchId === "number") ids.add(branchId);
+    else if (branchId && typeof branchId === "object") {
+      const list = (branchId as { in?: unknown; $in?: unknown }).in ??
+        (branchId as { $in?: unknown }).$in;
+      if (Array.isArray(list)) list.forEach((id) => typeof id === "number" && ids.add(id));
+    }
+  }
+  return [...ids];
+}

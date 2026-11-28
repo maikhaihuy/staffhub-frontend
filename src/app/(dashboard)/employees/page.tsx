@@ -10,6 +10,12 @@ import { useDeleteEmployee } from "@/features/employee/hooks/useEmployeeMutation
 import { ColumnConfig } from "@/components/shared/generic-table";
 import { Pen, PlusCircle, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
+
+// Left on or before today (compared as calendar days, not instants).
+const isTerminated = (employee: Employee) =>
+  !!employee.terminationDate &&
+  employee.terminationDate.slice(0, 10) <= toDateOnlyString(new Date());
 
 export default function EmployeePage() {
   const deleteMutation = useDeleteEmployee();
@@ -20,6 +26,12 @@ export default function EmployeePage() {
         key: "fullName",
         label: "Name",
         className: "w-2/8 font-medium",
+        render: (employee) => (
+          <div className="flex items-center gap-2">
+            <span>{employee.fullName}</span>
+            {isTerminated(employee) && <Badge variant="secondary">Đã nghỉ</Badge>}
+          </div>
+        ),
       },
       {
         key: "phoneNumber",

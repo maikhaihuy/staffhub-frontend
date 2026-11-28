@@ -44,7 +44,14 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
   // Reset form when employeeData changes (for edit)
   useEffect(() => {
     if (employee) {
-      form.reset(employee);
+      form.reset({
+        ...employee,
+        // <input type="date"> wants YYYY-MM-DD; a @db.Date is UTC midnight,
+        // so the first 10 chars are the calendar day.
+        terminationDate: employee.terminationDate
+          ? employee.terminationDate.slice(0, 10)
+          : null,
+      });
     } else {
       form.reset({
         fullName: "",
@@ -68,6 +75,8 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
       ...data,
       fullName: data.fullName.trim(),
       phoneNumber: data.phoneNumber.replace(/[^0-9+()-\s]/g, "").trim(),
+      // Edit: empty clears it (null). Create: empty is simply omitted.
+      terminationDate: data.terminationDate || (employee?.id ? null : undefined),
     };
 
     if (employee && employee.id) {

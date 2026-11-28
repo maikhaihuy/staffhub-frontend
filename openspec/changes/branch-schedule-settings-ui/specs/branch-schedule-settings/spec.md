@@ -9,9 +9,10 @@ the manager Google Sheet.
 
 ### Requirement: Schedule settings page per managed branch
 The system SHALL provide a `/schedule-settings` page ("Cấu hình lịch") in the Manager navigation,
-shown and rendered only when the user can `read` `branch-schedule-configs`. It SHALL show one
-tab per branch for which the user's ability allows `read` on `branch-schedule-configs` with that
-`branchId`, so a Manager sees only branches they manage and Admin sees all.
+shown and rendered only when the user can `update` `branch-schedule-configs` (not `read`, which
+Employees also hold). It SHALL show one tab per branch whose id the user's `update` rules on
+`branch-schedule-configs` allow — read from the raw rules' `branchId` conditions, an unconditioned
+rule meaning every branch — so a Manager sees only branches they manage and Admin sees all.
 
 #### Scenario: Manager of one branch
 - **GIVEN** a Manager who manages only NVL

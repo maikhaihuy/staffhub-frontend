@@ -21,13 +21,19 @@ Admin-only); employee "đã nghỉ" filtering in assignment pickers (P3).
 
 ## Decisions
 
-1. **Gate subjects.** `/shifts` → `read` `master-shift-templates`; `/rosters` → `read`
-   `master-shifts`. These are the subjects the pages actually call. Alternatives (a new
-   `schedules` meta-subject) would need a seed change for no gain.
+1. **Gate subjects and action.** `/shifts` → `update` `master-shift-templates`; `/rosters` →
+   `update` `master-shifts`; `/schedule-settings` → `update` `branch-schedule-configs`. These are
+   the subjects the pages actually call. The action is `update`, not `read`, because the seed
+   grants Employee `read` on every scheduling subject (found while applying), so `read` would show
+   Manager screens to Staff. A new `schedules` meta-subject would need a seed change for no gain.
 2. **One page, branch tabs.** `/schedule-settings` reuses the `rosters/page.tsx` pattern
-   (`useGetBranches` + shadcn `Tabs`). Branches are filtered client-side with
-   `ability.can('read', subject('branch-schedule-configs', { branchId }))`; the backend
-   already scopes reads, so this is only to avoid empty tabs. Admin sees all branches.
+   (`useGetBranches` + shadcn `Tabs`). Branches are filtered client-side by
+   `allowedBranchIds(ability, 'update', 'branch-schedule-configs')` (`src/lib/casl/branchScope.ts`),
+   which reads `branchId` / `branchId.in` from the raw rules (`ability.rulesFor`). Instance checks
+   (`ability.can(action, subject(type, row))`) are not usable: `/me/abilities` sends Prisma-style
+   `{ in: [...] }` conditions that a Mongo ability cannot evaluate. The backend still enforces the
+   real scope. Admin's unconditioned rule means all branches. The same helper decides which
+   create/edit/delete buttons show.
 3. **Config upsert in the UI.** `GET /branch-schedule-configs/branch/:id` 404 is treated as
    "no config yet" (query returns `null`, not an error toast); save does POST when `null`,
    PATCH otherwise. No backend upsert endpoint needed.
@@ -41,8 +47,9 @@ Admin-only); employee "đã nghỉ" filtering in assignment pickers (P3).
 7. **Client validation mirrors server.** zod refinements: `requiredHeadcount ≤ maxAssignments`,
    `endTime > startTime`, `daysOfWeek.length ≥ 1`, `minHeadcount ≥ 1`, `maxKhungPerDay ≥ 1 | null`.
    Server `FieldValidationException` errors are mapped onto form fields with the existing helper.
-8. **Errors.** 403 → toast "Bạn không có quyền chỉnh chi nhánh này"; 404 on an existing row →
-   toast + invalidate the list.
+8. **Errors.** 400 field errors land on the form (existing `useAppMutation` `form` option); 403/404
+   show the backend message as a toast (existing behaviour). Buttons are hidden for branches the
+   user cannot write, so 403 is not expected in normal use.
 
 ## Risks / Trade-offs
 

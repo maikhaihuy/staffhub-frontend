@@ -130,7 +130,7 @@ export default function ShiftTemplatesPage() {
   );
 
   return (
-    <RequireAbility action="read" subject="Shift">
+    <RequireAbility action="update" subject="master-shift-templates">
     <div className="flex flex-col gap-8">
       <div className="flex flex-row justify-between items-center">
         <div className="px-2 flex flex-col gap-2">
