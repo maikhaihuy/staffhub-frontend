@@ -84,16 +84,19 @@ export const GENERAL_ROUTES: RouteConfig[] = [
   },
 ];
 
-// Manager screens gate on a write action (`update`), not `read`: the Employee
-// role reads every scheduling subject to see its own shifts, so a `read` gate
-// would show these entries to Staff too.
+// Manager screens gate on a write action, not `read`: the Employee role reads
+// every scheduling subject to see its own shifts, so a `read` gate would show
+// these entries to Staff too. `/availabilities` gates on `create assignments`
+// (the page's own write: assigning a registration) because `availability`
+// itself is the wrong way round - Employee holds CRUD on its own rows while
+// Manager only has `read`.
 export const MANAGER_ROUTES: RouteConfig[] = [
   {
     path: '/availabilities',
     name: 'Ca đăng ký',
     breadcrumb: 'Ca đăng ký',
     icon: CalendarClock,
-    requiredPermission: { action: 'read', subject: 'availability' },
+    requiredPermission: { action: 'create', subject: 'assignments' },
   },
   {
     path: '/rosters',
@@ -126,12 +129,13 @@ export const MANAGER_ROUTES: RouteConfig[] = [
 ];
 
 export const ADMIN_ROUTES: RouteConfig[] = [
+  // `update`, not `read`: Employee holds `read employees` too.
   {
     path: '/employees',
     name: 'Nhân viên',
     breadcrumb: 'Nhân viên',
     icon: Users,
-    requiredPermission: { action: 'read', subject: 'employees' },
+    requiredPermission: { action: 'update', subject: 'employees' },
   },
   {
     path: '/branches',
