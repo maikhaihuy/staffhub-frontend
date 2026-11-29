@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { toDateOnlyString, Weekday } from "@/lib/utils/dateTimeHelpers";
+import { DAY_SHORT_VI, toDateOnlyString, Weekday } from "@/lib/utils/dateTimeHelpers";
 
 export const dayAnchorId = (date: Date) => `day-${toDateOnlyString(date)}`;
 
@@ -25,7 +25,7 @@ export function DayJumpStrip({ weekDays }: DayJumpStripProps) {
           className="shrink-0"
           onClick={() => scrollToDay(day.date)}
         >
-          {day.dayName.slice(0, 3)}
+          {DAY_SHORT_VI[day.dayName] ?? day.dayName.slice(0, 3)}
         </Button>
       ))}
     </div>

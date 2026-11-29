@@ -2,7 +2,7 @@ import { dayAnchorId } from "./day-jump-strip";
 import { EmptyDayCard } from "./empty-day-card";
 import { MasterShiftCard } from "./master-shift-card";
 import { MasterShift } from "@/features/masterShift/types";
-import { toDateOnlyString, Weekday } from "@/lib/utils/dateTimeHelpers";
+import { DAY_NAME_VI, toDateOnlyString, Weekday } from "@/lib/utils/dateTimeHelpers";
 
 interface DayScheduleProps {
   branchId: number;
@@ -19,9 +19,9 @@ export function DaySchedule({ branchId, day, masterShifts, colorForTemplate }: D
   return (
     <section id={dayAnchorId(day.date)} className="scroll-mt-24">
       <div className="flex items-baseline gap-2 mb-3">
-        <h3 className="text-lg font-semibold text-foreground">{day.dayName}</h3>
+        <h3 className="text-lg font-semibold text-foreground">{DAY_NAME_VI[day.dayName] ?? day.dayName}</h3>
         <span className="text-sm text-muted-foreground">
-          {day.date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+          {day.date.toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}
         </span>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { SHIFT_STATUS_LABEL } from "@/features/masterShiftTemplate/schemas";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -85,7 +86,7 @@ export default function ShiftTemplateDetailPage() {
           note: source.note,
         });
       } catch {
-        toast.error(`Couldn't copy sub-shift "${source.name}" - add it manually`);
+        toast.error(`Không sao chép được khung "${source.name}" - hãy thêm thủ công`);
       }
     }
     await queryClient.invalidateQueries({
@@ -96,14 +97,14 @@ export default function ShiftTemplateDetailPage() {
 
   const handleArchive = () => {
     if (!template) return;
-    if (!window.confirm(`Archive shift template "${template.name}"?`)) return;
+    if (!window.confirm(`Lưu trữ loại ca "${template.name}"?`)) return;
     updateMutation.mutate({ id: template.id, status: "ARCHIVED" });
   };
 
   if (isLoading) {
     return (
       <RequireAbility action="update" subject="master-shift-templates">
-        <p className="text-muted-foreground">Loading...</p>
+        <p className="text-muted-foreground">Đang tải...</p>
       </RequireAbility>
     );
   }
@@ -115,10 +116,10 @@ export default function ShiftTemplateDetailPage() {
           <Button variant="ghost" className="w-fit gap-1 px-2" asChild>
             <Link href="/shifts">
               <ArrowLeft className="h-4 w-4" />
-              Back to Shift Templates
+              Quay lại danh sách loại ca
             </Link>
           </Button>
-          <p className="text-muted-foreground">This shift template couldn&apos;t be found.</p>
+          <p className="text-muted-foreground">Không tìm thấy loại ca này.</p>
         </div>
       </RequireAbility>
     );
@@ -131,7 +132,7 @@ export default function ShiftTemplateDetailPage() {
         <Button variant="ghost" className="w-fit gap-1 px-2" asChild>
           <Link href="/shifts">
             <ArrowLeft className="h-4 w-4" />
-            Back to Shift Templates
+            Quay lại danh sách loại ca
           </Link>
         </Button>
 
@@ -145,7 +146,7 @@ export default function ShiftTemplateDetailPage() {
           <div className="flex flex-row items-center gap-2">
             <Button variant="outline" className="gap-1" onClick={() => setEditOpen(true)}>
               <Pen className="h-3.5 w-3.5" />
-              Edit
+              Sửa
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -156,14 +157,14 @@ export default function ShiftTemplateDetailPage() {
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={handleDuplicate}>
                   <Copy className="h-3.5 w-3.5" />
-                  Duplicate
+                  Nhân bản
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={handleArchive}
                   disabled={template.status === "ARCHIVED"}
                 >
                   <Archive className="h-3.5 w-3.5" />
-                  Archive
+                  Lưu trữ
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -174,31 +175,31 @@ export default function ShiftTemplateDetailPage() {
       <Card>
         <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">Name</span>
+            <span className="text-xs text-muted-foreground">Tên</span>
             <span className="text-sm font-medium">{template.name}</span>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">Start time</span>
+            <span className="text-xs text-muted-foreground">Bắt đầu</span>
             <span className="text-sm font-medium">{getTime(new Date(template.startTime))}</span>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">End time</span>
+            <span className="text-xs text-muted-foreground">Kết thúc</span>
             <span className="text-sm font-medium">{getTime(new Date(template.endTime))}</span>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">Status</span>
+            <span className="text-xs text-muted-foreground">Trạng thái</span>
             <Badge
               variant={template.status === "ACTIVE" ? "default" : "secondary"}
               className="w-fit"
             >
-              {template.status}
+              {template.status ? SHIFT_STATUS_LABEL[template.status] : "—"}
             </Badge>
           </div>
         </CardContent>
       </Card>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Sub Shifts</h2>
+        <h2 className="text-lg font-semibold">Các khung trong ca</h2>
         <SubShiftTemplateSection
           branchId={branchId}
           masterShiftTemplateId={template.id}

@@ -8,7 +8,7 @@ export interface AppSwitcherUrlConfig {
 
 export const AppsSwitcherRoutes: AppSwitcherUrlConfig[] = [
   {
-    name: "Employee Management App",
+    name: "StaffHub",
     logo: GalleryVerticalEnd,
     url: "em.site",
   },

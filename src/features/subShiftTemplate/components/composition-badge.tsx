@@ -27,7 +27,7 @@ export default function SubShiftTemplateCompositionBadge({
 
   return (
     <span className="text-sm text-muted-foreground">
-      {mainCount} Main{supportCount ? ` Â· ${supportCount} Support` : ""}
+      {mainCount} chính{supportCount ? ` · ${supportCount} hỗ trợ` : ""}
     </span>
   );
 }

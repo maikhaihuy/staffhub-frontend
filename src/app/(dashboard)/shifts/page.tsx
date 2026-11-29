@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { SHIFT_STATUS_LABEL } from "@/features/masterShiftTemplate/schemas";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -54,12 +55,12 @@ export default function ShiftTemplatesPage() {
     () => [
       {
         key: "name",
-        label: "Name",
+        label: "Tên",
         className: "w-2/8 font-medium",
       },
       {
         key: "abbreviation",
-        label: "Abbreviation",
+        label: "Viết tắt",
         className: "w-1/8",
         render: (template) =>
           template.abbreviation ? (
@@ -70,24 +71,24 @@ export default function ShiftTemplatesPage() {
       },
       {
         key: "startTime",
-        label: "Time range",
+        label: "Giờ",
         className: "w-2/8",
         render: (template) =>
           `${getTime(new Date(template.startTime))} - ${getTime(new Date(template.endTime))}`,
       },
       {
         key: "status",
-        label: "Status",
+        label: "Trạng thái",
         className: "w-1/8",
         render: (template) => (
           <Badge variant={template.status === "ACTIVE" ? "default" : "secondary"}>
-            {template.status}
+            {template.status ? SHIFT_STATUS_LABEL[template.status] : "—"}
           </Badge>
         ),
       },
       {
         key: "composition",
-        label: "Sub-shifts",
+        label: "Khung",
         className: "w-1/8",
         render: (template) => (
           <SubShiftTemplateCompositionBadge branchId={branchId} masterShiftTemplateId={template.id} />
@@ -102,20 +103,20 @@ export default function ShiftTemplatesPage() {
             <Button variant="ghost" size="icon" asChild>
               <Link
                 href={`/rosters?branchId=${branchId}`}
-                title="View in Weekly Schedule"
+                title="Xem trong lịch làm việc"
               >
                 <CalendarRange />
               </Link>
             </Button>
             <Button variant="secondary" size="icon" asChild>
-              <Link href={`/shifts/${template.id}`} title="View details">
+              <Link href={`/shifts/${template.id}`} title="Xem chi tiết">
                 <Pen />
               </Link>
             </Button>
             <Button
               variant="ghost"
               onClick={() => {
-                if (window.confirm(`Delete shift template "${template.name}"?`)) {
+                if (window.confirm(`Xoá loại ca "${template.name}"?`)) {
                   deleteMutation.mutate(template.id);
                 }
               }}
@@ -145,7 +146,7 @@ export default function ShiftTemplatesPage() {
             onValueChange={(value) => setBranchId(Number(value))}
           >
             <SelectTrigger className="w-48">
-              <SelectValue placeholder="Select branch" />
+              <SelectValue placeholder="Chọn chi nhánh" />
             </SelectTrigger>
             <SelectContent>
               {branches.map((branch) => (
@@ -176,11 +177,11 @@ export default function ShiftTemplatesPage() {
             emptyMessage={
               <div className="flex flex-col items-center gap-2 py-2">
                 <p className="text-muted-foreground">
-                  This branch has no shift templates yet.
+                  Chi nhánh này chưa có loại ca nào.
                 </p>
                 <Button variant="outline" size="sm" className="gap-1" onClick={openCreate}>
                   <PlusCircle className="h-3.5 w-3.5" />
-                  Create your first shift template
+                  Tạo loại ca đầu tiên
                 </Button>
               </div>
             }
@@ -194,7 +195,7 @@ export default function ShiftTemplatesPage() {
           />
         </>
       ) : (
-        <p className="text-muted-foreground">No branches available.</p>
+        <p className="text-muted-foreground">Chưa có chi nhánh nào.</p>
       )}
     </div>
     </RequireAbility>

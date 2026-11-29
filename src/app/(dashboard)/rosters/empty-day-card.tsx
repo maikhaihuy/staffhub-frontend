@@ -12,7 +12,7 @@ export function EmptyDayCard({ branchId, workDate }: EmptyDayCardProps) {
 
   return (
     <Card className="p-4 gap-3">
-      <p className="text-sm text-muted-foreground">No shifts generated for this day.</p>
+      <p className="text-sm text-muted-foreground">Chưa tạo ca nào cho ngày này.</p>
       {templates.length > 0 && (
         <div className="flex flex-col sm:flex-row flex-wrap gap-2">
           {templates.map((template) => (

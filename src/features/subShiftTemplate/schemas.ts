@@ -9,10 +9,10 @@ export const SUB_SHIFT_TEMPLATE_TYPE = ["MAIN", "SUPPORT"] as const;
 const subShiftTemplateBaseSchema = z.object({
   branchId: z.number(),
   masterShiftTemplateId: z.number(),
-  name: z.string().min(1, "Name is required"),
+  name: z.string().min(1, "Nhập tên khung"),
   type: z.enum(SUB_SHIFT_TEMPLATE_TYPE),
-  startTime: z.string().min(1, "Start time is required"),
-  endTime: z.string().min(1, "End time is required"),
+  startTime: z.string().min(1, "Nhập giờ bắt đầu"),
+  endTime: z.string().min(1, "Nhập giờ kết thúc"),
   maxAssignments: z.number().positive().nullable().optional(),
   // Minimum headcount (định mức); maxAssignments stays the ceiling. null clears it.
   requiredHeadcount: z
@@ -23,7 +23,8 @@ const subShiftTemplateBaseSchema = z.object({
     .optional(),
   sortOrder: z.number().optional(),
   status: z.enum(SHIFT_STATUS).optional(),
-  note: z.string().optional(),
+  // Backend returns null for "no note"; the form edits it as a string.
+  note: z.string().nullable().optional(),
 });
 
 // .refine() doesn't compose with .partial() on the same schema, so the
@@ -32,7 +33,7 @@ const subShiftTemplateBaseSchema = z.object({
 export const subShiftTemplateFormSchema = subShiftTemplateBaseSchema
   .refine(
     (data) => !data.startTime || !data.endTime || data.endTime > data.startTime,
-    { message: "End time must be after start time", path: ["endTime"] }
+    { message: "Giờ kết thúc phải sau giờ bắt đầu", path: ["endTime"] }
   )
   .refine(
     (data) =>

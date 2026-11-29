@@ -24,7 +24,7 @@ export default function EmployeePage() {
     () => [
       {
         key: "fullName",
-        label: "Name",
+        label: "Tên",
         className: "w-2/8 font-medium",
         render: (employee) => (
           <div className="flex items-center gap-2">
@@ -35,7 +35,7 @@ export default function EmployeePage() {
       },
       {
         key: "phoneNumber",
-        label: "Phone",
+        label: "Số điện thoại",
         className: "w-1/8 hidden md:table-cell",
       },
       {
@@ -46,7 +46,7 @@ export default function EmployeePage() {
           <div className="flex flex-col gap-1">
             {(employee.branches ?? []).map((branch) => (
               <Badge key={branch.id} variant="outline" className="capitalize">
-                Branch {branch.name}
+                {branch.name}
               </Badge>
             ))}
           </div>
@@ -71,7 +71,7 @@ export default function EmployeePage() {
             <Button
               variant="ghost"
               onClick={() => {
-                if (window.confirm(`Delete employee "${employee.fullName}"?`)) {
+                if (window.confirm(`Xoá nhân viên "${employee.fullName}"?`)) {
                   deleteMutation.mutate(employee.id);
                 }
               }}

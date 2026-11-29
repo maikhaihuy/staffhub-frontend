@@ -23,9 +23,9 @@ type TaskTemplateSectionProps = {
 };
 
 const TASK_TYPE_LABEL: Record<TaskTemplate["type"], string> = {
-  SHARED_MANDATORY: "Mandatory",
-  SHARED_OPTIONAL: "Optional",
-  DEDICATED: "Dedicated",
+  SHARED_MANDATORY: "Bắt buộc",
+  SHARED_OPTIONAL: "Không bắt buộc",
+  DEDICATED: "Riêng",
 };
 
 export default function TaskTemplateSection({
@@ -54,12 +54,12 @@ export default function TaskTemplateSection({
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold">Tasks</h3>
+      <h3 className="text-sm font-semibold">Việc cần làm</h3>
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading...</p>
+        <p className="text-sm text-muted-foreground">Đang tải...</p>
       ) : taskTemplates.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No tasks yet.</p>
+        <p className="text-sm text-muted-foreground">Chưa có việc nào.</p>
       ) : (
         <div className="flex flex-col gap-2">
           {taskTemplates.map((taskTemplate) => (
@@ -86,7 +86,7 @@ export default function TaskTemplateSection({
 
       <div className="flex flex-row gap-2">
         <Input
-          placeholder="Open register"
+          placeholder="Mở két"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />

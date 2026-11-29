@@ -20,13 +20,27 @@ export function allowedBranchIds(
     if (rule.inverted) continue;
     const conditions = rule.conditions as Record<string, unknown> | undefined;
     if (!conditions || Object.keys(conditions).length === 0) return null;
-    const branchId = conditions.branchId;
-    if (typeof branchId === "number") ids.add(branchId);
-    else if (branchId && typeof branchId === "object") {
-      const list = (branchId as { in?: unknown; $in?: unknown }).in ??
-        (branchId as { $in?: unknown }).$in;
-      if (Array.isArray(list)) list.forEach((id) => typeof id === "number" && ids.add(id));
-    }
+    collectBranchIds(conditions, ids);
   }
   return [...ids];
+}
+
+/**
+ * Adds every id from a `branchId` key found anywhere in `node`. Conditions can
+ * nest it, e.g. employees' `{ employeeBranches: { some: { branchId: {...} } } }`.
+ */
+function collectBranchIds(node: unknown, ids: Set<number>): void {
+  if (!node || typeof node !== "object") return;
+  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+    if (key === "branchId") {
+      if (typeof value === "number") ids.add(value);
+      else if (value && typeof value === "object") {
+        const list = (value as { in?: unknown; $in?: unknown }).in ??
+          (value as { $in?: unknown }).$in;
+        if (Array.isArray(list)) list.forEach((id) => typeof id === "number" && ids.add(id));
+      }
+    } else {
+      collectBranchIds(value, ids);
+    }
+  }
 }

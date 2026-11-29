@@ -65,3 +65,23 @@ export const combineDateTime = (dateOnly: Date, timeOnly: Date) => {
 
   return date
 }
+/** Vietnamese labels for `Weekday.dayName` (which is the English day name). */
+export const DAY_NAME_VI: Record<string, string> = {
+  Monday: "Thứ Hai",
+  Tuesday: "Thứ Ba",
+  Wednesday: "Thứ Tư",
+  Thursday: "Thứ Năm",
+  Friday: "Thứ Sáu",
+  Saturday: "Thứ Bảy",
+  Sunday: "Chủ Nhật",
+};
+
+export const DAY_SHORT_VI: Record<string, string> = {
+  Monday: "T2",
+  Tuesday: "T3",
+  Wednesday: "T4",
+  Thursday: "T5",
+  Friday: "T6",
+  Saturday: "T7",
+  Sunday: "CN",
+};

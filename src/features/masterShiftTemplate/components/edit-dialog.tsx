@@ -56,6 +56,9 @@ export default function MasterShiftTemplateEditDialog({
     if (template) {
       form.reset({
         ...template,
+        // The API returns null for empty optional text; inputs need strings.
+        abbreviation: template.abbreviation ?? "",
+        note: template.note ?? "",
         startTime: getTime(new Date(template.startTime)),
         endTime: getTime(new Date(template.endTime)),
       });
@@ -115,7 +118,7 @@ export default function MasterShiftTemplateEditDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>{template ? "Edit Shift Template" : "Create Shift Template"}</DialogTitle>
+          <DialogTitle>{template ? "Sửa loại ca" : "Thêm loại ca"}</DialogTitle>
         </DialogHeader>
         <MasterShiftTemplateForm
           formId={formId}
@@ -125,10 +128,10 @@ export default function MasterShiftTemplateEditDialog({
         />
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            Huỷ
           </Button>
           <Button type="submit" form={formId} disabled={isLoading || isSaving}>
-            {isSaving ? "Saving..." : "Save"}
+            {isSaving ? "Đang lưu..." : "Lưu"}
           </Button>
         </DialogFooter>
       </DialogContent>

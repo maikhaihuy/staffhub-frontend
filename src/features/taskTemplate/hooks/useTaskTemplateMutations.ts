@@ -8,12 +8,12 @@ export const useCreateTaskTemplate = (branchId: number) =>
     (data) => taskTemplateService.create(data),
     {
       invalidateKey: queryKeys.taskTemplates.byBranch(branchId),
-      successMessage: "Task added",
+      successMessage: "Đã thêm việc",
     }
   );
 
 export const useDeleteTaskTemplate = (branchId: number) =>
   useAppMutation<void, number>((id) => taskTemplateService.remove(id), {
     invalidateKey: queryKeys.taskTemplates.byBranch(branchId),
-    successMessage: "Task removed",
+    successMessage: "Đã xoá việc",
   });

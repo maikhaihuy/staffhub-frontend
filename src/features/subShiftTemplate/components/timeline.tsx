@@ -85,7 +85,7 @@ export default function SubShiftTemplateTimeline({
       />
 
       {subShiftTemplates.length === 0 ? (
-        <p className="pl-1 text-xs text-muted-foreground">Add a sub-shift to see it here.</p>
+        <p className="pl-1 text-xs text-muted-foreground">Thêm khung để xem trên dòng thời gian.</p>
       ) : (
         [...mainRows, ...supportRows].map((subShiftTemplate) => {
           const { leftPct, widthPct } = computeBarPosition(masterRange, subShiftTemplate);

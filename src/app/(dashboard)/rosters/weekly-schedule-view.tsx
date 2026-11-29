@@ -82,15 +82,15 @@ export function WeeklyScheduleView({ branchId, weekDays }: WeeklyScheduleViewPro
           onClick={handleGenerateWeek}
           disabled={generateMutation.isPending || templates.length === 0}
         >
-          Generate this week
+          Tạo ca cả tuần
         </Button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <SummaryStat icon={Calendar} label="Total Shifts" value={masterShifts.length} />
-        <SummaryStat icon={Users} label="Total Assignments" value={totalAssignments} />
-        <SummaryStat icon={Clock} label="Total Capacity" value={totalCapacity} />
-        <SummaryStat icon={Users} label="Active Employees" value={activeEmployeeIds.size} />
+        <SummaryStat icon={Calendar} label="Tổng số ca" value={masterShifts.length} />
+        <SummaryStat icon={Users} label="Lượt đã xếp" value={totalAssignments} />
+        <SummaryStat icon={Clock} label="Tổng chỗ" value={totalCapacity} />
+        <SummaryStat icon={Users} label="Nhân viên có ca" value={activeEmployeeIds.size} />
       </div>
 
       <div className="flex flex-col gap-6">

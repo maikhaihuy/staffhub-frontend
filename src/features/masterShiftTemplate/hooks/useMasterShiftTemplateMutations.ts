@@ -13,7 +13,7 @@ export const useCreateMasterShiftTemplate = (branchId: number, form?: FormErrorS
     (data) => masterShiftTemplateService.create(data),
     {
       invalidateKey: queryKeys.masterShiftTemplates.byBranch(branchId),
-      successMessage: "Shift template created",
+      successMessage: "Đã tạo loại ca",
       form,
     }
   );
@@ -24,7 +24,7 @@ export const useUpdateMasterShiftTemplate = (branchId: number, form?: FormErrorS
     ({ id, ...data }) => masterShiftTemplateService.update(id, data),
     {
       invalidateKey: queryKeys.masterShiftTemplates.byBranch(branchId),
-      successMessage: "Shift template updated",
+      successMessage: "Đã cập nhật loại ca",
       form,
       // The detail page reads the by-id query directly, so it needs its own
       // invalidation - invalidateKey only covers the by-branch list.
@@ -40,5 +40,5 @@ export const useUpdateMasterShiftTemplate = (branchId: number, form?: FormErrorS
 export const useDeleteMasterShiftTemplate = (branchId: number) =>
   useAppMutation<void, number>((id) => masterShiftTemplateService.remove(id), {
     invalidateKey: queryKeys.masterShiftTemplates.byBranch(branchId),
-    successMessage: "Shift template deleted",
+    successMessage: "Đã xoá loại ca",
   });

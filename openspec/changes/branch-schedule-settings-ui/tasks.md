@@ -26,7 +26,7 @@
 
 ## 5. Verify
 - [x] 5.1 `tsc --noEmit` and `lint` clean (no new errors vs `develop`)
-- [ ] 5.2 Manual, seeded DEV Manager: sidebar shows Khung ca / Lịch / Cấu hình lịch; `/shifts`, `/rosters` render; save config (create, then update); add/edit/delete "CN 10:00–16:00 ≥ 3"; set định mức 2 and see it in the list; định mức > tối đa blocked; set/clear Ngày nghỉ việc
-- [ ] 5.3 Manual, Admin: all branches appear as tabs
-- [ ] 5.5 Manual, seeded Employee: no Khung ca / Lịch làm việc / Cấu hình lịch in the sidebar; the three pages show "Không có quyền truy cập"
-- [ ] 5.4 Check request payloads in the network tab (times `1970-01-01T10:00:00.000Z`, `daysOfWeek: [0]`, `terminationDate: "2026-12-15"`)
+- [x] 5.2 Manual, seeded DEV Manager: sidebar shows Khung ca / Lịch / Cấu hình lịch; `/shifts`, `/rosters` render; save config (create, then update); add/edit/delete "CN 10:00–16:00 ≥ 3"; set định mức 2 and see it in the list; định mức > tối đa blocked; set/clear Ngày nghỉ việc
+- [x] 5.3 Manual, Admin: all branches appear as tabs
+- [x] 5.5 Manual, seeded Employee: no Khung ca / Lịch làm việc / Cấu hình lịch in the sidebar; the three pages show "Không có quyền truy cập"
+- [x] 5.4 Check request payloads in the network tab (times `1970-01-01T10:00:00.000Z`, `daysOfWeek: [0]`, `terminationDate: "2026-12-15"`)

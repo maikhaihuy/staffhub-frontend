@@ -46,8 +46,8 @@ type SubShiftTemplateSectionProps = {
 };
 
 const TYPE_LABEL: Record<SubShiftTemplate["type"], string> = {
-  MAIN: "Main",
-  SUPPORT: "Support",
+  MAIN: "Chính",
+  SUPPORT: "Hỗ trợ",
 };
 
 const emptyFormValues = (
@@ -60,7 +60,7 @@ const emptyFormValues = (
   type: "MAIN",
   startTime: "",
   endTime: "",
-  maxAssignments: undefined,
+  maxAssignments: null,
   requiredHeadcount: null,
   note: "",
 });
@@ -92,6 +92,7 @@ export default function SubShiftTemplateSection({
     if (editing) {
       form.reset({
         ...editing,
+        note: editing.note ?? "",
         startTime: getTime(new Date(editing.startTime)),
         endTime: getTime(new Date(editing.endTime)),
       });
@@ -135,6 +136,10 @@ export default function SubShiftTemplateSection({
       branchId,
       masterShiftTemplateId,
       name: data.name.trim(),
+      // Send null (not "") for an empty note, matching what the backend stores.
+      note: data.note?.trim() || null,
+      // Always send the key so clearing "Tối đa" really clears it on PATCH.
+      maxAssignments: data.maxAssignments ?? null,
       startTime: getTimeFromString(data.startTime).toISOString(),
       endTime: getTimeFromString(data.endTime).toISOString(),
     };
@@ -150,7 +155,7 @@ export default function SubShiftTemplateSection({
   };
 
   const handleDelete = (subShiftTemplate: SubShiftTemplate) => {
-    if (window.confirm(`Remove sub-shift "${subShiftTemplate.name}"?`)) {
+    if (window.confirm(`Xoá khung "${subShiftTemplate.name}"?`)) {
       deleteMutation.mutate(subShiftTemplate.id);
     }
   };
@@ -160,10 +165,10 @@ export default function SubShiftTemplateSection({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-row items-center justify-between">
-        <h3 className="text-sm font-semibold">Sub-shift templates</h3>
+        <h3 className="text-sm font-semibold">Danh sách khung</h3>
         <Button type="button" variant="outline" size="sm" className="gap-1" onClick={openCreate}>
           <PlusCircle className="h-3.5 w-3.5" />
-          Add
+          Thêm khung
         </Button>
       </div>
 
@@ -176,16 +181,16 @@ export default function SubShiftTemplateSection({
       )}
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading...</p>
+        <p className="text-sm text-muted-foreground">Đang tải...</p>
       ) : subShiftTemplates.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
             <p className="text-sm text-muted-foreground">
-              No sub-shift templates yet. Add at least one before this template can be generated.
+              Chưa có khung nào. Cần ít nhất 1 khung thì mới tạo ca từ loại ca này được.
             </p>
             <Button type="button" variant="outline" size="sm" className="gap-1" onClick={openCreate}>
               <PlusCircle className="h-3.5 w-3.5" />
-              Add Sub Shift
+              Thêm khung
             </Button>
           </CardContent>
         </Card>
@@ -211,7 +216,7 @@ export default function SubShiftTemplateSection({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit sub-shift" : "Add sub-shift"}</DialogTitle>
+            <DialogTitle>{editing ? "Sửa khung" : "Thêm khung"}</DialogTitle>
           </DialogHeader>
           <SubShiftTemplateForm
             formId={formId}
@@ -226,15 +231,15 @@ export default function SubShiftTemplateSection({
             </>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Save this sub-shift first to add tasks - you&apos;ll see the task checklist here.
+              Lưu khung trước, sau đó mới thêm được việc cần làm.
             </p>
           )}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              Huỷ
             </Button>
             <Button type="submit" form={formId} disabled={isSaving}>
-              {isSaving ? "Saving..." : "Save"}
+              {isSaving ? "Đang lưu..." : "Lưu"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -286,21 +291,21 @@ function SubShiftTemplateCard({
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={onEdit}>
                 <Pen className="h-3.5 w-3.5" />
-                Edit
+                Sửa
               </DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onClick={onDelete}>
                 <Trash2 className="h-3.5 w-3.5" />
-                Delete
+                Xoá
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
         <span className="text-sm text-muted-foreground">
-          {taskTemplates.length} {taskTemplates.length === 1 ? "task" : "tasks"}
+          {taskTemplates.length} việc
           {subShiftTemplate.requiredHeadcount
             ? ` · Định mức ${subShiftTemplate.requiredHeadcount}`
             : ""}
-          {subShiftTemplate.maxAssignments ? ` · max ${subShiftTemplate.maxAssignments}` : ""}
+          {subShiftTemplate.maxAssignments ? ` · tối đa ${subShiftTemplate.maxAssignments}` : ""}
         </span>
       </CardContent>
     </Card>

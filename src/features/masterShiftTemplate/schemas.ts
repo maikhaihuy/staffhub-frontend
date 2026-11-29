@@ -2,16 +2,23 @@ import { z } from "zod";
 
 export const SHIFT_STATUS = ["DRAFT", "ACTIVE", "INACTIVE", "ARCHIVED"] as const;
 
+export const SHIFT_STATUS_LABEL: Record<(typeof SHIFT_STATUS)[number], string> = {
+  DRAFT: "Nháp",
+  ACTIVE: "Đang dùng",
+  INACTIVE: "Tạm ngưng",
+  ARCHIVED: "Đã lưu trữ",
+};
+
 /**
  * Fields editable via the create/update form - matches the real backend's
  * CreateMasterShiftTemplateDto/UpdateMasterShiftTemplateDto.
  */
 const masterShiftTemplateBaseSchema = z.object({
   branchId: z.number(),
-  name: z.string().min(1, "Name is required"),
+  name: z.string().min(1, "Nhập tên loại ca"),
   abbreviation: z.string().optional(),
-  startTime: z.string().min(1, "Start time is required"),
-  endTime: z.string().min(1, "End time is required"),
+  startTime: z.string().min(1, "Nhập giờ bắt đầu"),
+  endTime: z.string().min(1, "Nhập giờ kết thúc"),
   status: z.enum(SHIFT_STATUS).optional(),
   note: z.string().optional(),
 });
@@ -21,7 +28,7 @@ const masterShiftTemplateBaseSchema = z.object({
 // schema stays a plain partial (a patch may not include both fields).
 export const masterShiftTemplateFormSchema = masterShiftTemplateBaseSchema.refine(
   (data) => !data.startTime || !data.endTime || data.endTime > data.startTime,
-  { message: "End time must be after start time", path: ["endTime"] }
+  { message: "Giờ kết thúc phải sau giờ bắt đầu", path: ["endTime"] }
 );
 
 export const createMasterShiftTemplateSchema = masterShiftTemplateFormSchema;

@@ -8,9 +8,9 @@ import { z } from "zod";
  * (email/address/avatar/dates/primaryBranchId) has no UI yet.
  */
 export const employeeFormSchema = z.object({
-  fullName: z.string().min(1, "Full name is required"),
-  phoneNumber: z.string().min(1, "Phone is required"),
-  branchIds: z.array(z.number()).min(1, "At least one branch is required"),
+  fullName: z.string().min(1, "Nhập tên nhân viên"),
+  phoneNumber: z.string().min(1, "Nhập số điện thoại"),
+  branchIds: z.array(z.number()).min(1, "Chọn ít nhất 1 chi nhánh"),
   // Last working day, `YYYY-MM-DD` in the form; the backend returns it as an
   // ISO datetime (UTC midnight of a @db.Date). null clears it.
   terminationDate: z
@@ -31,8 +31,8 @@ export const updateEmployeeSchema = employeeFormSchema.partial();
  * of what the shared PATCH /employees/:id DTO accepts server-side.
  */
 export const selfUpdateEmployeeSchema = z.object({
-  phoneNumber: z.string().min(1, "Phone is required").optional(),
-  email: z.string().email("Invalid email").nullable().optional(),
+  phoneNumber: z.string().min(1, "Nhập số điện thoại").optional(),
+  email: z.string().email("Email không hợp lệ").nullable().optional(),
   address: z.string().nullable().optional(),
 });
 

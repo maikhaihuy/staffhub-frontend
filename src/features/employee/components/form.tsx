@@ -49,7 +49,7 @@ export default function EmployeeForm({
         {error && (
           <Alert variant="destructive">
             <AlertCircleIcon />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Lỗi</AlertTitle>
             <AlertDescription>
               <p>{error}</p>
             </AlertDescription>

@@ -20,10 +20,10 @@ function EmployeeListHeader() {
   return (
     <div className="flex flex-row justify-between">
       <div className="flex flex-row gap-2">
-        <Input placeholder="Search employeees..." className="w-md" />
-        <Button>Search</Button>
+        <Input placeholder="Tìm nhân viên..." className="w-md" />
+        <Button>Tìm</Button>
       </div>
-      <Button disabled={true}>Column</Button>
+      <Button disabled={true}>Cột</Button>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export default function EmployeeList({ columns }: EmployeeListProp) {
   const total = employees?.length ?? 0;
   const pageData = (employees ?? []).slice((page - 1) * pageSize, page * pageSize);
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <p>Đang tải...</p>;
 
   return (
     <div className="flex flex-col gap-4">

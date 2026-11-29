@@ -59,7 +59,7 @@ export default function PageNavigator({
     <div className="flex flex-row gap-8">
       <div className="flex flex-row items-center gap-2">
         <Label htmlFor="rows-per-page" className="text-sm font-medium">
-          Rows per page
+          Số dòng mỗi trang
         </Label>
         <Select
           onValueChange={(value) => {
@@ -81,7 +81,7 @@ export default function PageNavigator({
         </Select>
       </div>
       <div className="flex flex-row items-center gap-2 text-sm font-medium">
-        Page {pages} of {maxPage} ({total} items)
+        Trang {pages}/{maxPage} ({total} mục)
       </div>
       <div>
         <Pagination>
