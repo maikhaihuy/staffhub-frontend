@@ -35,6 +35,13 @@ There is no test runner configured in this project (no Jest/Vitest, no `test` sc
 
 Package manager is **pnpm** (`pnpm-lock.yaml` is present).
 
+## Subagents
+
+`.claude/agents/` holds two read-only reviewers: `spec-reviewer` (does the branch implement the
+active OpenSpec change exactly?) and `code-reviewer` (security, authorization and StaffHub
+conventions). Run both after `/opsx:apply` and fix their findings before handing over the PR text.
+Team roles and the cross-repo workflow live in `staffhub-docs/roles/`.
+
 ## Architecture
 
 This is a Next.js 15 (App Router) + React 19 + TypeScript frontend, styled with Tailwind CSS v4 and shadcn/ui (`components.json`: style `new-york`, base color `stone`).
