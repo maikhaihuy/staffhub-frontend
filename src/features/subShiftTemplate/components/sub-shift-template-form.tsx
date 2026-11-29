@@ -21,8 +21,8 @@ import {
 import { UseFormReturn, useWatch } from "react-hook-form";
 
 const TYPE_LABEL: Record<(typeof SUB_SHIFT_TEMPLATE_TYPE)[number], string> = {
-  MAIN: "Main",
-  SUPPORT: "Support",
+  MAIN: "Chính",
+  SUPPORT: "Hỗ trợ",
 };
 
 type SubShiftTemplateFormProps = {
@@ -52,9 +52,9 @@ export default function SubShiftTemplateForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>Tên</FormLabel>
               <FormControl>
-                <Input placeholder="Main #1" {...field} />
+                <Input placeholder="Sáng" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -65,11 +65,11 @@ export default function SubShiftTemplateForm({
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type</FormLabel>
+              <FormLabel>Loại</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder="Chọn loại" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -98,7 +98,7 @@ export default function SubShiftTemplateForm({
             name="startTime"
             render={({ field }) => (
               <FormItem className="flex-1">
-                <FormLabel>Start time</FormLabel>
+                <FormLabel>Bắt đầu</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -111,7 +111,7 @@ export default function SubShiftTemplateForm({
             name="endTime"
             render={({ field }) => (
               <FormItem className="flex-1">
-                <FormLabel>End time</FormLabel>
+                <FormLabel>Kết thúc</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -120,35 +120,58 @@ export default function SubShiftTemplateForm({
             )}
           />
         </div>
-        <FormField
-          control={form.control}
-          name="maxAssignments"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Max assignments</FormLabel>
-              <FormControl>
-                <Input
-                  type="number"
-                  min={1}
-                  {...field}
-                  value={field.value ?? ""}
-                  onChange={(e) =>
-                    field.onChange(e.target.value ? Number(e.target.value) : undefined)
-                  }
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="flex flex-row gap-4">
+          <FormField
+            control={form.control}
+            name="requiredHeadcount"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel>Định mức (tối thiểu)</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    min={1}
+                    placeholder="Không đặt"
+                    value={field.value ?? ""}
+                    onChange={(e) =>
+                      field.onChange(e.target.value ? Number(e.target.value) : null)
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxAssignments"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel>Tối đa (tuỳ chọn)</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    min={1}
+                    placeholder="Không giới hạn"
+                    value={field.value ?? ""}
+                    onChange={(e) =>
+                      field.onChange(e.target.value ? Number(e.target.value) : null)
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
         <FormField
           control={form.control}
           name="note"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Note</FormLabel>
+              <FormLabel>Ghi chú</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} value={field.value ?? ""} />
               </FormControl>
               <FormMessage />
             </FormItem>

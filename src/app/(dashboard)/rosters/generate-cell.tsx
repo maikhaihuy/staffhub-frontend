@@ -31,13 +31,13 @@ export function GenerateCell({
       disabled={isLoading || !isEligibleForGeneration || generateMutation.isPending}
       title={
         isEligibleForGeneration
-          ? "Generate this shift"
-          : "Add at least one sub-shift template first"
+          ? "Tạo ca này"
+          : "Cần thêm ít nhất 1 khung trước"
       }
       onClick={() => generateMutation.mutate({ masterShiftTemplateId, workDate })}
     >
       <Plus className="h-4 w-4" />
-      Generate &quot;{templateName}&quot;
+      Tạo &quot;{templateName}&quot;
     </Button>
   );
 }

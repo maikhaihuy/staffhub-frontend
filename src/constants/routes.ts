@@ -8,6 +8,7 @@ import {
   KeyRound,
   MapPinned,
   Search,
+  Settings2,
   ShieldCheck,
   SquareTerminal,
   Store,
@@ -83,6 +84,9 @@ export const GENERAL_ROUTES: RouteConfig[] = [
   },
 ];
 
+// Manager screens gate on a write action (`update`), not `read`: the Employee
+// role reads every scheduling subject to see its own shifts, so a `read` gate
+// would show these entries to Staff too.
 export const MANAGER_ROUTES: RouteConfig[] = [
   {
     path: '/availabilities',
@@ -96,7 +100,21 @@ export const MANAGER_ROUTES: RouteConfig[] = [
     name: 'Lịch làm việc',
     breadcrumb: 'Lịch làm việc',
     icon: CalendarRange,
-    requiredPermission: { action: 'read', subject: 'Roster' },
+    requiredPermission: { action: 'update', subject: 'master-shifts' },
+  },
+  {
+    path: '/shifts',
+    name: 'Khung ca',
+    breadcrumb: 'Khung ca',
+    icon: Clock,
+    requiredPermission: { action: 'update', subject: 'master-shift-templates' },
+  },
+  {
+    path: '/schedule-settings',
+    name: 'Cấu hình lịch',
+    breadcrumb: 'Cấu hình lịch',
+    icon: Settings2,
+    requiredPermission: { action: 'update', subject: 'branch-schedule-configs' },
   },
   {
     path: '/shipLogs',
@@ -128,13 +146,6 @@ export const ADMIN_ROUTES: RouteConfig[] = [
     breadcrumb: 'Người dùng',
     icon: UserCog,
     requiredPermission: { action: 'read', subject: 'users' },
-  },
-  {
-    path: '/shifts',
-    name: 'Loại ca làm việc',
-    breadcrumb: 'Loại ca làm việc',
-    icon: Clock,
-    requiredPermission: { action: 'read', subject: 'Shift' },
   },
   {
     path: '/roles',

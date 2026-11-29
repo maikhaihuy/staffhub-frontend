@@ -39,7 +39,7 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle className="text-2xl text-center">Login</CardTitle>
+        <CardTitle className="text-2xl text-center">Đăng nhập</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -49,7 +49,7 @@ export function LoginForm() {
               name="username"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Username</FormLabel>
+                  <FormLabel>Số điện thoại / tên đăng nhập</FormLabel>
                   <FormControl>
                     <Input
                       type="text"
@@ -67,7 +67,7 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Mật khẩu</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -81,7 +81,7 @@ export function LoginForm() {
             />
 
             <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? 'Logging in...' : 'Login'}
+              {isPending ? 'Đang đăng nhập...' : 'Đăng nhập'}
             </Button>
 
             <div className="text-center text-sm">
@@ -89,14 +89,14 @@ export function LoginForm() {
                 href="/forgot-password"
                 className="text-primary hover:underline"
               >
-                Forgot password?
+                Quên mật khẩu?
               </Link>
             </div>
 
             <div className="text-center text-sm">
-              Dont have an account?{' '}
+              Chưa có tài khoản?{' '}
               <Link href="/register" className="text-primary hover:underline">
-                Register
+                Đăng ký
               </Link>
             </div>
           </form>

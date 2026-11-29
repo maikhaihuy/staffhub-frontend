@@ -10,7 +10,9 @@ import { generateWeekdays } from "@/lib/utils/dateTimeHelpers";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Calendar, Loader2, Settings } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useAbility } from "@/features/auth/hooks/useAbility";
+import { allowedBranchIds } from "@/lib/casl/branchScope";
 
 export default function CalendarsPage() {
   const searchParams = useSearchParams();
@@ -18,7 +20,14 @@ export default function CalendarsPage() {
   const [weekAnchor, setWeekAnchor] = useState(new Date());
   const weekDays = generateWeekdays(weekAnchor);
 
-  const { data: branches, isLoading: isFetchingBranches } = useGetBranches();
+  const { ability } = useAbility();
+  const { data: allBranches, isLoading: isFetchingBranches } = useGetBranches();
+  // Every branch for Admin; only the managed ones for a Manager.
+  const branches = useMemo(() => {
+    if (!allBranches) return allBranches;
+    const ids = allowedBranchIds(ability, "update", "master-shifts");
+    return allBranches.filter((b) => ids === null || ids.includes(b.id));
+  }, [ability, allBranches]);
 
   useEffect(() => {
     const branchIdParam = Number(searchParams.get("branchId"));
@@ -50,14 +59,14 @@ export default function CalendarsPage() {
   // no branches available
   if (!isFetchingBranches && (!branches || branches.length === 0)) {
     return (
-      <RequireAbility action="read" subject="Roster">
+      <RequireAbility action="update" subject="master-shifts">
         <div className="rounded-lg border border-border bg-card p-8 text-center">
           <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-medium text-foreground mb-2">
-            No Branches Available
+            Chưa có chi nhánh
           </h3>
           <p className="text-muted-foreground">
-            You don&apos;t have any branches assigned to you.
+            Bạn chưa được gán chi nhánh nào.
           </p>
         </div>
       </RequireAbility>
@@ -65,7 +74,7 @@ export default function CalendarsPage() {
   }
 
   return (
-    <RequireAbility action="read" subject="Roster">
+    <RequireAbility action="update" subject="master-shifts">
       {isFetchingBranches || !branches ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
@@ -74,7 +83,7 @@ export default function CalendarsPage() {
         <div className="space-y-6">
           {/* Page header */}
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="text-2xl font-bold text-foreground">Weekly Schedule</h2>
+            <h2 className="text-2xl font-bold text-foreground">Lịch làm việc</h2>
             <div className="flex items-center gap-2 flex-wrap">
               <WeekNavigator
                 weekDays={weekDays}
@@ -87,7 +96,7 @@ export default function CalendarsPage() {
                   href={selectedBranchId ? `/shifts?branchId=${selectedBranchId}` : "/shifts"}
                 >
                   <Settings className="h-4 w-4" />
-                  Manage Shift Templates
+                  Quản lý loại ca
                 </Link>
               </Button>
             </div>

@@ -1,5 +1,5 @@
 import { MasterShiftTemplateFormValues } from "../types";
-import { SHIFT_STATUS } from "../schemas";
+import { SHIFT_STATUS, SHIFT_STATUS_LABEL } from "../schemas";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Form,
@@ -43,7 +43,7 @@ export default function MasterShiftTemplateForm({
         {error && (
           <Alert variant="destructive">
             <AlertCircleIcon />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Lỗi</AlertTitle>
             <AlertDescription>
               <p>{error}</p>
             </AlertDescription>
@@ -54,9 +54,9 @@ export default function MasterShiftTemplateForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>Tên</FormLabel>
               <FormControl>
-                <Input placeholder="Morning Shift" {...field} />
+                <Input placeholder="Ca sáng" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -67,7 +67,7 @@ export default function MasterShiftTemplateForm({
           name="abbreviation"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Abbreviation</FormLabel>
+              <FormLabel>Viết tắt</FormLabel>
               <FormControl>
                 <Input placeholder="AM" {...field} />
               </FormControl>
@@ -81,7 +81,7 @@ export default function MasterShiftTemplateForm({
             name="startTime"
             render={({ field }) => (
               <FormItem className="flex-1">
-                <FormLabel>Start time</FormLabel>
+                <FormLabel>Bắt đầu</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -94,7 +94,7 @@ export default function MasterShiftTemplateForm({
             name="endTime"
             render={({ field }) => (
               <FormItem className="flex-1">
-                <FormLabel>End time</FormLabel>
+                <FormLabel>Kết thúc</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -108,17 +108,17 @@ export default function MasterShiftTemplateForm({
           name="status"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Status</FormLabel>
+              <FormLabel>Trạng thái</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select status" />
+                    <SelectValue placeholder="Chọn trạng thái" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
                   {SHIFT_STATUS.map((status) => (
                     <SelectItem key={status} value={status}>
-                      {status}
+                      {SHIFT_STATUS_LABEL[status]}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -132,9 +132,9 @@ export default function MasterShiftTemplateForm({
           name="note"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Note</FormLabel>
+              <FormLabel>Ghi chú</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} value={field.value ?? ""} />
               </FormControl>
               <FormMessage />
             </FormItem>

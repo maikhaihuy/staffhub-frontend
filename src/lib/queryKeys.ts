@@ -58,6 +58,12 @@ export const queryKeys = {
     byMasterShiftTemplate: (branchId: number, masterShiftTemplateId: number) =>
       ["subShiftTemplates", "byMasterShiftTemplate", branchId, masterShiftTemplateId],
   },
+  branchScheduleConfigs: {
+    byBranch: (branchId: number) => ["branchScheduleConfigs", "byBranch", branchId],
+  },
+  coverageRequirements: {
+    byBranch: (branchId: number) => ["coverageRequirements", "byBranch", branchId],
+  },
   taskTemplates: {
     byBranch: (branchId: number) => ["taskTemplates", "byBranch", branchId],
   },

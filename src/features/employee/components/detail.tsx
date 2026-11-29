@@ -17,7 +17,9 @@ import {
 } from "@/components/ui/dialog";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useAbility } from "@/features/auth/hooks/useAbility";
+import { allowedBranchIds } from "@/lib/casl/branchScope";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -31,7 +33,15 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
   const formId = "employee-form";
 
   const { data: employee, isLoading } = useGetEmployee(id);
-  const { data: branches = [], isLoading: isBranchesLoading } = useGetBranches();
+  const { ability } = useAbility();
+  const { data: allBranches, isLoading: isBranchesLoading } = useGetBranches();
+  // Only offer branches the user manages (every branch for Admin). A branch the
+  // employee already has but the user doesn't manage stays in branchIds - it's
+  // just not shown, so saving never drops it.
+  const branches = useMemo(() => {
+    const ids = allowedBranchIds(ability, id ? "update" : "create", "employees");
+    return (allBranches ?? []).filter((b) => ids === null || ids.includes(b.id));
+  }, [ability, allBranches, id]);
 
   const form = useForm<EmployeeFormValues>({
     resolver: zodResolver(employeeFormSchema),
@@ -44,7 +54,16 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
   // Reset form when employeeData changes (for edit)
   useEffect(() => {
     if (employee) {
-      form.reset(employee);
+      form.reset({
+        ...employee,
+        // The API embeds `branches`; the form edits `branchIds`.
+        branchIds: employee.branches?.map((b) => b.id) ?? [],
+        // <input type="date"> wants YYYY-MM-DD; a @db.Date is UTC midnight,
+        // so the first 10 chars are the calendar day.
+        terminationDate: employee.terminationDate
+          ? employee.terminationDate.slice(0, 10)
+          : null,
+      });
     } else {
       form.reset({
         fullName: "",
@@ -68,10 +87,15 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
       ...data,
       fullName: data.fullName.trim(),
       phoneNumber: data.phoneNumber.replace(/[^0-9+()-\s]/g, "").trim(),
+      // Edit: empty clears it (null). Create: empty is simply omitted.
+      terminationDate: data.terminationDate || (employee?.id ? null : undefined),
     };
 
     if (employee && employee.id) {
-      updateMutation.mutate({ id: employee.id, ...sanitizedData });
+      updateMutation.mutate(
+        { id: employee.id, ...sanitizedData },
+        { onSuccess: () => setOpen(false) }
+      );
     } else {
       createMutation.mutate(sanitizedData, {
         onSuccess: (created) => {
@@ -104,8 +128,8 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
       <DrawerForm
         open={open}
         setOpen={setOpen}
-        title={employee ? "Edit Employee" : "Create Employee"}
-        description={employee ? "Edit employee details" : "Create a new employee"}
+        title={employee ? "Sửa nhân viên" : "Thêm nhân viên"}
+        description={employee ? "Cập nhật thông tin nhân viên" : "Tạo nhân viên mới"}
         isPreventInteractOutside={loading || isDirty}
         footer={
           <>
@@ -115,7 +139,7 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
               className="bg-blue-600 text-white py-2 px-4 rounded"
               disabled={loading || !isDirty}
             >
-              {loading ? "Saving..." : "Save"}
+              {loading ? "Đang lưu..." : "Lưu"}
             </Button>
             <Button
               variant="outline"
@@ -123,7 +147,7 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
               onClick={() => handleDiscard()}
               disabled={loading || !isDirty}
             >
-              Discard
+              Huỷ thay đổi
             </Button>
           </>
         }

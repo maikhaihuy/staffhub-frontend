@@ -88,6 +88,22 @@ export const API_ENDPOINTS = {
     BY_ID: (id: number) => `/sub-shifts/${id}`,
   },
 
+  // Branch Schedule Configs (1:1 with Branch - khung limit per employee per
+  // day, partial availability toggle). BY_BRANCH 404s when the branch has
+  // no config yet.
+  BRANCH_SCHEDULE_CONFIGS: {
+    BASE: '/branch-schedule-configs',
+    BY_BRANCH: (branchId: number) => `/branch-schedule-configs/branch/${branchId}`,
+    BY_ID: (id: number) => `/branch-schedule-configs/${id}`,
+  },
+
+  // Coverage Requirements (time-window minimum headcount per branch, e.g.
+  // Sunday 10:00-16:00 >= 3 people)
+  COVERAGE_REQUIREMENTS: {
+    BASE: '/coverage-requirements',
+    BY_ID: (id: number) => `/coverage-requirements/${id}`,
+  },
+
   // Sub Shift Templates (a MAIN/SUPPORT staffing slot inside a MasterShiftTemplate)
   SUB_SHIFT_TEMPLATES: {
     BASE: '/sub-shift-templates',

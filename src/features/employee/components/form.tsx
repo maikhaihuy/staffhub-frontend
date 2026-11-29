@@ -10,6 +10,7 @@ import {
   FormItem,
   FormLabel,
   FormControl,
+  FormDescription,
   FormMessage,
 } from "@/components/ui/form";
 import { AlertCircleIcon } from "lucide-react";
@@ -48,7 +49,7 @@ export default function EmployeeForm({
         {error && (
           <Alert variant="destructive">
             <AlertCircleIcon />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Lỗi</AlertTitle>
             <AlertDescription>
               <p>{error}</p>
             </AlertDescription>
@@ -76,6 +77,24 @@ export default function EmployeeForm({
               <FormControl>
                 <Input placeholder="0987654321" {...field} />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="terminationDate"
+          render={({ field }) => (
+            <FormItem className="max-w-xs">
+              <FormLabel>Ngày nghỉ việc</FormLabel>
+              <FormControl>
+                <Input
+                  type="date"
+                  value={field.value ?? ""}
+                  onChange={(e) => field.onChange(e.target.value || null)}
+                />
+              </FormControl>
+              <FormDescription>Để trống nếu nhân viên vẫn đang làm.</FormDescription>
               <FormMessage />
             </FormItem>
           )}

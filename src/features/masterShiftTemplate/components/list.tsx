@@ -16,7 +16,7 @@ export default function MasterShiftTemplateList({
 }: MasterShiftTemplateListProps) {
   const { data: templates, isLoading } = useGetMasterShiftTemplatesByBranch(branchId);
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <p>Đang tải...</p>;
 
   return (
     <div className="overflow-hidden rounded-lg border">

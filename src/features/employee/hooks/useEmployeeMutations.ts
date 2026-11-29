@@ -29,7 +29,7 @@ export const useCreateEmployee = (form?: FormErrorSetter) =>
 export const useUpdateEmployee = (form?: FormErrorSetter) =>
   useAppMutation<Employee, UpdateEmployeeInput>(({ id, ...data }) => employeeService.update(id, data), {
     invalidateKey: queryKeys.employees.all(),
-    successMessage: "Employee updated",
+    successMessage: "Đã cập nhật nhân viên",
     form,
   });
 
@@ -43,5 +43,5 @@ export const useUpdateMyProfile = (form?: FormErrorSetter) =>
 export const useDeleteEmployee = () =>
   useAppMutation<void, number>((id) => employeeService.remove(id), {
     invalidateKey: queryKeys.employees.all(),
-    successMessage: "Employee deleted",
+    successMessage: "Đã xoá nhân viên",
   });

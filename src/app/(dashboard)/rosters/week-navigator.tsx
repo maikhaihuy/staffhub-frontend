@@ -12,17 +12,17 @@ interface WeekNavigatorProps {
 export function WeekNavigator({ weekDays, onPrevious, onNext, onThisWeek }: WeekNavigatorProps) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <Button variant="outline" size="icon" aria-label="Previous week" onClick={onPrevious}>
+      <Button variant="outline" size="icon" aria-label="Tuần trước" onClick={onPrevious}>
         <ChevronLeft className="h-4 w-4" />
       </Button>
       <Button variant="outline" onClick={onThisWeek}>
-        This week
+        Tuần này
       </Button>
-      <Button variant="outline" size="icon" aria-label="Next week" onClick={onNext}>
+      <Button variant="outline" size="icon" aria-label="Tuần sau" onClick={onNext}>
         <ChevronRight className="h-4 w-4" />
       </Button>
       <span className="text-sm text-muted-foreground px-2">
-        {weekDays[0].date.toLocaleDateString()} - {weekDays[6].date.toLocaleDateString()}
+        {weekDays[0].date.toLocaleDateString("vi-VN")} - {weekDays[6].date.toLocaleDateString("vi-VN")}
       </span>
     </div>
   );

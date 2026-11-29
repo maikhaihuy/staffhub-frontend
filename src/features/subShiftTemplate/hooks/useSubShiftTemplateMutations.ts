@@ -19,7 +19,7 @@ export const useCreateSubShiftTemplate = (
         branchId,
         masterShiftTemplateId
       ),
-      successMessage: "Sub-shift added",
+      successMessage: "Đã thêm khung",
       form,
     }
   );
@@ -36,7 +36,7 @@ export const useUpdateSubShiftTemplate = (
         branchId,
         masterShiftTemplateId
       ),
-      successMessage: "Sub-shift updated",
+      successMessage: "Đã cập nhật khung",
       form,
     }
   );
@@ -47,5 +47,5 @@ export const useDeleteSubShiftTemplate = (branchId: number, masterShiftTemplateI
       branchId,
       masterShiftTemplateId
     ),
-    successMessage: "Sub-shift removed",
+    successMessage: "Đã xoá khung",
   });

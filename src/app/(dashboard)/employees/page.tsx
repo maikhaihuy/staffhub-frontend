@@ -10,6 +10,12 @@ import { useDeleteEmployee } from "@/features/employee/hooks/useEmployeeMutation
 import { ColumnConfig } from "@/components/shared/generic-table";
 import { Pen, PlusCircle, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
+
+// Left on or before today (compared as calendar days, not instants).
+const isTerminated = (employee: Employee) =>
+  !!employee.terminationDate &&
+  employee.terminationDate.slice(0, 10) <= toDateOnlyString(new Date());
 
 export default function EmployeePage() {
   const deleteMutation = useDeleteEmployee();
@@ -18,12 +24,18 @@ export default function EmployeePage() {
     () => [
       {
         key: "fullName",
-        label: "Name",
+        label: "Tên",
         className: "w-2/8 font-medium",
+        render: (employee) => (
+          <div className="flex items-center gap-2">
+            <span>{employee.fullName}</span>
+            {isTerminated(employee) && <Badge variant="secondary">Đã nghỉ</Badge>}
+          </div>
+        ),
       },
       {
         key: "phoneNumber",
-        label: "Phone",
+        label: "Số điện thoại",
         className: "w-1/8 hidden md:table-cell",
       },
       {
@@ -34,7 +46,7 @@ export default function EmployeePage() {
           <div className="flex flex-col gap-1">
             {(employee.branches ?? []).map((branch) => (
               <Badge key={branch.id} variant="outline" className="capitalize">
-                Branch {branch.name}
+                {branch.name}
               </Badge>
             ))}
           </div>
@@ -59,7 +71,7 @@ export default function EmployeePage() {
             <Button
               variant="ghost"
               onClick={() => {
-                if (window.confirm(`Delete employee "${employee.fullName}"?`)) {
+                if (window.confirm(`Xoá nhân viên "${employee.fullName}"?`)) {
                   deleteMutation.mutate(employee.id);
                 }
               }}

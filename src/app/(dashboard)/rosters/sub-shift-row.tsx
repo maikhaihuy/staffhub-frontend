@@ -53,7 +53,7 @@ export function SubShiftRow({ branchId, subShift }: SubShiftRowProps) {
     ? [
         {
           id: singleAssignment.employeeId,
-          fullName: singleAssignment.employee?.fullName ?? "Unknown",
+          fullName: singleAssignment.employee?.fullName ?? "Không rõ",
           isAvailable: registeredIds.has(singleAssignment.employeeId),
         },
         ...availableForNewPick,
@@ -120,7 +120,7 @@ export function SubShiftRow({ branchId, subShift }: SubShiftRowProps) {
             <AssignmentControl
               subShiftId={subShift.id}
               items={availableForNewPick}
-              placeholder="Select employee"
+              placeholder="Chọn nhân viên"
               onDone={() => setAdding(false)}
             />
           ) : (

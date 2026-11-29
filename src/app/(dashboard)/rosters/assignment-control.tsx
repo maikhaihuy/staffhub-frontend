@@ -32,7 +32,7 @@ export function AssignmentControl({
   subShiftId,
   currentId,
   items,
-  placeholder = "Unassigned",
+  placeholder = "Chưa xếp",
   warning,
   className,
   onDone,
@@ -93,7 +93,7 @@ export function AssignmentControl({
             size="icon"
             variant="ghost"
             className="h-8 w-8 text-green-600 hover:text-green-700"
-            title="Confirm"
+            title="Xác nhận"
             disabled={createMutation.isPending}
             onClick={handleConfirm}
           >
@@ -104,7 +104,7 @@ export function AssignmentControl({
             size="icon"
             variant="ghost"
             className="h-8 w-8 text-muted-foreground"
-            title="Cancel"
+            title="Huỷ"
             onClick={handleCancel}
           >
             <X className="h-4 w-4" />

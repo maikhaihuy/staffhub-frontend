@@ -47,7 +47,7 @@ export function AppSwitcher({
                 <span className="truncate font-semibold">
                   {activeTeam.name}
                 </span>
-                <span className="truncate text-xs">{activeTeam.name}</span>
+                <span className="truncate text-xs">Quản lý nhân sự</span>
               </div>
               <ChevronsUpDown className="ml-auto" />
             </SidebarMenuButton>
