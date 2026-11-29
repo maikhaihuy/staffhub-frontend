@@ -89,7 +89,7 @@ export default function EmployeePage() {
   const [open, setOpen] = useState(false);
 
   return (
-    <RequireAbility action="read" subject="employees">
+    <RequireAbility action="update" subject="employees">
     <div className="flex flex-col gap-8">
       <div className="flex flex-row justify-between items-center">
         <div className="px-2 flex flex-col gap-2">
