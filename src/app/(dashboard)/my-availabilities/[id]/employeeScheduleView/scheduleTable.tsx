@@ -13,6 +13,9 @@ interface ScheduleTableProps {
   masterShifts: MasterShift[];
   myAvailability: Availability[];
   weekDays: Weekday[];
+  /** The week was refused with REGISTRATION_CLOSED - disable its actions. */
+  locked: boolean;
+  onRegistrationClosed: () => void;
 }
 
 // A khung is identified by its title and floating wall-clock times, so the
@@ -42,6 +45,8 @@ export default function ScheduleTable({
   masterShifts,
   myAvailability,
   weekDays,
+  locked,
+  onRegistrationClosed,
 }: ScheduleTableProps) {
   // The day's master shift for each template, for the days of this week.
   const findMasterShift = (templateId: number, dayKey: string) =>
@@ -92,6 +97,8 @@ export default function ScheduleTable({
                     subShift={subShift}
                     availability={existingAvailability}
                     closed={closed}
+                    locked={locked}
+                    onRegistrationClosed={onRegistrationClosed}
                   />
                 </ShiftBlock>
               ),

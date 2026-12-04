@@ -1,6 +1,6 @@
 import { Employee } from "@/features/employee/types";
 import { getTime } from "@/lib/utils/dateTimeHelpers";
-import { WeekAvailability, WeekDay, WeekKhung, WeekSchedule, WeekStatus } from "../types";
+import { WeekAssignment, WeekDay, WeekKhung, WeekSchedule, WeekStatus } from "../types";
 
 const DAY_LABEL = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
 const DAY_SHORT = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
@@ -68,9 +68,24 @@ const shortTime = (iso: string) => {
   return t.endsWith(":00") ? String(Number(t.slice(0, 2))) : t;
 };
 
-/** `x` for a whole-khung registration, `10-12` for a custom window. */
-export const formatWindow = (a: Pick<WeekAvailability, "startTime" | "endTime">) =>
+/** A registration's or an assignment's window; null/absent times = whole khung. */
+type WindowLike = { startTime?: string | null; endTime?: string | null };
+
+/** `x` for a whole-khung window, `10-12` for a custom one. */
+export const formatWindow = (a: WindowLike) =>
   a.startTime && a.endTime ? `${shortTime(a.startTime)}-${shortTime(a.endTime)}` : "x";
+
+/** `10:00 – 12:00` for a custom window, "cả khung" otherwise. */
+export const formatWindowLong = (a: WindowLike) =>
+  a.startTime && a.endTime
+    ? `${getTime(new Date(a.startTime))} – ${getTime(new Date(a.endTime))}`
+    : "cả khung";
+
+/** An assignment's planned window in `formatWindow`'s shape. */
+export const plannedWindow = (a: Pick<WeekAssignment, "plannedStartTime" | "plannedEndTime">) => ({
+  startTime: a.plannedStartTime,
+  endTime: a.plannedEndTime,
+});
 
 export const khungRange = (k: Pick<WeekKhung, "startTime" | "endTime">) =>
   `${getTime(new Date(k.startTime))}–${getTime(new Date(k.endTime))}`;
@@ -78,20 +93,26 @@ export const khungRange = (k: Pick<WeekKhung, "startTime" | "endTime">) =>
 export const activeAvailabilities = (k: WeekKhung) =>
   k.availabilities.filter((a) => a.status !== "CANCELLED");
 
-const khungHours = (k: WeekKhung) => {
-  const ms = new Date(k.endTime).getTime() - new Date(k.startTime).getTime();
+const spanHours = (startTime: string, endTime: string) => {
+  const ms = new Date(endTime).getTime() - new Date(startTime).getTime();
   // A khung crossing midnight would be negative; wrap it.
   return (ms < 0 ? ms + 24 * 3_600_000 : ms) / 3_600_000;
 };
 
-/** Σ whole-khung hours per employee over the week, most hours first. */
+/** Planned window when set, otherwise the whole khung. */
+const assignmentHours = (k: WeekKhung, a: WeekAssignment) =>
+  a.plannedStartTime && a.plannedEndTime
+    ? spanHours(a.plannedStartTime, a.plannedEndTime)
+    : spanHours(k.startTime, k.endTime);
+
+/** Σ hours per employee over the week (planned window or whole khung), most hours first. */
 export const weeklyHours = (days: WeekDay[]) => {
   const map = new Map<number, { employeeId: number; name: string; hours: number }>();
   for (const day of days)
     for (const k of day.subShifts)
       for (const a of k.assignments) {
         const row = map.get(a.employeeId) ?? { employeeId: a.employeeId, name: a.employeeName, hours: 0 };
-        row.hours += khungHours(k);
+        row.hours += assignmentHours(k, a);
         map.set(a.employeeId, row);
       }
   return [...map.values()].sort((a, b) => b.hours - a.hours || a.name.localeCompare(b.name, "vi"));

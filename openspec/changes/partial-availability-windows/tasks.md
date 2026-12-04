@@ -1,34 +1,34 @@
 ## 1. Shared pieces
 
-- [ ] 1.1 `src/components/schedule/time-window-fields.tsx`: Cả khung / Một phần radio + Vào / Ra selects, 30′ steps built from the khung's own datetime with UTC getters; value `{ startTime, endTime } | null`; a window equal to the khung → `null`
-- [ ] 1.2 `WindowSheet` shell (Dialog desktop / Drawer mobile via `useIsMobile`) with title, description, body, footer
-- [ ] 1.3 `formatWindow` accepts `{ startTime, endTime }` of either an availability or an assignment (`planned*`); add `formatWindowLong` → `HH:mm – HH:mm` / "cả khung"
+- [x] 1.1 `src/components/schedule/time-window-fields.tsx`: Cả khung / Một phần radio + Vào / Ra selects, 30′ steps built from the khung's own datetime with UTC getters; value `{ startTime, endTime } | null`; a window equal to the khung → `null`
+- [x] 1.2 `WindowSheet` shell (Dialog desktop / Drawer mobile via `useIsMobile`) with title, description, body, footer
+- [x] 1.3 `formatWindow` accepts `{ startTime, endTime }` of either an availability or an assignment (`planned*`); add `formatWindowLong` → `HH:mm – HH:mm` / "cả khung"
 
 ## 2. Staff registration (`/my-availabilities/[id]`)
 
-- [ ] 2.1 `useUpdateAvailability` (PATCH) and Vietnamese success toasts ("Đã đăng ký ca", "Đã cập nhật đăng ký", "Đã huỷ đăng ký")
-- [ ] 2.2 `AvailabilityItem`: Đăng ký → sheet; `REGISTERED` → window + Thay đổi (sheet pre-filled, Huỷ đăng ký inside); `ASSIGNED` → "Đã được xếp ca" + window; closed unchanged
-- [ ] 2.3 Save paths: new → POST (with/without times); edit → PATCH with times; Một phần → Cả khung → DELETE then POST; Huỷ → DELETE
-- [ ] 2.4 Deadline line "Hạn đăng ký: hết Thứ 7 trước tuần làm."; on `details.code === "REGISTRATION_CLOSED"` set a page flag for (branch, week) → amber "Đã hết hạn đăng ký tuần này." and disable the week's buttons; reset on week/branch change
+- [x] 2.1 `useUpdateAvailability` (PATCH) and Vietnamese success toasts ("Đã đăng ký ca", "Đã cập nhật đăng ký", "Đã huỷ đăng ký")
+- [x] 2.2 `AvailabilityItem`: Đăng ký → sheet; `REGISTERED` → window + Thay đổi (sheet pre-filled, Huỷ đăng ký inside); `ASSIGNED` → "Đã được xếp ca" + window; closed unchanged
+- [x] 2.3 Save paths: new → POST (with/without times); edit → PATCH with times; Một phần → Cả khung → DELETE then POST; Huỷ → DELETE
+- [x] 2.4 Deadline line "Hạn đăng ký: hết Thứ 7 trước tuần làm."; on `details.code === "REGISTRATION_CLOSED"` set a page flag for (branch, week) → amber "Đã hết hạn đăng ký tuần này." and disable the week's buttons; reset on week/branch change
 
 ## 3. Manager week screen (`/rosters`)
 
-- [ ] 3.1 `WeekAssignment` + `assignmentSchema` gain `plannedStartTime/plannedEndTime`
-- [ ] 3.2 Chip label `Tên` / `Tên 10-12`
-- [ ] 3.3 `useUpdateAssignmentWindow` (PATCH `/assignments/:id`, invalidates week / assignments / masterShifts / availability)
-- [ ] 3.4 "Giờ làm" sheet from the chip name (only with `update assignments`), shows the person's registration window, Cả khung → `null` for both
-- [ ] 3.5 `weeklyHours` uses the planned window when set
+- [x] 3.1 `WeekAssignment` + `assignmentSchema` gain `plannedStartTime/plannedEndTime`
+- [x] 3.2 Chip label `Tên` / `Tên 10-12`
+- [x] 3.3 `useUpdateAssignmentWindow` (PATCH `/assignments/:id`, invalidates week / assignments / masterShifts / availability)
+- [x] 3.4 "Giờ làm" sheet from the chip name (only with `update assignments`), shows the person's registration window, Cả khung → `null` for both
+- [x] 3.5 `weeklyHours` uses the planned window when set
 
 ## 4. Other screens
 
-- [ ] 4.1 `/my-calendars`: print planned window when set, khung otherwise (placement by khung)
-- [ ] 4.2 Branch schedule settings: drop `allowCustomAvailabilityTime` from schema, defaults, reset mapping and the checkbox
-- [ ] 4.3 grep: no `getHours()`/`getMinutes()` in touched files; no `allowCustomAvailabilityTime` left in `src/`
+- [x] 4.1 `/my-calendars`: print planned window when set, khung otherwise (placement by khung)
+- [x] 4.2 Branch schedule settings: drop `allowCustomAvailabilityTime` from schema, defaults, reset mapping and the checkbox
+- [x] 4.3 grep: no `getHours()`/`getMinutes()` in touched files; no `allowCustomAvailabilityTime` left in `src/`
 
 ## 5. Verify
 
-- [ ] 5.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean
-- [ ] 5.2 Smoke test on local backend (DEV week 07/12 or later, accounts from QA notes), desktop + 390 px
+- [x] 5.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean
+- [x] 5.2 Smoke test on local backend (DEV week 07/12 or later, accounts from QA notes), desktop + 390 px
 - [ ] 5.3 Run `spec-reviewer` and `code-reviewer`, record findings + fixes in `review.md`
 
 ## 6. Manual QA checklist (Quin)

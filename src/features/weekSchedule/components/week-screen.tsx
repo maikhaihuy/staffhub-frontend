@@ -75,6 +75,7 @@ export function WeekScreen() {
     canPublish: ability.can("publish", "master-shifts"),
     canAssign: ability.can("create", "assignments"),
     canUnassign: ability.can("delete", "assignments"),
+    canSetWindow: ability.can("update", "assignments"),
     canCloseDay: ability.can("update", "master-shifts"),
     canCloseKhung: ability.can("update", "sub-shifts"),
   };
@@ -185,6 +186,7 @@ function WeekBody({
     canPublish: boolean;
     canAssign: boolean;
     canUnassign: boolean;
+    canSetWindow: boolean;
     canCloseDay: boolean;
     canCloseKhung: boolean;
   };

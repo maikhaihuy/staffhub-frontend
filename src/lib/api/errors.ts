@@ -27,6 +27,12 @@ export function isPasswordChangeRequiredError(error: AxiosError): boolean {
   return data?.details?.code === 'PASSWORD_CHANGE_REQUIRED';
 }
 
+/** The backend's machine-readable `details.code` (e.g. `REGISTRATION_CLOSED`), if any. */
+export function getErrorCode(error: unknown): string | undefined {
+  const data = (error as AxiosError | undefined)?.response?.data as ValidationErrorBody | undefined;
+  return data?.details?.code;
+}
+
 export function normalizeFieldPath(field: string): string {
   return field.replace(/\[(\d+)\]/g, ".$1");
 }

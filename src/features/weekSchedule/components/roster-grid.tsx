@@ -13,18 +13,25 @@ import { cn } from "@/lib/utils/cn";
 import { toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
 import { Employee } from "@/features/employee/types";
 import { useSetDayClosed, useSetKhungClosed, useUnassign } from "../hooks";
-import { WeekDay, WeekKhung } from "../types";
-import { dateKey, dayShortLabel, khungColumns, khungRange } from "../utils/week";
+import { WeekAssignment, WeekDay, WeekKhung } from "../types";
+import { dateKey, dayShortLabel, formatWindow, khungColumns, khungRange, plannedWindow } from "../utils/week";
 import { AssignPicker } from "./assign-picker";
+import { WorkWindowSheet } from "./work-window-sheet";
 
 export interface RosterPermissions {
   canAssign: boolean;
   canUnassign: boolean;
+  /** `update assignments`: open "Giờ làm" from a chip. */
+  canSetWindow: boolean;
   canCloseDay: boolean;
   canCloseKhung: boolean;
 }
 
 const stop = (e: MouseEvent | KeyboardEvent) => e.stopPropagation();
+
+/** `Tên` for the whole khung, `Tên 10-12` with a planned window. */
+const chipLabel = (a: WeekAssignment) =>
+  a.plannedStartTime && a.plannedEndTime ? `${a.employeeName} ${formatWindow(plannedWindow(a))}` : a.employeeName;
 
 function ClosedMenu({
   closed,
@@ -66,6 +73,7 @@ function KhungCell({
 }) {
   const { mutate: unassign, isPending: removing } = useUnassign();
   const { mutate: setClosed, isPending: closing } = useSetKhungClosed();
+  const [editing, setEditing] = useState<WeekAssignment | null>(null);
   const menu = perms.canCloseKhung && (
     <ClosedMenu
       closed={khung.isClosed}
@@ -118,7 +126,22 @@ function KhungCell({
             key={a.id}
             className="inline-flex items-center gap-0.5 rounded-full bg-primary/10 py-0.5 pl-2 pr-0.5 text-xs font-medium text-foreground"
           >
-            {a.employeeName}
+            {perms.canSetWindow ? (
+              <button
+                type="button"
+                aria-label={`Giờ làm của ${a.employeeName}`}
+                className="rounded-full hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setEditing(a);
+                }}
+                onKeyDown={stop}
+              >
+                {chipLabel(a)}
+              </button>
+            ) : (
+              chipLabel(a)
+            )}
             {perms.canUnassign && (
               <button
                 type="button"
@@ -149,6 +172,19 @@ function KhungCell({
         </span>
         {menu}
       </div>
+      {editing && (
+        // React events bubble through the dialog's portal: keep clicks and
+        // keys inside the sheet from reaching this cell's "open picker".
+        <span className="contents" onClick={stop} onKeyDown={stop}>
+          <WorkWindowSheet
+            open
+            onOpenChange={(open) => !open && setEditing(null)}
+            dayLabel={dayShortLabel(day.workDate)}
+            khung={khung}
+            assignment={khung.assignments.find((a) => a.id === editing.id) ?? editing}
+          />
+        </span>
+      )}
     </div>
   );
 }

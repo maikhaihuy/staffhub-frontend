@@ -12,6 +12,9 @@ export interface WeekAssignment {
   employeeId: number;
   employeeName: string;
   availabilityId: number | null;
+  /** Planned window inside the khung (floating); null = whole khung. */
+  plannedStartTime: string | null;
+  plannedEndTime: string | null;
   status: WorkSlotStatus;
   note: string | null;
 }

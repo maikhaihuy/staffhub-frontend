@@ -1,7 +1,7 @@
 import { WeekDay } from "../types";
 import { formatHours, weeklyHours } from "../utils/week";
 
-/** Whole-khung hours per employee this week, to balance hours by eye (QĐ-20). */
+/** Planned hours per employee this week (window or whole khung), to balance hours by eye (QĐ-20). */
 export function HoursFooter({ days }: { days: WeekDay[] }) {
   const rows = weeklyHours(days);
   if (rows.length === 0) return null;
