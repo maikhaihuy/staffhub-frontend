@@ -51,6 +51,7 @@ export const queryKeys = {
     byWeek: (branchId: number, weekStart: string) => ["weekSchedule", branchId, weekStart],
   },
   masterShifts: {
+    all: () => ["masterShifts"],
     list: (filter: { branchId?: number; from?: string; to?: string }) => ["masterShifts", "list", filter],
     detail: (id: number) => ["masterShifts", "detail", id],
   },

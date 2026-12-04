@@ -103,7 +103,7 @@ export default function AvailabilityItem({
             disabled={isRegistering}
             className="w-full"
           >
-            Register
+            Đăng ký
           </Button>
         ) : canUnregister ? (
           <Button
@@ -113,7 +113,7 @@ export default function AvailabilityItem({
             disabled={isUnregistering}
             className="w-full"
           >
-            Unregister
+            Huỷ đăng ký
           </Button>
         ) : (
           <div className="text-xs text-muted-foreground text-center py-1 px-2">

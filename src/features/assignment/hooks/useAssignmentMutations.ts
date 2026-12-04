@@ -2,7 +2,6 @@ import { useAppMutation } from "@/lib/hooks/common/useAppMutation";
 import { queryKeys } from "@/lib/queryKeys";
 import {
   Assignment,
-  CreateAssignmentDTO,
   UpdateAssignmentInput,
   CheckInDTO,
   CheckOutDTO,
@@ -12,15 +11,6 @@ import { assignmentService } from "../services/assignment.service";
 // Assignments are cached under `byEmployee` keys (one per employee), so
 // mutations invalidate the whole `["assignments"]` prefix rather than one
 // narrow key.
-export const useCreateAssignment = () =>
-  useAppMutation<Assignment, CreateAssignmentDTO>(
-    (data) => assignmentService.create(data),
-    {
-      invalidateKey: queryKeys.assignments.all(),
-      successMessage: "Assignment created",
-    }
-  );
-
 export const useUpdateAssignment = () =>
   useAppMutation<Assignment, UpdateAssignmentInput>(
     ({ id, ...data }) => assignmentService.update(id, data),

@@ -59,13 +59,16 @@ function PickerBody({ khung, staff, onDone }: { khung: WeekKhung; staff: Employe
   const registrants = activeAvailabilities(khung);
   const registeredIds = new Set(registrants.map((a) => a.employeeId));
   const others = staff.filter((e) => !registeredIds.has(e.id));
+  const full = khung.maxAssignments != null && khung.assignments.length >= khung.maxAssignments;
 
   const pick = (employeeId: number, availabilityId?: number) =>
     assign({ employeeId, subShiftId: khung.id, availabilityId }, { onSuccess: onDone });
 
   const action = (employeeId: number, availabilityId?: number) =>
-    assigned.has(employeeId) ? (
-      <span className="w-16 text-right text-sm text-muted-foreground">Đã xếp</span>
+    assigned.has(employeeId) || full ? (
+      <span className="w-16 text-right text-sm text-muted-foreground">
+        {assigned.has(employeeId) ? "Đã xếp" : "Đủ người"}
+      </span>
     ) : (
       <Button
         size="sm"
