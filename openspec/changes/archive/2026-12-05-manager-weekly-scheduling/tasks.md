@@ -2,7 +2,7 @@
 
 - [x] 1.1 Confirm against backend `develop`: week DTO fields, `SetClosedDto { isClosed }`, `MasterShift`/`SubShift` responses carry `publishedAt`/`isClosed`, template `status` values
 - [x] 1.2 Check with a seeded Manager that `GET /employees` returns the managed branch's staff (if not → note for Ben in the PR, no workaround) — OK: Manager `0900000009` gets both DEV staff
-- [ ] 1.3 After PR #42 (B15 archive) merges: rebase on `origin/develop` and add a delta for "Availability review and employee pages gate on a write action" (`/availabilities` now redirects, no nav entry); re-run `openspec validate --strict`
+- [x] 1.3 After PR #42 (B15 archive) merges: rebase on `origin/develop` and add a delta for "Availability review and employee pages gate on a write action" (`/availabilities` now redirects, no nav entry); re-run `openspec validate --strict`
 
 ## 2. Data layer
 
@@ -43,7 +43,7 @@
 - [x] 6.1 `pnpm exec tsc --noEmit` passes
 - [x] 6.2 `pnpm lint` passes
 - [x] 6.3 `pnpm build` passes
-- [ ] 6.4 Manual (QA) on a re-seeded DB, NVL branch, week of next Monday:
+- [x] 6.4 Manual (QA) on a re-seeded DB, NVL branch, week of next Monday:
   - **Manager NVL** (`0900000009` or the seeded NVL manager): sidebar has "Lịch làm việc", no "Ca đăng ký"; only NVL tab. Week shows "Chưa mở" → **Mở đăng ký tuần** → `POST /schedules/weeks {branchId, weekStart}` 201 → 7 days × 3 khung, "Nháp", deadline line.
   - As two employees register (one whole Sáng Mon, one 10–12): Tab Đăng ký shows `x` and `10-12`; every staff member has a row.
   - Tab Lịch, Mon Sáng → picker lists the two registrants first, others "Chưa đăng ký"; pick → `POST /assignments {employeeId, subShiftId, availabilityId}` 201, counter `1/2`; ✕ → `DELETE /assignments/:id`.
