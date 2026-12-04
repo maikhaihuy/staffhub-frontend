@@ -40,16 +40,19 @@ See proposal.md for why. Current state (frontend `develop` @ `93f270b`, backend 
 │ Chọn những ca bạn đi làm được. Bạn có thể đổi hoặc huỷ khi quản lý chưa xếp ca. │
 │ Hạn đăng ký: hết Thứ 7 trước tuần làm.                                        │
 └──────────────────────────────────────────────────────────────────────────────┘
-         T2 07/12            T3 08/12               …
-Sáng   ┌ Sáng ─────────┐   ┌ Sáng ──────────────┐
-       │ 08:00 - 12:00 │   │ 08:00 - 12:00      │
-       │  [ Đăng ký ]  │   │ ● Đã đăng ký       │
-       └───────────────┘   │   10:00 – 12:00    │
-                           │  [ Thay đổi ]      │
-                           └────────────────────┘
+               T2 07/12            T3 08/12                 …
+Sáng         ┌ Sáng ─────────┐   ┌ Sáng ────────────────┐
+08:00–12:00  │  [ Đăng ký ]  │   │ ● Đã đăng ký, chờ    │
+             └───────────────┘   │   xếp ca             │
+                                 │   10:00 – 12:00      │
+                                 │  [ Thay đổi ]        │
+                                 └──────────────────────┘
 ```
-- A block keeps today's badge (khung hours, orange when registered, green when `ASSIGNED`).
-- Under the badge:
+- Rows are khung, labelled with the khung's title and hours (#46, `fix-availability-khung-rows`);
+  the block itself never repeats the khung hours.
+- A registered block keeps today's status badge (orange "Đã đăng ký, chờ xếp ca", green "Đã được
+  xếp ca"); an unregistered block has no badge.
+- Under the badge (or alone):
   - not registered → **Đăng ký**;
   - `REGISTERED` → "cả khung" or `10:00 – 12:00` + **Thay đổi**;
   - `ASSIGNED` → "Đã được xếp ca" + the window, no action;
@@ -166,8 +169,9 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
 - [DELETE+POST isn't atomic] → this happens only on "Một phần → Cả khung", and only while the
   registration is `REGISTERED`. On a POST failure the toast shows the message and the block shows
   "Đăng ký" again (honest state).
-- [Staff grid cells are already cramped (hardcoded period bands, P2-FE follow-up)] → the sheet keeps
-  the block to one line + one button. The period-band issue stays out of scope.
+- [Staff grid cells are narrow (112 px minimum day column)] → the block holds at most the status
+  badge, one window line and one button; everything else lives in the sheet. Khung hours are in the
+  row label since #46, so the window line is the only time shown in the block.
 - [Fixed deadline text is wrong if a branch changes `availabilityCloseHoursBefore`] → accepted by Q2.
   Both branches use 24 h.
 

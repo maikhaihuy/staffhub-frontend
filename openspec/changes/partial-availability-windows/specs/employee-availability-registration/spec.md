@@ -57,8 +57,9 @@ for a value in the enum).
 
 #### Scenario: Registration pending assignment
 - **WHEN** an `Availability` record's `status` is `REGISTERED`
-- **THEN** the sub-shift's block shows the registered badge, the window ("cả khung" or
-  `HH:mm – HH:mm`) and an active "Thay đổi" action
+- **THEN** the sub-shift's block shows the "Đã đăng ký, chờ xếp ca" badge, the window ("cả khung"
+  or `HH:mm – HH:mm`) and an active "Thay đổi" action, without repeating the khung's hours (they
+  are in the row label)
 
 #### Scenario: Registration already built into a shift
 - **WHEN** an `Availability` record's `status` is `ASSIGNED`
@@ -67,4 +68,5 @@ for a value in the enum).
 
 #### Scenario: Cancelled registration
 - **WHEN** an `Availability` record's `status` is `CANCELLED`
-- **THEN** the sub-shift's block shows a plain status badge with no Register/Unregister action
+- **THEN** the sub-shift's block shows a plain "Đã huỷ" status badge with no Register/Unregister
+  action
