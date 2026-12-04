@@ -34,7 +34,6 @@ export const subShiftLiteSchema = subShiftFormSchema.extend({
   id: z.number(),
   // Backend P2a: true = Nghỉ (khung not run that day).
   isClosed: z.boolean().optional(),
-  requiredHeadcount: z.number().nullable().optional(),
   createdAt: z.string(),
   createdBy: z.number(),
   updatedAt: z.string(),

@@ -11,7 +11,8 @@ import { OpenWeekDTO } from "../types";
 /**
  * Every write on the week screen refetches the whole week (no optimistic
  * update - design.md Decision 2). Assignment/shift caches used by other
- * screens (my-calendars, my-availabilities) are invalidated too.
+ * screens (my-calendars, my-availabilities: assignments, master shifts and
+ * availability, whose status flips to ASSIGNED) are invalidated too.
  * Errors toast the API's own (Vietnamese) message via useAppMutation.
  */
 const useRefreshWeek = () => {
@@ -20,7 +21,8 @@ const useRefreshWeek = () => {
     Promise.all([
       qc.invalidateQueries({ queryKey: queryKeys.weekSchedule.all() }),
       qc.invalidateQueries({ queryKey: queryKeys.assignments.all() }),
-      qc.invalidateQueries({ queryKey: ["masterShifts"] }),
+      qc.invalidateQueries({ queryKey: queryKeys.masterShifts.all() }),
+      qc.invalidateQueries({ queryKey: queryKeys.availability.all() }),
     ]).then(() => undefined);
 };
 

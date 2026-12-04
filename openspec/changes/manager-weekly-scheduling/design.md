@@ -79,7 +79,7 @@ Giờ trong tuần:  An · 12h   Bình · 8h   Chi · 4h
 |---|---|
 | Loading | header + skeleton grid |
 | Error | API message + [Thử lại] |
-| Chưa mở | chip "Chưa mở", card "Tuần này chưa mở đăng ký." + [Mở đăng ký tuần]; both tabs show it |
+| Chưa mở | chip "Chưa mở", card "Tuần này chưa mở đăng ký." + [Mở đăng ký tuần]; the Lịch / Đăng ký tab bar is hidden (nothing to show in either) |
 | Some days missing | chip as computed + small line "Mới mở 5/7 ngày" + [Mở đăng ký tuần] (idempotent) |
 | Nháp | [Chốt lịch] |
 | Chốt một phần / Đã chốt | amber banner "Lịch đã chốt — thay đổi sẽ hiện ngay cho nhân viên"; [Chốt lịch] only while some day is unpublished |
@@ -107,7 +107,9 @@ min-width ~9rem; page has no horizontal scroll.
    `hooks/useWeekScheduleQueries.ts` + `Mutations`), endpoints under `API_ENDPOINTS.SCHEDULES.WEEKS`.
    Close toggles go into the existing `masterShift` / `subShift` services. Assign/unassign reuse
    `assignmentService` but via new hooks that invalidate the week key
-   `["week-schedule", branchId, weekStart]`. *Alternative*: compose from `/master-shifts` +
+   `["weekSchedule", branchId, weekStart]`; writes invalidate the `["weekSchedule"]` prefix plus
+   `["assignments"]` and `["masterShifts"]`, so `/my-calendars` and `/my-availabilities` don't show
+   stale data in the same session. *Alternative*: compose from `/master-shifts` +
    `/availability` per day like the old view — rejected, the week endpoint exists to avoid that.
 2. **Refetch after every write, no optimistic update.** Writes are few and a manager is the only
    writer; correctness (409s, counters, publish state) matters more than latency.
@@ -128,7 +130,8 @@ min-width ~9rem; page has no horizontal scroll.
 7. **URL state** via `useSearchParams` + `router.replace`; `week` normalised to its Monday.
 8. **`/availabilities`** becomes a tiny client redirect (`router.replace`) preserving `branchId`;
    folders/components of the old screens are deleted, plus hooks/services that end up unused
-   (checked with grep at the end).
+   (checked with grep at the end). `WeekNavigator` is still used by `/my-calendars` and
+   `/my-shift-history`, so it moves to `src/components/schedule/` instead of being deleted.
 9. **Staff registration fix** stays inside `scheduleTable.tsx`: map over `masterShift.subShifts`
    instead of `[0]`, and pass `closed: "day" | "khung" | null` to `AvailabilityItem`, which renders
    "Đóng cửa" / "Nghỉ" and hides actions. The screen keeps its current data source (`/master-shifts`

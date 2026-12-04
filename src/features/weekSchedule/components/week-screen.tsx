@@ -13,6 +13,7 @@ import { useGetBranches } from "@/features/branch/hooks/useBranchQueries";
 import { useGetEmployees } from "@/features/employee/hooks/useEmployeeQueries";
 import { allowedBranchIds } from "@/lib/casl/branchScope";
 import { toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
+import { AxiosError } from "axios";
 import { ValidationErrorBody } from "@/lib/api/errors";
 import { useGetWeekSchedule } from "../hooks";
 import { addDays, branchStaff, mondayOf, weekStatus } from "../utils/week";
@@ -33,8 +34,13 @@ export function WeekScreen() {
   const pathname = usePathname();
   const params = useSearchParams();
   const { ability } = useAbility();
-  const { data: allBranches, isLoading: loadingBranches } = useGetBranches();
-  const { data: employees } = useGetEmployees();
+  const {
+    data: allBranches,
+    isLoading: loadingBranches,
+    error: branchesError,
+    refetch: refetchBranches,
+  } = useGetBranches();
+  const employeesQuery = useGetEmployees();
 
   // Every branch for Admin; only the ones this Manager plans.
   const branches = useMemo(() => {
@@ -45,7 +51,11 @@ export function WeekScreen() {
 
   const thisMonday = mondayOf(toDateOnlyString(new Date()));
   const weekParam = params.get("week");
-  const weekStart = weekParam && /^\d{4}-\d{2}-\d{2}$/.test(weekParam) ? mondayOf(weekParam) : thisMonday;
+  // A malformed date (e.g. 2026-13-45) would make mondayOf throw; fall back.
+  const weekStart =
+    weekParam && /^\d{4}-\d{2}-\d{2}$/.test(weekParam) && !isNaN(Date.parse(weekParam))
+      ? mondayOf(weekParam)
+      : thisMonday;
   const tab: Tab = params.get("tab") === "dang-ky" ? "dang-ky" : "lich";
   const branchParam = Number(params.get("branchId"));
   const branchId =
@@ -113,7 +123,12 @@ export function WeekScreen() {
         </div>
       </div>
 
-      {!branches ? (
+      {branchesError ? (
+        <LoadError
+          message={apiMessage(branchesError, "Không tải được danh sách chi nhánh.")}
+          onRetry={() => refetchBranches()}
+        />
+      ) : !branches ? (
         <Skeleton className="h-9 w-full" />
       ) : (
         <Tabs value={String(branchId)} onValueChange={(v) => setParams({ branchId: v })}>
@@ -136,7 +151,12 @@ export function WeekScreen() {
           weekStart={weekStart}
           tab={tab}
           onTab={(t) => setParams({ tab: t })}
-          staff={branchStaff(employees, branchId, weekStart)}
+          staff={branchStaff(employeesQuery.data, branchId, weekStart)}
+          staffState={{
+            loading: employeesQuery.isLoading,
+            error: employeesQuery.error,
+            retry: () => employeesQuery.refetch(),
+          }}
           perms={perms}
         />
       )}
@@ -150,6 +170,7 @@ function WeekBody({
   tab,
   onTab,
   staff,
+  staffState,
   perms,
 }: {
   branchId: number;
@@ -157,6 +178,8 @@ function WeekBody({
   tab: Tab;
   onTab: (t: Tab) => void;
   staff: ReturnType<typeof branchStaff>;
+  /** The employee list feeds the Đăng ký rows and the picker's "Chưa đăng ký". */
+  staffState: { loading: boolean; error: unknown; retry: () => void };
   perms: {
     canOpen: boolean;
     canPublish: boolean;
@@ -168,7 +191,7 @@ function WeekBody({
 }) {
   const { data: week, isLoading, error, refetch, isFetching } = useGetWeekSchedule(branchId, weekStart);
 
-  if (isLoading) {
+  if (isLoading || staffState.loading) {
     return (
       <div className="space-y-3" aria-busy="true">
         <Skeleton className="h-6 w-64" />
@@ -179,19 +202,23 @@ function WeekBody({
   }
 
   if (error || !week) {
-    const message =
-      (error?.response?.data as ValidationErrorBody | undefined)?.message ??
-      "Không tải được lịch tuần.";
     return (
-      <Alert variant="destructive">
-        <AlertTriangle />
-        <AlertDescription className="flex flex-wrap items-center gap-3">
-          <span>{Array.isArray(message) ? message.join(", ") : message}</span>
-          <Button size="sm" variant="outline" onClick={() => refetch()} disabled={isFetching}>
-            Thử lại
-          </Button>
-        </AlertDescription>
-      </Alert>
+      <LoadError
+        message={apiMessage(error, "Không tải được lịch tuần.")}
+        onRetry={() => refetch()}
+        disabled={isFetching}
+      />
+    );
+  }
+
+  // Without the staff list the Đăng ký tab would claim the branch is empty
+  // and the picker would drop "Chưa đăng ký" - show the error instead.
+  if (staffState.error) {
+    return (
+      <LoadError
+        message={apiMessage(staffState.error, "Không tải được danh sách nhân viên.")}
+        onRetry={staffState.retry}
+      />
     );
   }
 
@@ -245,5 +272,34 @@ function WeekBody({
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+function apiMessage(error: unknown, fallback: string) {
+  const message = (error as AxiosError | null)?.response?.data as ValidationErrorBody | undefined;
+  const text = message?.message;
+  if (Array.isArray(text)) return text.join(", ");
+  return text || fallback;
+}
+
+function LoadError({
+  message,
+  onRetry,
+  disabled,
+}: {
+  message: string;
+  onRetry: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <Alert variant="destructive">
+      <AlertTriangle />
+      <AlertDescription className="flex flex-wrap items-center gap-3">
+        <span>{message}</span>
+        <Button size="sm" variant="outline" onClick={onRetry} disabled={disabled}>
+          Thử lại
+        </Button>
+      </AlertDescription>
+    </Alert>
   );
 }

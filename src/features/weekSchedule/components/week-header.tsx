@@ -45,7 +45,7 @@ export function OpenWeekButton({
   weekStart: string;
   className?: string;
 }) {
-  const { data: templates } = useGetMasterShiftTemplatesByBranch(branchId);
+  const { data: templates, isLoading: loadingTemplates } = useGetMasterShiftTemplatesByBranch(branchId);
   const active = (templates ?? []).filter((t) => t.status === "ACTIVE");
   const [picking, setPicking] = useState(false);
   const { mutate: openWeek, isPending } = useOpenWeek();
@@ -60,7 +60,9 @@ export function OpenWeekButton({
     <>
       <Button
         className={className}
-        disabled={isPending}
+        // Wait for the template list, else a multi-template branch gets a 400
+        // instead of the chooser.
+        disabled={isPending || loadingTemplates}
         onClick={() => (active.length > 1 ? setPicking(true) : open())}
       >
         {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarPlus className="h-4 w-4" />}

@@ -64,7 +64,7 @@ function KhungCell({
   perms: RosterPermissions;
   onPick: () => void;
 }) {
-  const { mutate: unassign, isPending: removing, variables: removingId } = useUnassign();
+  const { mutate: unassign, isPending: removing } = useUnassign();
   const { mutate: setClosed, isPending: closing } = useSetKhungClosed();
   const menu = perms.canCloseKhung && (
     <ClosedMenu
@@ -123,7 +123,7 @@ function KhungCell({
               <button
                 type="button"
                 aria-label={`Bỏ ${a.employeeName} khỏi ca`}
-                disabled={removing && removingId === a.id}
+                disabled={removing}
                 className="rounded-full p-0.5 hover:bg-primary/20 disabled:opacity-50"
                 onClick={(e) => {
                   e.stopPropagation();
