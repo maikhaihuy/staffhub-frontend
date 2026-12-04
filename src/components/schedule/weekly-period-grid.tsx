@@ -3,11 +3,19 @@
 import { ReactNode, useEffect, useRef } from "react";
 import { Weekday, toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
 import { cn } from "@/lib/utils/cn";
-import { PERIODS, Period } from "./periods";
+import { PERIODS } from "./periods";
+
+export interface WeeklyPeriodGridRow {
+  id: string;
+  label: string;
+  sublabel?: string;
+}
 
 export interface WeeklyPeriodGridBlock {
   key: string;
-  periods: Period[];
+  // Ids of the rows this block covers - `Period` ids for the default rows,
+  // or the screen's own row ids when it passes `rows`.
+  periods: string[];
   element: ReactNode;
 }
 
@@ -15,7 +23,12 @@ interface WeeklyPeriodGridProps {
   weekDays: Weekday[];
   isToday?: (date: Date) => boolean;
   dayBlocks: (day: Weekday) => WeeklyPeriodGridBlock[];
+  // Screen-defined rows (e.g. one per khung on Đăng ký ca). Defaults to the
+  // 3 period bands.
+  rows?: WeeklyPeriodGridRow[];
 }
+
+const DEFAULT_ROWS: WeeklyPeriodGridRow[] = PERIODS.map(({ id, label }) => ({ id, label }));
 
 const DAY_NAME_VI: Record<string, string> = {
   Monday: "Thứ Hai",
@@ -30,9 +43,9 @@ const DAY_NAME_VI: Record<string, string> = {
 const defaultIsToday = (date: Date) => toDateOnlyString(date) === toDateOnlyString(new Date());
 
 // 0-indexed [start, end] period-row range a block occupies (inclusive).
-const periodRowRange = (periods: Period[]) => {
+const periodRowRange = (periods: string[], rows: WeeklyPeriodGridRow[]) => {
   const indexes = periods
-    .map((p) => PERIODS.findIndex((def) => def.id === p))
+    .map((p) => rows.findIndex((row) => row.id === p))
     .filter((i) => i >= 0);
   return { start: Math.min(...indexes), end: Math.max(...indexes) };
 };
@@ -43,8 +56,11 @@ const periodRowRange = (periods: Period[]) => {
 // out side by side instead of hiding one another. Blocks are sorted by
 // start row, then longest span first, then greedily placed in the first
 // lane whose last-placed block ends before this one starts.
-const assignLanes = (blocks: WeeklyPeriodGridBlock[]) => {
-  const withRange = blocks.map((block) => ({ block, ...periodRowRange(block.periods) }));
+const assignLanes = (blocks: WeeklyPeriodGridBlock[], rows: WeeklyPeriodGridRow[]) => {
+  const withRange = blocks
+    .map((block) => ({ block, ...periodRowRange(block.periods, rows) }))
+    // A block whose ids match no row has nowhere to go.
+    .filter(({ start }) => Number.isFinite(start));
   withRange.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
 
   const laneLastEnd: number[] = [];
@@ -60,7 +76,12 @@ const assignLanes = (blocks: WeeklyPeriodGridBlock[]) => {
   });
 };
 
-export function WeeklyPeriodGrid({ weekDays, isToday = defaultIsToday, dayBlocks }: WeeklyPeriodGridProps) {
+export function WeeklyPeriodGrid({
+  weekDays,
+  isToday = defaultIsToday,
+  dayBlocks,
+  rows = DEFAULT_ROWS,
+}: WeeklyPeriodGridProps) {
   const todayHeaderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,7 +94,7 @@ export function WeeklyPeriodGrid({ weekDays, isToday = defaultIsToday, dayBlocks
         className="grid min-w-[880px]"
         style={{
           gridTemplateColumns: `88px repeat(${weekDays.length}, minmax(112px, 1fr))`,
-          gridTemplateRows: `56px repeat(${PERIODS.length}, minmax(96px, auto))`,
+          gridTemplateRows: `56px repeat(${rows.length}, minmax(96px, auto))`,
         }}
       >
         {/* corner cell */}
@@ -105,26 +126,27 @@ export function WeeklyPeriodGrid({ weekDays, isToday = defaultIsToday, dayBlocks
         })}
 
         {/* period labels */}
-        {PERIODS.map((period, periodIndex) => (
+        {rows.map((row, rowIndex) => (
           <div
-            key={`label-${period.id}`}
-            className="sticky left-0 z-10 flex items-center justify-center border-b border-r border-border bg-card p-2 text-xs font-medium text-muted-foreground last:border-b-0"
-            style={{ gridColumn: 1, gridRow: periodIndex + 2 }}
+            key={`label-${row.id}`}
+            className="sticky left-0 z-10 flex flex-col items-center justify-center gap-0.5 border-b border-r border-border bg-card p-2 text-center text-xs font-medium text-muted-foreground last:border-b-0"
+            style={{ gridColumn: 1, gridRow: rowIndex + 2 }}
           >
-            {period.label}
+            <span>{row.label}</span>
+            {row.sublabel && <span className="font-normal tabular-nums">{row.sublabel}</span>}
           </div>
         ))}
 
         {/* background cells (grid lines) per day x period */}
         {weekDays.map((day, dayIndex) =>
-          PERIODS.map((period, periodIndex) => (
+          rows.map((row, rowIndex) => (
             <div
-              key={`bg-${toDateOnlyString(day.date)}-${period.id}`}
+              key={`bg-${toDateOnlyString(day.date)}-${row.id}`}
               className={cn(
                 "border-b border-r border-border last:border-r-0",
                 isToday(day.date) && "bg-primary/5"
               )}
-              style={{ gridColumn: dayIndex + 2, gridRow: periodIndex + 2 }}
+              style={{ gridColumn: dayIndex + 2, gridRow: rowIndex + 2 }}
             />
           ))
         )}
@@ -132,7 +154,7 @@ export function WeeklyPeriodGrid({ weekDays, isToday = defaultIsToday, dayBlocks
         {/* shift blocks - one nested per-day grid spanning all period rows,
             with lanes as columns so overlapping blocks sit side by side */}
         {weekDays.map((day, dayIndex) => {
-          const placed = assignLanes(dayBlocks(day));
+          const placed = assignLanes(dayBlocks(day), rows);
           const laneCount = Math.max(1, ...placed.map((p) => p.lane + 1));
 
           return (
@@ -141,8 +163,8 @@ export function WeeklyPeriodGrid({ weekDays, isToday = defaultIsToday, dayBlocks
               className="grid gap-1 p-1"
               style={{
                 gridColumn: dayIndex + 2,
-                gridRow: `2 / span ${PERIODS.length}`,
-                gridTemplateRows: `repeat(${PERIODS.length}, 1fr)`,
+                gridRow: `2 / span ${rows.length}`,
+                gridTemplateRows: `repeat(${rows.length}, 1fr)`,
                 gridTemplateColumns: `repeat(${laneCount}, minmax(0, 1fr))`,
               }}
             >
