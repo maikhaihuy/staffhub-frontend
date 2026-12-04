@@ -78,7 +78,7 @@ export default function MyAvailabilityPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl font-bold text-foreground">Đăng ký ca</h2>
         <WeekNavigator
