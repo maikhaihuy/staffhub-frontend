@@ -9,6 +9,13 @@ export const assignmentFormSchema = z.object({
   employeeId: z.number(),
   subShiftId: z.number(),
   availabilityId: z.number().optional(),
+  /**
+   * Planned window inside the khung: floating ISO on the khung's own date.
+   * Both or neither; `null` for both on PATCH = whole khung. Omitted on
+   * create from an availability with a window → the API copies it.
+   */
+  plannedStartTime: z.string().nullable().optional(),
+  plannedEndTime: z.string().nullable().optional(),
   assignedAt: z.string().optional(),
   status: z.enum(WORK_SLOT_STATUS).optional(),
   note: z.string().optional(),

@@ -1,48 +1,33 @@
 "use client";
 
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Availability } from "@/features/availability/types";
 import { SubShiftLite } from "@/features/subShift/types";
-import {
-  useCreateAvailability,
-  useDeleteAvailability,
-} from "@/features/availability/hooks/useAvailabilityMutations";
+import { formatWindowLong } from "@/features/weekSchedule/utils/week";
 import { ClockCheck, ClockPlus } from "lucide-react";
+import { RegistrationSheet } from "./registration-sheet";
 
-const getStatusColor = (status?: string) => {
-  switch (status) {
-    case "REGISTERED":
-      return "bg-orange-100 text-orange-800 border-orange-200";
-    case "ASSIGNED":
-      return "bg-green-100 text-green-800 border-green-200";
-    case "CANCELLED":
-      return "bg-gray-100 text-gray-800 border-gray-200";
-    default:
-      return "bg-gray-100 text-gray-800 border-gray-200";
-  }
-};
-
-const getStatusIcon = (status?: string) => {
-  switch (status) {
-    case "ASSIGNED":
-      return <ClockCheck className="h-3 w-3" />;
-    default:
-      return <ClockPlus className="h-3 w-3" />;
-  }
-};
-
-const getStatusLabel = (status?: Availability["status"]) => {
-  switch (status) {
-    case "REGISTERED":
-      return "Đã đăng ký, chờ xếp ca";
-    case "ASSIGNED":
-      return "Đã được xếp ca";
-    case "CANCELLED":
-      return "Đã huỷ";
-    default:
-      return "Đã đăng ký, chờ xếp ca";
-  }
+const STATUS_UI: Record<
+  Availability["status"] & string,
+  { label: string; className: string; icon: typeof ClockPlus }
+> = {
+  REGISTERED: {
+    label: "Đã đăng ký, chờ xếp ca",
+    className: "bg-orange-100 text-orange-800 border-orange-200",
+    icon: ClockPlus,
+  },
+  ASSIGNED: {
+    label: "Đã được xếp ca",
+    className: "bg-green-100 text-green-800 border-green-200",
+    icon: ClockCheck,
+  },
+  CANCELLED: {
+    label: "Đã huỷ",
+    className: "bg-gray-100 text-gray-800 border-gray-200",
+    icon: ClockPlus,
+  },
 };
 
 export default function AvailabilityItem({
@@ -50,45 +35,38 @@ export default function AvailabilityItem({
   subShift,
   availability,
   closed = null,
+  locked = false,
+  onRegistrationClosed,
 }: {
   employeeId: number;
   subShift: SubShiftLite;
   availability?: Availability;
   /** Manager closed the whole day (Đóng cửa) or this khung (Nghỉ). */
   closed?: "day" | "khung" | null;
+  /** The API refused this week with REGISTRATION_CLOSED: no Đăng ký / Thay đổi. */
+  locked?: boolean;
+  onRegistrationClosed: () => void;
 }) {
-  const { mutate: createAvailability, isPending: isRegistering } =
-    useCreateAvailability();
-  const { mutate: deleteAvailability, isPending: isUnregistering } =
-    useDeleteAvailability();
+  const [open, setOpen] = useState(false);
+  const status = availability?.status ? STATUS_UI[availability.status] : null;
+  const StatusIcon = status?.icon;
 
-  // ASSIGNED means a Manager has already built a real shift around this
-  // registration - unregistering past that point is a change-request
-  // workflow, out of scope here, so only a REGISTERED row can be undone.
-  const canUnregister = availability?.status === "REGISTERED";
-
-  const handleRegister = () => {
-    createAvailability({ employeeId, subShiftId: subShift.id });
-  };
-
-  const handleUnregister = () => {
-    if (!availability) return;
-    deleteAvailability(availability.id);
-  };
-
+  // The khung's hours are in the grid's row label (issue #46), so the block
+  // carries only the state, the registered window and one action.
   return (
-    // The khung's time range lives in the grid's row label (issue #46), so
-    // the card only carries the registration state and the action.
     <div className="space-y-2 flex flex-col justify-center">
-      {availability && (
+      {status && StatusIcon && (
         <Badge
-          className={`w-full flex-row justify-center gap-1 p-2 whitespace-normal text-center ${getStatusColor(
-            availability.status
-          )}`}
+          className={`w-full flex-row justify-center gap-1 p-2 whitespace-normal text-center ${status.className}`}
         >
-          {getStatusIcon(availability.status)}
-          <span>{getStatusLabel(availability.status)}</span>
+          <StatusIcon className="h-3 w-3" />
+          <span>{status.label}</span>
         </Badge>
+      )}
+      {availability && availability.status !== "CANCELLED" && (
+        <p className="text-center text-xs text-muted-foreground tabular-nums">
+          {formatWindowLong(availability)}
+        </p>
       )}
       <div className="w-full flex flex-row justify-center gap-2">
         {closed ? (
@@ -96,27 +74,25 @@ export default function AvailabilityItem({
             {closed === "day" ? "Đóng cửa" : "Nghỉ"}
           </div>
         ) : !availability ? (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleRegister}
-            disabled={isRegistering}
-            className="w-full"
-          >
+          <Button size="sm" variant="outline" onClick={() => setOpen(true)} disabled={locked} className="w-full">
             Đăng ký
           </Button>
-        ) : canUnregister ? (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleUnregister}
-            disabled={isUnregistering}
-            className="w-full"
-          >
-            Huỷ đăng ký
+        ) : availability.status === "REGISTERED" ? (
+          // ASSIGNED means a Manager already built a shift from it - changing
+          // it then is a change-request workflow, out of scope.
+          <Button size="sm" variant="outline" onClick={() => setOpen(true)} disabled={locked} className="w-full">
+            Thay đổi
           </Button>
         ) : null}
       </div>
+      <RegistrationSheet
+        open={open}
+        onOpenChange={setOpen}
+        employeeId={employeeId}
+        subShift={subShift}
+        availability={availability}
+        onRegistrationClosed={onRegistrationClosed}
+      />
     </div>
   );
 }

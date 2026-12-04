@@ -67,6 +67,16 @@ export const useAssignToKhung = () => {
   );
 };
 
+/** Sets (both times) or clears (`null` for both = cả khung) an assignment's planned window. */
+export const useUpdateAssignmentWindow = () => {
+  const refresh = useRefreshWeek();
+  return useAppMutation(
+    ({ id, plannedStartTime, plannedEndTime }: { id: number; plannedStartTime: string | null; plannedEndTime: string | null }) =>
+      assignmentService.update(id, { plannedStartTime, plannedEndTime }),
+    { onSuccess: refresh, successMessage: "Đã cập nhật giờ làm" }
+  );
+};
+
 export const useUnassign = () => {
   const refresh = useRefreshWeek();
   return useAppMutation((id: number) => assignmentService.remove(id), { onSuccess: refresh });

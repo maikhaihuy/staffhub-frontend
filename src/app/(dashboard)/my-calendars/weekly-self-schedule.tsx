@@ -38,13 +38,19 @@ export function WeeklySelfSchedule({ weekDays, assignments, branchNameById }: We
           .filter((assignment) => assignment.subShift)
           .map((assignment) => {
             const subShift = assignment.subShift!;
+            // A planned window replaces the khung's hours on the block; the
+            // block is still placed by the khung so the week stays aligned.
+            const shown =
+              assignment.plannedStartTime && assignment.plannedEndTime
+                ? { startTime: assignment.plannedStartTime, endTime: assignment.plannedEndTime }
+                : subShift;
             return {
               key: String(assignment.id),
               periods: getPeriodsForRange(new Date(subShift.startTime), new Date(subShift.endTime)),
               element: (
                 <ShiftBlock title={subShift.title}>
                   <p className="text-muted-foreground">
-                    {getTime(new Date(subShift.startTime))} - {getTime(new Date(subShift.endTime))}
+                    {getTime(new Date(shown.startTime))} - {getTime(new Date(shown.endTime))}
                   </p>
                   {subShift.masterShift && (
                     <p className="text-muted-foreground">

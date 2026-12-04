@@ -57,6 +57,13 @@ export default function MyAvailabilityPage({
   const { data: myAvailability = [], isLoading: isFetchingAvailability } =
     useGetAvailabilityByEmployee(employeeId);
 
+  // REGISTRATION_CLOSED locks this branch + week until either changes. Not
+  // persisted: a reload shows the buttons again and the API refuses again
+  // (design.md Decision 4).
+  const weekKey = `${selectedBranchId}|${from}`;
+  const [closedWeekKey, setClosedWeekKey] = useState<string | null>(null);
+  const locked = closedWeekKey === weekKey;
+
   const isLoading =
     isFetchingEmployee ||
     isFetchingTemplates ||
@@ -91,8 +98,13 @@ export default function MyAvailabilityPage({
 
       <div className="rounded-lg border border-border bg-muted/50 p-4">
         <p className="text-sm text-muted-foreground">
-          Chọn những ca bạn đi làm được. Bạn có thể huỷ đăng ký khi quản lý chưa xếp ca.
+          Chọn những ca bạn đi làm được. Bạn có thể đổi hoặc huỷ khi quản lý chưa xếp ca.
         </p>
+        {locked ? (
+          <p className="mt-1 text-sm font-medium text-amber-700">Đã hết hạn đăng ký tuần này.</p>
+        ) : (
+          <p className="mt-1 text-sm text-muted-foreground">Hạn đăng ký: hết Thứ 7 trước tuần làm.</p>
+        )}
       </div>
 
       {branches.length > 1 && (
@@ -129,6 +141,8 @@ export default function MyAvailabilityPage({
               masterShifts={masterShifts}
               myAvailability={myAvailability}
               weekDays={weekDays}
+              locked={locked}
+              onRegistrationClosed={() => setClosedWeekKey(weekKey)}
             />
           </div>
         </div>

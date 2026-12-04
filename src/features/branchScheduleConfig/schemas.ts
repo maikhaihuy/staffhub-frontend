@@ -7,7 +7,8 @@ export const branchScheduleConfigFormSchema = z.object({
     .int("Phải là số nguyên")
     .min(1, "Ít nhất 1")
     .nullable(),
-  allowCustomAvailabilityTime: z.boolean(),
+  // The partial-registration flag is gone: partial registration is always
+  // allowed (P2b). Never sent; zod strips it if the API still returns it.
 });
 
 export const branchScheduleConfigSchema = branchScheduleConfigFormSchema.extend({

@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -23,7 +22,6 @@ import { BranchScheduleConfigFormValues } from "../types";
 
 const EMPTY: BranchScheduleConfigFormValues = {
   maxKhungPerDay: null,
-  allowCustomAvailabilityTime: false,
 };
 
 export default function BranchScheduleConfigForm({
@@ -45,7 +43,6 @@ export default function BranchScheduleConfigForm({
       config
         ? {
             maxKhungPerDay: config.maxKhungPerDay ?? null,
-            allowCustomAvailabilityTime: config.allowCustomAvailabilityTime,
           }
         : EMPTY
     );
@@ -92,24 +89,6 @@ export default function BranchScheduleConfigForm({
                     </FormControl>
                     <FormDescription>Để trống nếu không giới hạn.</FormDescription>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="allowCustomAvailabilityTime"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-center gap-2">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        disabled={!canEdit}
-                        onCheckedChange={(checked) => field.onChange(checked === true)}
-                      />
-                    </FormControl>
-                    <FormLabel className="font-normal">
-                      Cho phép đăng ký rảnh một phần khung (vd 10-12)
-                    </FormLabel>
                   </FormItem>
                 )}
               />
