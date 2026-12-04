@@ -8,6 +8,7 @@ import {
   useCreateAvailability,
   useDeleteAvailability,
 } from "@/features/availability/hooks/useAvailabilityMutations";
+import { getTime } from "@/lib/utils/dateTimeHelpers";
 import { ClockCheck, ClockPlus } from "lucide-react";
 
 const getStatusColor = (status?: string) => {
@@ -39,7 +40,7 @@ const getStatusLabel = (status?: Availability["status"]) => {
     case "ASSIGNED":
       return "Đã được xếp ca";
     case "CANCELLED":
-      return "Đã huỷ";
+      return "Đã hủy";
     default:
       return "Đã đăng ký, chờ xếp ca";
   }
@@ -77,19 +78,18 @@ export default function AvailabilityItem({
   };
 
   return (
-    // The khung's time range lives in the grid's row label (issue #46), so
-    // the card only carries the registration state and the action.
     <div className="space-y-2 flex flex-col justify-center">
-      {availability && (
-        <Badge
-          className={`w-full flex-row justify-center gap-1 p-2 whitespace-normal text-center ${getStatusColor(
-            availability.status
-          )}`}
-        >
-          {getStatusIcon(availability.status)}
-          <span>{getStatusLabel(availability.status)}</span>
-        </Badge>
-      )}
+      <Badge
+        className={`w-full flex-row justify-center gap-1 p-2 ${getStatusColor(
+          availability?.status
+        )}`}
+      >
+        {getStatusIcon(availability?.status)}
+        <span>
+          {getTime(new Date(subShift.startTime))} -{" "}
+          {getTime(new Date(subShift.endTime))}
+        </span>
+      </Badge>
       <div className="w-full flex flex-row justify-center gap-2">
         {closed ? (
           <div className="w-full rounded-md bg-muted py-1 px-2 text-center text-xs font-medium text-muted-foreground">
@@ -115,7 +115,11 @@ export default function AvailabilityItem({
           >
             Huỷ đăng ký
           </Button>
-        ) : null}
+        ) : (
+          <div className="text-xs text-muted-foreground text-center py-1 px-2">
+            {getStatusLabel(availability.status)}
+          </div>
+        )}
       </div>
     </div>
   );
