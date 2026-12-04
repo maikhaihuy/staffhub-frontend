@@ -8,7 +8,7 @@
 ## 2. Verify
 - [x] 2.1 `tsc --noEmit` passes
 - [x] 2.2 `pnpm lint` passes (re-run on `develop` @ `90e7bed`, 2026-12-04: no warnings or errors)
-- [ ] 2.3 Manual (QA), seeded data (not yet run as a dedicated pass — QA 2026-11-29 ran on the fix branch but tested P1):
+- [x] 2.3 Manual (QA), seeded data — passed, see `staffhub-docs/qa/2026-12-04-b15-staff-nav.md`:
   - Log in as the dev Employee (`DEV_EMPLOYEE_PHONE`, default `0900000001`): sidebar shows no
     "Ca đăng ký" and no "Nhân viên"; opening `/availabilities` and `/employees` directly shows
     "Không có quyền truy cập"; "Đăng ký ca" (`/my-availabilities`) still works.
