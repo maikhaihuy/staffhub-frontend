@@ -9,6 +9,7 @@ import { generateWeekdays, toDateOnlyString } from "@/lib/utils/dateTimeHelpers"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import React, { use, useEffect, useMemo, useState } from "react";
 import { Calendar, Loader2 } from "lucide-react";
+import { WeekNavigator } from "@/components/schedule/week-navigator";
 
 interface MyAvailabilityPageProps {
   params: Promise<{ id: string }>;
@@ -19,7 +20,16 @@ export default function MyAvailabilityPage({
 }: MyAvailabilityPageProps) {
   const { id } = use(params);
   const employeeId = +id;
-  const weekDays = generateWeekdays(new Date());
+  // Registration is for an upcoming week (it closes before Monday), so the
+  // employee must be able to move off the current week.
+  const [weekAnchor, setWeekAnchor] = useState(() => new Date());
+  const weekDays = generateWeekdays(weekAnchor);
+  const shiftWeek = (days: number) =>
+    setWeekAnchor((prev) => {
+      const next = new Date(prev);
+      next.setDate(next.getDate() + days);
+      return next;
+    });
   const [selectedBranchId, setSelectedBranchId] = useState(0);
 
   const { data: employee, isLoading: isFetchingEmployee } =
@@ -58,10 +68,10 @@ export default function MyAvailabilityPage({
       <div className="rounded-lg border border-border bg-card p-8 text-center">
         <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
         <h3 className="text-lg font-medium text-foreground mb-2">
-          No Branches Available
+          Chưa có chi nhánh
         </h3>
         <p className="text-muted-foreground">
-          This employee isn&apos;t assigned to any branch yet.
+          Bạn chưa được gán vào chi nhánh nào.
         </p>
       </div>
     );
@@ -69,14 +79,19 @@ export default function MyAvailabilityPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-foreground">My Availability</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-2xl font-bold text-foreground">Đăng ký ca</h2>
+        <WeekNavigator
+          weekDays={weekDays}
+          onPrevious={() => shiftWeek(-7)}
+          onNext={() => shiftWeek(7)}
+          onThisWeek={() => setWeekAnchor(new Date())}
+        />
       </div>
 
       <div className="rounded-lg border border-border bg-muted/50 p-4">
         <p className="text-sm text-muted-foreground">
-          Register for available shifts below. You can unregister anytime
-          before the shift takes place.
+          Chọn những ca bạn đi làm được. Bạn có thể huỷ đăng ký khi quản lý chưa xếp ca.
         </p>
       </div>
 

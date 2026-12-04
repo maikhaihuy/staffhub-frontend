@@ -1,7 +1,7 @@
 ## 1. Prep
 
 - [x] 1.1 Confirm against backend `develop`: week DTO fields, `SetClosedDto { isClosed }`, `MasterShift`/`SubShift` responses carry `publishedAt`/`isClosed`, template `status` values
-- [ ] 1.2 Check with a seeded Manager that `GET /employees` returns the managed branch's staff (if not → note for Ben in the PR, no workaround)
+- [x] 1.2 Check with a seeded Manager that `GET /employees` returns the managed branch's staff (if not → note for Ben in the PR, no workaround) — OK: Manager `0900000009` gets both DEV staff
 - [ ] 1.3 After PR #42 (B15 archive) merges: rebase on `origin/develop` and add a delta for "Availability review and employee pages gate on a write action" (`/availabilities` now redirects, no nav entry); re-run `openspec validate --strict`
 
 ## 2. Data layer
@@ -35,6 +35,8 @@
 
 - [x] 5.1 `scheduleTable.tsx`: render every khung of a day's master shift
 - [x] 5.2 `AvailabilityItem`: closed khung → "Nghỉ", closed day → "Đóng cửa", no Register/Unregister
+- [x] 5.3 (found while testing, Huy approved 2026-12-04) `/my-availabilities` → redirect to the signed-in employee's page (was 404)
+- [x] 5.4 (same) week navigation on `/my-availabilities/[id]` (was current week only); Vietnamese heading/intro copy
 
 ## 6. Verify
 

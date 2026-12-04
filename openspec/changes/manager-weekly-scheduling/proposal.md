@@ -29,7 +29,9 @@ Brief: `staffhub-docs/briefs/P2-FE-manager-weekly-scheduling.md` (decisions Q1�
   permission the week endpoints themselves require.
 - Staff registration (`/my-availabilities/[id]`): shows **every** khung of a day (today it only
   renders the first sub-shift of each day, which hides Trưa/Tối on P2a weeks), and shows closed
-  day / khung as "Đóng cửa" / "Nghỉ", not selectable.
+  day / khung as "Đóng cửa" / "Nghỉ", not selectable. Found while testing (Huy approved): the
+  "Đăng ký ca" menu entry 404'd and the page showed only the current week — now it redirects to the
+  employee's own page and has week navigation.
 
 ## Capabilities
 
