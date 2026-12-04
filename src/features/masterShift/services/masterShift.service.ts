@@ -12,12 +12,9 @@ export const masterShiftService = {
   listByBranch: (branchId: number, from?: string, to?: string) =>
     base.list({ branchId, from, to }),
 
-  /** Generates a MasterShift (+ its SubShifts/Tasks) from a template for one date. */
-  generate: async (masterShiftTemplateId: number, workDate: string): Promise<MasterShift> => {
-    const res = await axios.post<MasterShift>(API_ENDPOINTS.MASTER_SHIFTS.GENERATE, {
-      masterShiftTemplateId,
-      workDate,
-    });
+  /** Đóng cửa (day) / Nghỉ (khung) or reopen. 409 while it has assignments. */
+  setClosed: async (id: number, isClosed: boolean): Promise<MasterShift> => {
+    const res = await axios.patch<MasterShift>(API_ENDPOINTS.MASTER_SHIFTS.CLOSED(id), { isClosed });
     return res.data;
   },
 };

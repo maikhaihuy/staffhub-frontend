@@ -9,7 +9,6 @@ const base = createCrudService<Assignment, CreateAssignmentDTO, UpdateAssignment
 
 export const assignmentService = {
   ...base,
-  listBySubShift: (subShiftId: number) => base.list({ subShiftId }),
   listByEmployee: (employeeId: number) => base.list({ employeeId }),
 
   checkIn: async (id: number, data: CheckInDTO): Promise<Assignment> => {

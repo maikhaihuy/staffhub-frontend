@@ -1,6 +1,5 @@
 import {
   Bike,
-  CalendarClock,
   CalendarCheck,
   CalendarRange,
   Clock,
@@ -86,24 +85,16 @@ export const GENERAL_ROUTES: RouteConfig[] = [
 
 // Manager screens gate on a write action, not `read`: the Employee role reads
 // every scheduling subject to see its own shifts, so a `read` gate would show
-// these entries to Staff too. `/availabilities` gates on `create assignments`
-// (the page's own write: assigning a registration) because `availability`
-// itself is the wrong way round - Employee holds CRUD on its own rows while
-// Manager only has `read`.
+// these entries to Staff too. `/rosters` (the week screen, which also holds
+// the registrations tab - `/availabilities` only redirects there) gates on
+// `generate master-shifts`, the permission GET /schedules/weeks requires.
 export const MANAGER_ROUTES: RouteConfig[] = [
-  {
-    path: '/availabilities',
-    name: 'Ca đăng ký',
-    breadcrumb: 'Ca đăng ký',
-    icon: CalendarClock,
-    requiredPermission: { action: 'create', subject: 'assignments' },
-  },
   {
     path: '/rosters',
     name: 'Lịch làm việc',
     breadcrumb: 'Lịch làm việc',
     icon: CalendarRange,
-    requiredPermission: { action: 'update', subject: 'master-shifts' },
+    requiredPermission: { action: 'generate', subject: 'master-shifts' },
   },
   {
     path: '/shifts',

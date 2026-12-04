@@ -5,7 +5,7 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import { useGetEmployee } from "@/features/employee/hooks/useEmployeeQueries";
 import { useGetAssignmentsByEmployee } from "@/features/assignment/hooks/useAssignmentQueries";
 import { generateWeekdays } from "@/lib/utils/dateTimeHelpers";
-import { WeekNavigator } from "../rosters/week-navigator";
+import { WeekNavigator } from "@/components/schedule/week-navigator";
 import { WeeklyShiftHistory } from "./weekly-shift-history";
 import { CalendarCheck, Loader2 } from "lucide-react";
 

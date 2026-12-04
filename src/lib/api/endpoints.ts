@@ -78,7 +78,8 @@ export const API_ENDPOINTS = {
   MASTER_SHIFTS: {
     BASE: '/master-shifts',
     BY_ID: (id: number) => `/master-shifts/${id}`,
-    GENERATE: '/master-shifts/generate',
+    // Body { isClosed } - Đóng cửa / mở lại a whole day; 409 while assigned.
+    CLOSED: (id: number) => `/master-shifts/${id}/closed`,
   },
 
   // Sub Shifts (a role/slot within a MasterShift, e.g. "Cashier") - the
@@ -86,6 +87,19 @@ export const API_ENDPOINTS = {
   SUB_SHIFTS: {
     BASE: '/sub-shifts',
     BY_ID: (id: number) => `/sub-shifts/${id}`,
+    // Body { isClosed } - Nghỉ / mở lại one khung; 409 while assigned.
+    CLOSED: (id: number) => `/sub-shifts/${id}/closed`,
+  },
+
+  // Weekly schedule lifecycle (backend P2a): open a week from the branch
+  // template (Nháp), read the planning view, publish (Chốt lịch). All take
+  // the Monday as `YYYY-MM-DD`; GET/publish take `?branchId=`.
+  SCHEDULES: {
+    WEEKS: {
+      BASE: '/schedules/weeks',
+      BY_WEEK: (weekStart: string) => `/schedules/weeks/${weekStart}`,
+      PUBLISH: (weekStart: string) => `/schedules/weeks/${weekStart}/publish`,
+    },
   },
 
   // Branch Schedule Configs (1:1 with Branch - khung limit per employee per
