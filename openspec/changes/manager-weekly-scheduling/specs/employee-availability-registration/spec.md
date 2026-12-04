@@ -20,3 +20,18 @@ Unregister action.
 #### Scenario: Closed day
 - **GIVEN** the manager closed Sunday
 - **THEN** every khung on Sunday reads "Đóng cửa" and has no Register button
+
+### Requirement: The employee can reach their own registration page and pick the week
+The "Đăng ký ca" navigation entry (`/my-availabilities`) SHALL open the signed-in employee's own
+page (`/my-availabilities/<employeeId>`), and SHALL show "Tài khoản của bạn chưa gắn với nhân viên
+nào nên chưa đăng ký ca được." for an account with no linked employee. The page SHALL offer week
+navigation (previous / "Tuần này" / next), because registration is for an upcoming week.
+
+#### Scenario: Open from the menu
+- **WHEN** employee 1 clicks "Đăng ký ca"
+- **THEN** they land on `/my-availabilities/1` showing the current week
+
+#### Scenario: Register for next week
+- **GIVEN** the manager opened week 07/12
+- **WHEN** the employee clicks "Tuần sau"
+- **THEN** the khung of 07/12 – 13/12 are shown with their Đăng ký / Nghỉ / Đóng cửa state
