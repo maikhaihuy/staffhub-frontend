@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { assignmentService } from "../services/assignment.service";
 
-// Assignments are cached under both `bySubShift` and `byEmployee` keys
-// (admin roster view vs. employee availability view), so mutations
-// invalidate the whole `["assignments"]` prefix rather than one narrow key.
+// Assignments are cached under `byEmployee` keys (one per employee), so
+// mutations invalidate the whole `["assignments"]` prefix rather than one
+// narrow key.
 export const useCreateAssignment = () =>
   useAppMutation<Assignment, CreateAssignmentDTO>(
     (data) => assignmentService.create(data),

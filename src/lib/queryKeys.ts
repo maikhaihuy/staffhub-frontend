@@ -46,6 +46,10 @@ export const queryKeys = {
     byBranch: (branchId: number) => ["masterShiftTemplates", "byBranch", branchId],
     detail: (id: number) => ["masterShiftTemplates", "detail", id],
   },
+  weekSchedule: {
+    all: () => ["weekSchedule"],
+    byWeek: (branchId: number, weekStart: string) => ["weekSchedule", branchId, weekStart],
+  },
   masterShifts: {
     list: (filter: { branchId?: number; from?: string; to?: string }) => ["masterShifts", "list", filter],
     detail: (id: number) => ["masterShifts", "detail", id],
@@ -73,15 +77,12 @@ export const queryKeys = {
   },
   assignments: {
     all: () => ["assignments"],
-    bySubShift: (subShiftId: number) => ["assignments", "bySubShift", subShiftId],
     byEmployee: (employeeId: number) => ["assignments", "byEmployee", employeeId],
     detail: (id: number) => ["assignments", "detail", id],
   },
   availability: {
     all: () => ["availability"],
-    bySubShift: (subShiftId: number) => ["availability", "bySubShift", subShiftId],
     byEmployee: (employeeId: number) => ["availability", "byEmployee", employeeId],
-    byBranch: (branchId: number, date: string) => ["availability", "byBranch", branchId, date],
     mine: () => ["availability", "mine"],
   },
   payrollEntries: {

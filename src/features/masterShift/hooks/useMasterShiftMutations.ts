@@ -22,10 +22,3 @@ export const useDeleteMasterShift = () =>
     invalidateKey: LIST_KEY,
     successMessage: "Shift deleted",
   });
-
-export const useGenerateMasterShift = () =>
-  useAppMutation<MasterShift, { masterShiftTemplateId: number; workDate: string }>(
-    ({ masterShiftTemplateId, workDate }) =>
-      masterShiftService.generate(masterShiftTemplateId, workDate),
-    { invalidateKey: LIST_KEY, successMessage: "Shift generated" }
-  );

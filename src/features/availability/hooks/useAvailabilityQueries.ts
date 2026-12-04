@@ -3,13 +3,6 @@ import { useAppQuery } from "@/lib/hooks/common/useAppQuery";
 import { availabilityService } from "../services/availability.service";
 import { Availability } from "../types";
 
-export const useGetAvailabilityBySubShift = (subShiftId: number) =>
-  useAppQuery<Availability[]>(
-    queryKeys.availability.bySubShift(subShiftId),
-    () => availabilityService.listBySubShift(subShiftId),
-    { enabled: !!subShiftId }
-  );
-
 // GET /availability with no params - backend already defaults to the
 // caller's own records for a plain self-view.
 export const useGetMyAvailability = () =>
@@ -27,11 +20,4 @@ export const useGetAvailabilityByEmployee = (employeeId: number) =>
     queryKeys.availability.byEmployee(employeeId),
     () => availabilityService.listByEmployee(employeeId),
     { enabled: !!employeeId }
-  );
-
-export const useGetAvailabilityByBranch = (branchId: number, date: string) =>
-  useAppQuery<Availability[]>(
-    queryKeys.availability.byBranch(branchId, date),
-    () => availabilityService.listByBranch(branchId, date),
-    { enabled: !!branchId }
   );

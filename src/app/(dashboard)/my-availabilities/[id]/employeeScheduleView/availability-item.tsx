@@ -50,10 +50,13 @@ export default function AvailabilityItem({
   employeeId,
   subShift,
   availability,
+  closed = null,
 }: {
   employeeId: number;
   subShift: SubShiftLite;
   availability?: Availability;
+  /** Manager closed the whole day (Đóng cửa) or this khung (Nghỉ). */
+  closed?: "day" | "khung" | null;
 }) {
   const { mutate: createAvailability, isPending: isRegistering } =
     useCreateAvailability();
@@ -88,7 +91,11 @@ export default function AvailabilityItem({
         </span>
       </Badge>
       <div className="w-full flex flex-row justify-center gap-2">
-        {!availability ? (
+        {closed ? (
+          <div className="w-full rounded-md bg-muted py-1 px-2 text-center text-xs font-medium text-muted-foreground">
+            {closed === "day" ? "Đóng cửa" : "Nghỉ"}
+          </div>
+        ) : !availability ? (
           <Button
             size="sm"
             variant="outline"

@@ -37,5 +37,8 @@ export const masterShiftSchema = masterShiftFormSchema.extend({
     .optional(),
   masterShiftTemplate: z.object({ id: z.number(), name: z.string() }).nullable().optional(),
   subShifts: z.array(subShiftLiteSchema).optional(),
+  // Backend P2a: null = Nháp; true = Đóng cửa (no khung bookable that day).
+  publishedAt: z.string().nullable().optional(),
+  isClosed: z.boolean().optional(),
   tasks: z.array(z.unknown()).optional(),
 });

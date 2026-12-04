@@ -32,23 +32,29 @@ export default function ScheduleTable({
           const masterShift = masterShifts.find(
             (ms) => ms.masterShiftTemplateId === template.id && toDateOnlyString(new Date(ms.workDate)) === dayKey
           );
-          // Exactly one auto-created sub-shift per master shift today
-          const subShift = masterShift?.subShifts?.[0];
-          if (!masterShift || !subShift) return [];
+          if (!masterShift) return [];
 
-          const existingAvailability = myAvailability.find((a) => a.subShiftId === subShift.id);
+          // A day opened from a template (backend P2a) carries every khung
+          // of that template as a sub-shift - render all of them.
+          return (masterShift.subShifts ?? []).map((subShift) => {
+            const existingAvailability = myAvailability.find((a) => a.subShiftId === subShift.id);
+            const closed = masterShift.isClosed ? "day" : subShift.isClosed ? "khung" : null;
 
-          return [
-            {
-              key: `${template.id}-${dayKey}`,
+            return {
+              key: `${template.id}-${dayKey}-${subShift.id}`,
               periods: getPeriodsForRange(new Date(subShift.startTime), new Date(subShift.endTime)),
               element: (
                 <ShiftBlock title={subShift.title}>
-                  <AvailabilityItem employeeId={employeeId} subShift={subShift} availability={existingAvailability} />
+                  <AvailabilityItem
+                    employeeId={employeeId}
+                    subShift={subShift}
+                    availability={existingAvailability}
+                    closed={closed}
+                  />
                 </ShiftBlock>
               ),
-            },
-          ];
+            };
+          });
         });
       }}
     />
