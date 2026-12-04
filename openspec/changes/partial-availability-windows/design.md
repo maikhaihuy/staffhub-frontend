@@ -1,0 +1,178 @@
+## Context
+
+See proposal.md for why. Current state (frontend `develop` @ `93f270b`, backend `develop` @ `e733556`):
+
+- `AvailabilityItem` (staff block) offers only "Đăng ký" (whole khung) / "Huỷ đăng ký".
+  `availabilitySchema` already has optional `startTime/endTime`; the toasts are English.
+- Backend:
+  - `POST /availability`: `startTime/endTime` optional, both or neither, inside the khung.
+  - `PATCH /availability/:id`: same rules, but **cannot clear** a window, because a missing or
+    `null` time leaves the stored value unchanged.
+  - `PATCH /assignments/:id`: takes `plannedStartTime/plannedEndTime`; `null` for both clears them.
+  - Creating an assignment from an availability with a window copies that window.
+  - The week payload's assignments carry `plannedStartTime/plannedEndTime`.
+- Khung times are full floating datetimes (`workDate` + wall-clock time, UTC components), e.g.
+  `2026-12-07T08:00:00.000Z`. A window must use the **same date** as its khung, e.g.
+  `2026-12-07T10:00:00.000Z`, or the "inside the khung" check fails.
+- Error bodies: `{ message: "<vi>", details: { code } }`. `useAppMutation` already toasts `message`.
+
+## Goals / Non-Goals
+
+**Goals:**
+- One window picker shared by staff and manager.
+- A window can never be sent outside its khung, because the dropdowns only offer times inside it.
+- Staff can register a whole khung in two taps.
+
+**Non-Goals:**
+- Rule warnings (P3).
+- Actual hours (P4).
+- A manager registering on behalf of staff (B16).
+- Showing the real per-branch deadline (Q2 = fixed line).
+- The planned window inside the "Xếp" action itself: set it on the chip after assigning.
+
+## Screen design (for Huy's approval)
+
+### Staff — `/my-availabilities/[id]`, desktop
+
+```
+Đăng ký ca                                      [‹ Tuần trước] [Tuần này] [Tuần sau ›]
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Chọn những ca bạn đi làm được. Bạn có thể đổi hoặc huỷ khi quản lý chưa xếp ca. │
+│ Hạn đăng ký: hết Thứ 7 trước tuần làm.                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+         T2 07/12            T3 08/12               …
+Sáng   ┌ Sáng ─────────┐   ┌ Sáng ──────────────┐
+       │ 08:00 - 12:00 │   │ 08:00 - 12:00      │
+       │  [ Đăng ký ]  │   │ ● Đã đăng ký       │
+       └───────────────┘   │   10:00 – 12:00    │
+                           │  [ Thay đổi ]      │
+                           └────────────────────┘
+```
+- A block keeps today's badge (khung hours, orange when registered, green when `ASSIGNED`).
+- Under the badge:
+  - not registered → **Đăng ký**;
+  - `REGISTERED` → "cả khung" or `10:00 – 12:00` + **Thay đổi**;
+  - `ASSIGNED` → "Đã được xếp ca" + the window, no action;
+  - closed → "Đóng cửa" / "Nghỉ", as today.
+
+### Staff — registration sheet (Dialog on desktop, bottom Drawer at 390 px)
+
+```
+┌ Đăng ký · T2 07/12 · Sáng 08:00–12:00 ─────────┐
+│ (•) Cả khung                                   │
+│ ( ) Một phần                                   │
+│       Vào [10:00 ▾]   Ra [12:00 ▾]             │   ← shown only for Một phần
+│                                                │
+│ [Huỷ đăng ký]                 [Đóng]  [ Lưu ]  │   ← "Huỷ đăng ký" only when editing
+└────────────────────────────────────────────────┘
+```
+- Vào offers khung start … end−30′, and Ra offers Vào+30′ … khung end, in 30-minute steps.
+- Choosing a Vào later than Ra moves Ra forward. The default for Một phần is the whole khung, which
+  the staff member then narrows.
+- If Một phần equals the whole khung, the app saves it as Cả khung (no window is sent).
+- New: Lưu sends `POST`. Editing: Lưu sends `PATCH`, or the Decision 3 path when changing back to
+  Cả khung. "Huỷ đăng ký" sends `DELETE`.
+- Lưu is disabled while the request runs or when nothing has changed.
+
+### Staff — states
+
+| State | Shows |
+|---|---|
+| Loading | spinner, as today |
+| No branch / closed khung | as today |
+| API refuses with `REGISTRATION_CLOSED` | toast with the API message. An amber line replaces the deadline line: "Đã hết hạn đăng ký tuần này." Every Đăng ký / Thay đổi button of that week and branch is disabled until the week changes. |
+| `SHIFT_CLOSED` / `BRANCH_NOT_MEMBER` / other | toast with the API message; the sheet stays open |
+
+### Phone (390 px), staff
+
+```
+Đăng ký ca
+[‹][Tuần này][›]
+┌ Hạn đăng ký: hết Thứ 7 trước tuần làm. ┐
+grid scrolls → (unchanged)
+─────────────── drawer ───────────────
+Đăng ký · T2 07/12 · Sáng 08:00–12:00
+(•) Cả khung   ( ) Một phần
+Vào [10:00▾]  Ra [12:00▾]
+[        Lưu        ]          ← full width
+[ Huỷ đăng ký ]
+```
+
+### Manager — Tab Lịch (`/rosters`)
+
+```
+│ T2 07/12 ⋮ │ (An ✕)(Bình 10-12 ✕)  2/2 │ (Bình ✕)        1/2 ⚠ │
+Giờ trong tuần:  Bình · 7,5h   An · 4h
+```
+- The chip's name part is a button that opens "Giờ làm":
+
+```
+┌ Giờ làm · Bình · T2 07/12 · Sáng 08:00–12:00 ──┐
+│ Đăng ký: 10-12                                  │   ← their registration, if any
+│ (•) Cả khung  ( ) Một phần   Vào [..] Ra [..]   │
+│                               [Đóng]  [ Lưu ]   │
+└─────────────────────────────────────────────────┘
+```
+- Lưu sends `PATCH /assignments/:id`. Cả khung sends `{ plannedStartTime: null, plannedEndTime: null }`.
+- Needs `update` on `assignments`; without it the chip is plain text.
+- The ✕ is unchanged.
+- The picker is unchanged. Its hint already shows `x` / `10-12`, and the API copies a registrant's
+  window on create.
+
+## Decisions
+
+1. **One shared `TimeWindowFields`** (`src/components/schedule/time-window-fields.tsx`).
+   - Props: the khung's `startTime/endTime` ISO strings, a value `{ start, end } | null` (null =
+     cả khung) and `onChange`.
+   - Options are built from the khung datetime plus n×30′ via UTC getters, so the value is already
+     a same-date ISO string with `Z`. It is not built with `getTimeFromString`, which uses the 1970
+     date, and the backend would reject that as outside the khung.
+   - A khung whose length isn't a multiple of 30′ (e.g. 16:00–21:30 is fine, 16:00–21:45 is not)
+     gets its end as the last option.
+2. **Sheet = Dialog on desktop / Drawer on mobile**, the same `useIsMobile` pattern as `AssignPicker`.
+   The manager's "Giờ làm" sheet uses the same shell.
+3. **Changing a partial registration back to "Cả khung" = `DELETE` then `POST` without times.**
+   - The backend's `PATCH /availability` cannot clear a window (missing or `null` = unchanged), so
+     the frontend makes two calls.
+   - Both calls check the same deadline. The only failure between them is a khung closed in that
+     instant, and staff can't act on a closed khung anyway.
+   - The registration gets a new id. That doesn't matter while it is `REGISTERED`, since no
+     assignment links to it yet.
+   - **Note for Blaise (backlog, Ben):** let `PATCH /availability` take `null` for both times, as
+     `PATCH /assignments` does. Then this becomes one PATCH.
+   - *Alternative*: wait for Ben. Rejected, because the brief says no backend change.
+4. **Closed-registration state is local.**
+   - `REGISTRATION_CLOSED` (read from `details.code`) sets a flag keyed by `branchId + week` in the
+     page.
+   - The flag is not persisted. A reload shows the buttons again, and the next attempt gets the
+     same 409 (Q2 = keep it simple).
+5. **Assignments carry the window.**
+   - `assignmentSchema` and `WeekAssignment` gain `plannedStartTime/plannedEndTime`.
+   - Chips use `formatWindow`, the same function registrations use. The chip maps its assignment's
+     `planned*` fields to `{ startTime, endTime }` before calling it.
+   - `weeklyHours` uses `planned ?? khung`.
+6. **New `useUpdateAssignmentWindow`** in `features/weekSchedule/hooks`. It invalidates the same keys
+   as the other week writes (`weekSchedule`, `assignments`, `masterShifts`, `availability`).
+7. **`/my-calendars`** prints `getTime(planned ?? khung)`. Period placement keeps using the khung,
+   so blocks stay aligned with the rest of the week.
+8. **Branch settings**:
+   - Remove the field from `branchScheduleConfigFormSchema`, the form defaults and the reset
+     mapping, so it is never sent.
+   - The response schema doesn't list it. Zod's default `strip` drops it, so it doesn't matter
+     whether the backend still returns it.
+
+## Risks / Trade-offs
+
+- [DELETE+POST isn't atomic] → this happens only on "Một phần → Cả khung", and only while the
+  registration is `REGISTERED`. On a POST failure the toast shows the message and the block shows
+  "Đăng ký" again (honest state).
+- [Staff grid cells are already cramped (hardcoded period bands, P2-FE follow-up)] → the sheet keeps
+  the block to one line + one button. The period-band issue stays out of scope.
+- [Fixed deadline text is wrong if a branch changes `availabilityCloseHoursBefore`] → accepted by Q2.
+  Both branches use 24 h.
+
+## Migration Plan
+
+Frontend only, one PR. It must merge before backend B20, because the backend rejects unknown fields
+once B20 removes `allowCustomAvailabilityTime`. Rollback = revert. The backend keeps accepting the
+old payloads until B20.
