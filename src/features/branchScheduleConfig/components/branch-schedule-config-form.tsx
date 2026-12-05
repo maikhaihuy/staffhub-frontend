@@ -84,9 +84,17 @@ export default function BranchScheduleConfigForm({
                         min={1}
                         placeholder="Không giới hạn"
                         disabled={!canEdit}
-                        value={field.value ?? ""}
+                        value={field.value == null || Number.isNaN(field.value) ? "" : field.value}
                         onChange={(e) =>
-                          field.onChange(e.target.value ? Number(e.target.value) : null)
+                          // Text that isn't a number ("-", "2e") reads as "" -
+                          // keep it invalid (NaN) instead of "no limit" (null).
+                          field.onChange(
+                            e.target.validity.badInput
+                              ? NaN
+                              : e.target.value
+                                ? Number(e.target.value)
+                                : null
+                          )
                         }
                       />
                     </FormControl>
