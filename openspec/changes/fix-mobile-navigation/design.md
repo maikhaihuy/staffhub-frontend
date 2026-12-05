@@ -40,7 +40,14 @@ entries each role sees.
      navigation is client-side, and the active entry is highlighted.
    - Active = the same longest-prefix entry as in Decision 2.
    - On click, `setOpenMobile(false)` closes the sheet on phones; on desktop the call does nothing.
-4. **Sheet title.** shadcn's sr-only sheet title says "Sidebar", inside `ui/sidebar.tsx`. Not
+4. **Content column: `grid-cols-1 min-w-0` on the layout's `main`.**
+   - The `main` is a CSS grid with no column template, so its one implicit column is `auto` and
+     grows to the widest child. At 390px `/my-calendars` became 930px wide, and with the page
+     scrolled sideways the new top bar was off screen.
+   - `grid-cols-1` is `minmax(0, 1fr)`, so every page is held to the screen width, and wide
+     grids scroll inside their own `overflow-x-auto` frame.
+   - This fixes all pages at once; the per-page `min-w-0` from #46 stays and is harmless.
+5. **Sheet title.** shadcn's sr-only sheet title says "Sidebar", inside `ui/sidebar.tsx`. Not
    changed here; it is listed in #38.
 
 ## Sketch (390px)
@@ -55,6 +62,10 @@ entries each role sees.
 entry navigates and closes it.
 
 ## Risks / Trade-offs
+
+- [Employee sees "Quản trị › Chi nhánh"] → the existing `read branches` gate lets Staff see that
+  entry, on desktop too. Not changed here: menu filtering is out of scope. Reported to Huy for
+  Blaise.
 
 - [Client-side navigation instead of full reloads] → pages that relied on a reload to reset their
   state could keep old state. The dashboard pages read their data through React Query, so this is

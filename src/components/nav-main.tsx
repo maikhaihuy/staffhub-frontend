@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -7,8 +9,10 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { RouteConfig } from "@/constants/routes"
+import { findRouteByPrefix } from "@/lib/utils/routeHelpers"
 
 export function NavMain({
   title,
@@ -17,6 +21,10 @@ export function NavMain({
   title?: string,
   items: RouteConfig[]
 }) {
+  const pathname = usePathname() ?? ""
+  const active = findRouteByPrefix(pathname)
+  const { setOpenMobile } = useSidebar()
+
   return (
     <SidebarGroup>
       {title && <SidebarGroupLabel>{title}</SidebarGroupLabel>}
@@ -24,11 +32,13 @@ export function NavMain({
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.name}>
-              <SidebarMenuButton tooltip={item.name}>
-                {item.icon && <item.icon />}
-                <a href={item.path} className="font-medium">
+              {/* The whole row is the link; client-side navigation, and the
+                  phone sheet closes on choice (issue #36). */}
+              <SidebarMenuButton asChild tooltip={item.name} isActive={active?.path === item.path}>
+                <Link href={item.path} className="font-medium" onClick={() => setOpenMobile(false)}>
+                  {item.icon && <item.icon />}
                   <span>{item.name}</span>
-                </a>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

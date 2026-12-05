@@ -20,6 +20,9 @@ not a loading failure. They are out of scope here.
 - A whole sidebar row is the link, not just its text, and navigation stays in the app (no full
   page reload).
 - The menu button has a Vietnamese accessible name ("Mở menu").
+- Pages no longer scroll sideways as a whole at 390px: the dashboard content column is limited to
+  the screen width, so wide content (the week grid on `/my-calendars`) scrolls inside its own
+  frame. Found while testing this fix; same cause as the overflow fixed for "Đăng ký ca" in #46.
 
 The Staff 4-tab bottom bar described in `CLAUDE.md` (Lịch ca / Nhiệm vụ / Thu nhập / Cá nhân)
 is not part of this fix. It changes the page structure and needs its own brief (note to Blaise).
