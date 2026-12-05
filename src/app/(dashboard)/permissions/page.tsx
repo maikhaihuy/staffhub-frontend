@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { RequireAbility } from "@/components/require-ability";
 import PermissionDetail from "@/features/permissions/components/detail";
 import PermissionList from "@/features/permissions/components/list";
@@ -45,23 +46,25 @@ export default function PermissionsPage() {
         label: "",
         className: "w-1/8 text-right",
         render: (permission) => (
-          <>
-            <Button
-              variant="secondary"
-              size="icon"
+          <div className="flex justify-end gap-2">
+            <IconButton
+              label={`Sửa ${permission.action}:${permission.subject}`}
+              tooltip="Sửa"
               onClick={() => {
                 setSelectedPermissionId(permission.id);
                 setOpen(true);
               }}
             >
               <Pen />
-            </Button>
-            <Button
-              variant="ghost"
+            </IconButton>
+            <IconButton
+              label={`Xoá ${permission.action}:${permission.subject}`}
+              tooltip="Xoá"
+              destructive
               onClick={() => {
                 if (
                   window.confirm(
-                    `Delete permission "${permission.action}:${permission.subject}"?`
+                    `Xoá quyền "${permission.action}:${permission.subject}"?`
                   )
                 ) {
                   deleteMutation.mutate(permission.id);
@@ -69,8 +72,8 @@ export default function PermissionsPage() {
               }}
             >
               <Trash2 />
-            </Button>
-          </>
+            </IconButton>
+          </div>
         ),
       },
     ],

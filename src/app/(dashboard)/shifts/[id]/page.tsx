@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   DropdownMenu,
@@ -150,9 +151,9 @@ export default function ShiftTemplateDetailPage() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon">
+                <IconButton variant="outline" label="Tuỳ chọn loại ca" tooltip="Tuỳ chọn">
                   <MoreHorizontal className="h-4 w-4" />
-                </Button>
+                </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={handleDuplicate}>

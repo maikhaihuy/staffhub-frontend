@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { RequireAbility } from "@/components/require-ability";
 import BrancDetail from "@/features/branch/components/detail";
 import BranchList from "@/features/branch/components/list";
@@ -54,30 +55,32 @@ export default function BranchPage() {
         label: "",
         className: "w-1/8 text-right",
         render: (branch) => (
-          <>
-            <Button
-              variant="secondary"
-              size="icon"
+          <div className="flex justify-end gap-2">
+            <IconButton
+              label={`Sửa ${branch.name}`}
+              tooltip="Sửa"
               onClick={() => {
                 setSelectedBranchId(branch.id!);
                 setOpen(true);
               }}
             >
               <Pen />
-            </Button>
+            </IconButton>
             {canDeleteBranch && (
-              <Button
-                variant="ghost"
+              <IconButton
+                label={`Xoá ${branch.name}`}
+                tooltip="Xoá"
+                destructive
                 onClick={() => {
-                  if (window.confirm(`Delete branch "${branch.name}"?`)) {
+                  if (window.confirm(`Xoá chi nhánh "${branch.name}"?`)) {
                     deleteMutation.mutate(branch.id);
                   }
                 }}
               >
                 <Trash2 />
-              </Button>
+              </IconButton>
             )}
-          </>
+          </div>
         ),
       },
     ],

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -71,14 +72,15 @@ export default function TaskTemplateSection({
                 <span>{taskTemplate.title}</span>
                 <Badge variant="outline">{TASK_TYPE_LABEL[taskTemplate.type]}</Badge>
               </div>
-              <Button
+              <IconButton
                 type="button"
-                variant="ghost"
-                size="icon"
+                label={`Xoá việc ${taskTemplate.title}`}
+                tooltip="Xoá"
+                destructive
                 onClick={() => deleteMutation.mutate(taskTemplate.id)}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-              </Button>
+              </IconButton>
             </div>
           ))}
         </div>

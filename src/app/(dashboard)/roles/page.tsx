@@ -2,11 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { IconButton } from "@/components/shared/icon-button";
 import { RequireAbility } from "@/components/require-ability";
 import RoleDetail from "@/features/roles/components/detail";
 import RoleList from "@/features/roles/components/list";
@@ -59,49 +55,39 @@ export default function RolesPage() {
         label: "",
         className: "w-2/8 text-right",
         render: (role) => (
-          <>
-            <Button
-              variant="secondary"
-              size="icon"
+          <div className="flex justify-end gap-2">
+            <IconButton
+              label={`Phân quyền ${role.name}`}
+              tooltip="Phân quyền"
               onClick={() => router.push(`/roles/${role.id}`)}
-              title="Manage permissions"
             >
               <ShieldCheck />
-            </Button>
-            <Button
-              variant="secondary"
-              size="icon"
+            </IconButton>
+            <IconButton
+              label={`Sửa ${role.name}`}
+              tooltip="Sửa"
               onClick={() => {
                 setSelectedRoleId(role.id);
                 setOpen(true);
               }}
             >
               <Pen />
-            </Button>
-            {role.isSystemRole ? (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span>
-                    <Button variant="ghost" disabled>
-                      <Trash2 />
-                    </Button>
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent>System roles cannot be deleted</TooltipContent>
-              </Tooltip>
-            ) : (
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  if (window.confirm(`Delete role "${role.name}"?`)) {
-                    deleteMutation.mutate(role.id);
-                  }
-                }}
-              >
-                <Trash2 />
-              </Button>
-            )}
-          </>
+            </IconButton>
+            <IconButton
+              label={`Xoá ${role.name}`}
+              tooltip="Xoá"
+              destructive
+              disabled={role.isSystemRole}
+              disabledReason="Vai trò hệ thống không xoá được"
+              onClick={() => {
+                if (window.confirm(`Xoá vai trò "${role.name}"?`)) {
+                  deleteMutation.mutate(role.id);
+                }
+              }}
+            >
+              <Trash2 />
+            </IconButton>
+          </div>
         ),
       },
     ],

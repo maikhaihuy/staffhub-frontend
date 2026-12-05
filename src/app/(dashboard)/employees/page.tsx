@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { RequireAbility } from "@/components/require-ability";
 import EmployeeDetail from "@/features/employee/components/detail";
 import EmployeeList from "@/features/employee/components/list";
@@ -57,19 +58,21 @@ export default function EmployeePage() {
         label: "",
         className: "w-1/8 text-right",
         render: (employee) => (
-          <>
-            <Button
-              variant="secondary"
-              size="icon"
+          <div className="flex justify-end gap-2">
+            <IconButton
+              label={`Sửa ${employee.fullName}`}
+              tooltip="Sửa"
               onClick={() => {
                 setSelectedEmployeeId(employee.id!);
                 setOpen(true);
               }}
             >
               <Pen />
-            </Button>
-            <Button
-              variant="ghost"
+            </IconButton>
+            <IconButton
+              label={`Xoá ${employee.fullName}`}
+              tooltip="Xoá"
+              destructive
               onClick={() => {
                 if (window.confirm(`Xoá nhân viên "${employee.fullName}"?`)) {
                   deleteMutation.mutate(employee.id);
@@ -77,8 +80,8 @@ export default function EmployeePage() {
               }}
             >
               <Trash2 />
-            </Button>
-          </>
+            </IconButton>
+          </div>
         ),
       },
     ],

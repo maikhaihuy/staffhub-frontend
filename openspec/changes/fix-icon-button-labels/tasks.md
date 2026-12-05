@@ -1,15 +1,15 @@
 ## 1. Component
 
-- [ ] 1.1 `src/components/shared/icon-button.tsx`: `IconButton` (`label`, `tooltip`, `destructive`, `disabledReason`, Button props)
+- [x] 1.1 `src/components/shared/icon-button.tsx`: `IconButton` (`label`, `tooltip`, `destructive`, `disabledReason`, Button props)
 
 ## 2. Use it
 
-- [ ] 2.1 `/employees`, `/users`, `/branches`, `/permissions`: edit + delete → `IconButton` (names with the row's name; delete destructive); Vietnamese confirms
-- [ ] 2.2 `/roles`: permissions, edit, delete (system role: disabled + "Vai trò hệ thống không xoá được"); Vietnamese confirm
-- [ ] 2.3 `/shifts`: template delete → `IconButton`
-- [ ] 2.4 `/shifts/[id]` header "…" and `sub-shift-template-section` khung "…" → `IconButton` inside `DropdownMenuTrigger asChild`
-- [ ] 2.5 `task-template-section`: task delete → `IconButton` ("Xoá việc <title>")
-- [ ] 2.6 Rescan: no icon-only `Button` without a name in `src/` (outside `components/ui`); `tsc --noEmit` and `pnpm lint` clean
+- [x] 2.1 `/employees`, `/users`, `/branches`, `/permissions`: edit + delete → `IconButton` (names with the row's name; delete destructive); Vietnamese confirms
+- [x] 2.2 `/roles`: permissions, edit, delete (system role: disabled + "Vai trò hệ thống không xoá được"); Vietnamese confirm
+- [x] 2.3 `/shifts`: template delete → `IconButton`
+- [x] 2.4 `/shifts/[id]` header "…" and `sub-shift-template-section` khung "…" → `IconButton` inside `DropdownMenuTrigger asChild`
+- [x] 2.5 `task-template-section`: task delete → `IconButton` ("Xoá việc <title>")
+- [x] 2.6 Rescan: no icon-only `Button` without a name in `src/` (outside `components/ui`); `tsc --noEmit` and `pnpm lint` clean
 
 ## 3. Manual QA checklist (Quin)
 
