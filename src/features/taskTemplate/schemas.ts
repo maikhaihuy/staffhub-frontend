@@ -11,7 +11,7 @@ export const taskTemplateFormSchema = z.object({
   branchId: z.number(),
   masterShiftTemplateId: z.number().optional(),
   subShiftTemplateId: z.number().optional(),
-  title: z.string().min(1, "Title is required"),
+  title: z.string().min(1, "Nhập tên việc"),
   description: z.string().optional(),
   type: z.enum(TASK_TEMPLATE_TYPE),
   isActive: z.boolean().optional(),

@@ -6,19 +6,19 @@ import { branchService } from "../services/branch.service";
 export const useCreateBranch = (form?: FormErrorSetter) =>
   useAppMutation<Branch, CreateBranchDTO>((data) => branchService.create(data), {
     invalidateKey: queryKeys.branches.all(),
-    successMessage: "Branch created",
+    successMessage: "Đã tạo chi nhánh",
     form,
   });
 
 export const useUpdateBranch = (form?: FormErrorSetter) =>
   useAppMutation<Branch, UpdateBranchInput>(({ id, ...data }) => branchService.update(id, data), {
     invalidateKey: queryKeys.branches.all(),
-    successMessage: "Branch updated",
+    successMessage: "Đã cập nhật chi nhánh",
     form,
   });
 
 export const useDeleteBranch = () =>
   useAppMutation<void, number>((id) => branchService.remove(id), {
     invalidateKey: queryKeys.branches.all(),
-    successMessage: "Branch deleted",
+    successMessage: "Đã xoá chi nhánh",
   });

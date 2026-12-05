@@ -6,19 +6,19 @@ import { userService } from "@/features/users/services/user.service";
 export const useCreateUser = () =>
   useAppMutation<User, CreateUserDTO>((data) => userService.create(data), {
     invalidateKey: queryKeys.users.all(),
-    successMessage: "User created",
+    successMessage: "Đã tạo người dùng",
   });
 
 export const useUpdateUser = () =>
   useAppMutation<User, UpdateUserInput>(({ id, ...data }) => userService.update(id, data), {
     invalidateKey: queryKeys.users.all(),
-    successMessage: "User updated",
+    successMessage: "Đã cập nhật người dùng",
   });
 
 export const useDeleteUser = () =>
   useAppMutation<void, number>((id) => userService.remove(id), {
     invalidateKey: queryKeys.users.all(),
-    successMessage: "User deleted",
+    successMessage: "Đã xoá người dùng",
   });
 
 export const useAssignUserRoles = () =>
@@ -36,11 +36,11 @@ export const useRemoveUserRole = () =>
 export const useAssignManagerBranches = () =>
   useAppMutation<void, { userId: number; branchIds: number[] }>(
     ({ userId, branchIds }) => userService.assignManagerBranches(userId, branchIds),
-    { successMessage: "Managed branches updated" }
+    { successMessage: "Đã cập nhật chi nhánh quản lý" }
   );
 
 export const useRemoveManagerBranch = () =>
   useAppMutation<void, { userId: number; branchId: number }>(
     ({ userId, branchId }) => userService.removeManagerBranch(userId, branchId),
-    { successMessage: "Managed branch removed" }
+    { successMessage: "Đã bỏ chi nhánh quản lý" }
   );

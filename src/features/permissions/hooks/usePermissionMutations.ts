@@ -15,7 +15,7 @@ export const useCreatePermission = (form?: FormErrorSetter) =>
     (data) => permissionService.create(data),
     {
       invalidateKey: queryKeys.permissions.all(),
-      successMessage: "Permission created",
+      successMessage: "Đã tạo quyền",
       form,
     }
   );
@@ -25,7 +25,7 @@ export const useUpdatePermission = (form?: FormErrorSetter) =>
     ({ id, ...data }) => permissionService.update(id, data),
     {
       invalidateKey: queryKeys.permissions.all(),
-      successMessage: "Permission updated",
+      successMessage: "Đã cập nhật quyền",
       form,
     }
   );
@@ -33,7 +33,7 @@ export const useUpdatePermission = (form?: FormErrorSetter) =>
 export const useDeletePermission = () =>
   useAppMutation<void, number>((id) => permissionService.remove(id), {
     invalidateKey: queryKeys.permissions.all(),
-    successMessage: "Permission deleted",
+    successMessage: "Đã xoá quyền",
   });
 
 export const useAssignRolePermissions = (roleId: number) =>
@@ -41,7 +41,7 @@ export const useAssignRolePermissions = (roleId: number) =>
     (grants) => rolePermissionService.assign(roleId, grants),
     {
       invalidateKey: queryKeys.rolePermissions.byRole(roleId),
-      successMessage: "Permissions updated",
+      successMessage: "Đã cập nhật phân quyền",
     }
   );
 

@@ -8,17 +8,17 @@ const LIST_KEY = ["masterShifts", "list"];
 export const useCreateMasterShift = () =>
   useAppMutation<MasterShift, CreateMasterShiftDTO>(
     (data) => masterShiftService.create(data),
-    { invalidateKey: LIST_KEY, successMessage: "Shift created" }
+    { invalidateKey: LIST_KEY, successMessage: "Đã tạo ca" }
   );
 
 export const useUpdateMasterShift = () =>
   useAppMutation<MasterShift, UpdateMasterShiftInput>(
     ({ id, ...data }) => masterShiftService.update(id, data),
-    { invalidateKey: LIST_KEY, successMessage: "Shift updated" }
+    { invalidateKey: LIST_KEY, successMessage: "Đã cập nhật ca" }
   );
 
 export const useDeleteMasterShift = () =>
   useAppMutation<void, number>((id) => masterShiftService.remove(id), {
     invalidateKey: LIST_KEY,
-    successMessage: "Shift deleted",
+    successMessage: "Đã xoá ca",
   });

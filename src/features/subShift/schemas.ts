@@ -12,7 +12,7 @@ export const SUB_SHIFT_TYPE = ["MAIN", "SUPPORT"] as const;
 export const subShiftFormSchema = z.object({
   masterShiftId: z.number(),
   subShiftTemplateId: z.number().optional(),
-  title: z.string().min(1, "Title is required"),
+  title: z.string().min(1, "Nhập tên khung"),
   type: z.enum(SUB_SHIFT_TYPE),
   startTime: z.string().min(1),
   endTime: z.string().min(1),

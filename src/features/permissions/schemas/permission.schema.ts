@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const permissionFormSchema = z.object({
-  action: z.string().min(1, { message: "Action is required" }),
-  subject: z.string().min(1, { message: "Subject is required" }),
+  action: z.string().min(1, { message: "Nhập hành động" }),
+  subject: z.string().min(1, { message: "Nhập đối tượng" }),
   description: z.string().optional(),
 });
 
