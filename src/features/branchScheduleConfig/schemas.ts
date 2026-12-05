@@ -3,7 +3,7 @@ import { z } from "zod";
 export const branchScheduleConfigFormSchema = z.object({
   // null = no limit
   maxKhungPerDay: z
-    .number()
+    .number({ invalid_type_error: "Vui lòng nhập một số" })
     .int("Phải là số nguyên")
     .min(1, "Ít nhất 1")
     .nullable(),

@@ -14,6 +14,9 @@ already has Vietnamese messages ("Ít nhất 1", "Phải là số nguyên").
 
 - The Cấu hình chung form turns off the browser's validation (`noValidate`), so the zod schema
   validates on "Lưu". The message shows under the field, and the field is marked invalid.
+- Text the browser can't read as a number (`-`, `2e`) stays invalid ("Vui lòng nhập một số")
+  instead of being read as an empty field, which would silently save "no limit" now that the
+  browser no longer blocks it (code review).
 - Nothing else changes: valid values save as before, and nothing is sent when the value is invalid.
 
 ## Capabilities
@@ -27,7 +30,6 @@ already has Vietnamese messages ("Ít nhất 1", "Phải là số nguyên").
 
 ## Impact
 
-- Code: `src/features/branchScheduleConfig/components/branch-schedule-config-form.tsx` (one
-  attribute).
+- Code: `src/features/branchScheduleConfig/components/branch-schedule-config-form.tsx` and `schemas.ts`.
 - No API change.
 - Fixes GitHub issue #37.
