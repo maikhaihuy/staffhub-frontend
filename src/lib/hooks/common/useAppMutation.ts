@@ -3,6 +3,9 @@ import { AxiosError } from "axios"
 import { toast } from "sonner"
 import { getFieldErrors, normalizeFieldPath, ValidationErrorBody } from "@/lib/api/errors"
 
+/** Shown when the API sends no message (network error, 5xx without a body) - never axios's English text (B21). */
+const GENERIC_ERROR = "Có lỗi xảy ra, vui lòng thử lại"
+
 // Duck-typed subset of react-hook-form's UseFormReturn - avoids coupling to a
 // specific form's field-value type. The backend's validation field keys are
 // dynamic strings (not known ahead of time), so they can't be checked against
@@ -59,14 +62,14 @@ export function useAppMutation<TData, TVariables>(
           }
         } else if (!options?.form && fieldEntries.length > 0) {
           const body = error.response?.data as ValidationErrorBody | undefined
-          toast.error(body?.message || error.message)
+          toast.error(body?.message || GENERIC_ERROR)
         }
       } else {
         // ✅ hiển thị lỗi mặc định hoặc custom - ưu tiên message thật từ
         // backend (vd 401 "Current password is incorrect") thay vì message
         // chung chung của axios ("Request failed with status code ...")
         const body = error.response?.data as ValidationErrorBody | undefined
-        toast.error(options?.errorMessage || body?.message || error.message)
+        toast.error(options?.errorMessage || body?.message || GENERIC_ERROR)
       }
 
       // ✅ callback người dùng

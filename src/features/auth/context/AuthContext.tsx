@@ -142,7 +142,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       await authService.changePassword(data);
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
-      toast.error(axiosError.response?.data?.message || 'Đổi mật khẩu thất bại');
+      toast.error(axiosError.response?.data?.message || 'Đổi mật khẩu không thành công');
       throw axiosError;
     }
 

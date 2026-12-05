@@ -23,7 +23,7 @@ export const useUpdateAssignment = () =>
 export const useDeleteAssignment = () =>
   useAppMutation<void, number>((id) => assignmentService.remove(id), {
     invalidateKey: queryKeys.assignments.all(),
-    successMessage: "Đã gỡ phân ca",
+    successMessage: "Đã bỏ khỏi ca",
   });
 
 export const useCheckInAssignment = () =>
