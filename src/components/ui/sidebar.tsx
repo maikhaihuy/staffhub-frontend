@@ -277,7 +277,7 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon />
-      <span className="sr-only">Mở/thu gọn menu</span>
+      <span className="sr-only">Mở hoặc thu gọn menu</span>
     </Button>
   )
 }
@@ -289,10 +289,10 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
     <button
       data-sidebar="rail"
       data-slot="sidebar-rail"
-      aria-label="Mở/thu gọn menu"
+      aria-label="Mở hoặc thu gọn menu"
       tabIndex={-1}
       onClick={toggleSidebar}
-      title="Mở/thu gọn menu"
+      title="Mở hoặc thu gọn menu"
       className={cn(
         "hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] sm:flex",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
