@@ -24,7 +24,10 @@ entries each role sees.
 
 1. **New `AppHeader` inside `SidebarInset`.**
    - `sticky top-0 z-10 flex h-12 items-center gap-2 border-b bg-background px-4`.
-   - Content: `SidebarTrigger` with `aria-label="Mở menu"`, then the page name (`text-sm
+   - The content `main` gets `isolate`, so sticky grid and table cells (`z-10`/`z-20`) stack inside
+     it and never draw over the bar when the page scrolls (code review).
+   - Content: `SidebarTrigger` with `aria-label="Mở menu"` at `size-10` (40px) on phones, `size-7`
+     from `md`, since it is the only way to change page on a phone; then the page name (`text-sm
      font-medium`, truncated).
    - The shadcn sr-only text "Toggle Sidebar" is overridden by the aria-label. That file itself is
      left alone, because #38 covers the shadcn English strings.

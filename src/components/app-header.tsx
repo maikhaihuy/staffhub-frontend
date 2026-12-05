@@ -15,7 +15,7 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b bg-background px-4">
-      <SidebarTrigger aria-label="Mở menu" className="-ml-1" />
+      <SidebarTrigger aria-label="Mở menu" className="-ml-1 size-10 md:size-7" />
       {/* Not an h1: pages carry their own heading. */}
       {route && <span className="truncate text-sm font-medium">{route.name}</span>}
     </header>
