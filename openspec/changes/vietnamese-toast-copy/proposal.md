@@ -3,7 +3,6 @@
 Backlog **B21**: success/error toasts and form validation messages are still hard-coded in
 English. Examples:
 - "Logged out successfully" after a staff member logs out;
-- "Assignment removed" for a manager;
 - "Passwords don't match" under the change-password form;
 - "Branch name is required".
 
@@ -21,7 +20,7 @@ Copy only; no behaviour change. Staff-facing strings first, then Manager / Admin
 |---|---|---|
 | `AuthContext` logout | "Logged out successfully" / "Logout failed" | "Đã đăng xuất" / "Đăng xuất không thành công" |
 | `AuthContext` register | "Registration successful!" / fallback "Registration failed" | "Đăng ký tài khoản thành công" / "Đăng ký tài khoản không thành công" |
-| assignment | "Assignment updated" / "Assignment removed" | "Đã cập nhật phân ca" / "Đã gỡ phân ca" |
+| assignment (`useUpdateAssignment` / `useDeleteAssignment`, currently unused) | "Assignment updated" / "Assignment removed" | "Đã cập nhật phân ca" / "Đã bỏ khỏi ca" |
 | masterShift | "Shift created" / "updated" / "deleted" | "Đã tạo ca" / "Đã cập nhật ca" / "Đã xoá ca" |
 | branch | "Branch created" / "updated" / "deleted" | "Đã tạo chi nhánh" / "Đã cập nhật chi nhánh" / "Đã xoá chi nhánh" |
 | users | "User created" / "updated" / "deleted" | "Đã tạo người dùng" / "Đã cập nhật người dùng" / "Đã xoá người dùng" |
@@ -45,6 +44,10 @@ Copy only; no behaviour change. Staff-facing strings first, then Manager / Admin
 **Dead code:** delete `src/app/(auth)/login/loginForm.tsx`. It holds English ("Login", "Or continue
 with", …), but nothing imports it; the login page renders `features/auth/components/LoginForm`.
 
+**Fallback error toast:** when the API sends no message (network error, 5xx without a body), `useAppMutation` showed axios's English text ("Network Error", "Request failed with status code 500"). It now shows "Có lỗi xảy ra, vui lòng thử lại".
+
+**Wording:** the change-password failure fallback "Đổi mật khẩu thất bại" → "Đổi mật khẩu không thành công", like login and logout.
+
 **Punctuation:** "Đổi mật khẩu thành công!" → "Đổi mật khẩu thành công", to match the other toasts
 (#38 review).
 
@@ -52,6 +55,9 @@ Out of scope:
 - Backend error messages. The UI shows whatever the API sends; mapping them belongs to the
   `api-error-handling` spec.
 - The permission simulator's admin-only result text.
+- Removing a person in the Lịch tab (`useUnassign`) shows no toast today; adding one is a UX change, not copy (note for Blaise).
+- English labels and buttons on the Admin screens (Người dùng, Vai trò, Danh mục quyền forms and lists) — follow-up backlog item (note for Blaise).
+- `masterShift` mutation hooks and the masterShift / subShift / taskTemplate form schemas have no consumers yet; translated anyway, so nothing English is left.
 
 ## Capabilities
 
@@ -64,6 +70,7 @@ Out of scope:
 ## Impact
 
 - `src/features/auth/context/AuthContext.tsx`, `auth/schemas/auth.schema.ts`.
+- `src/lib/hooks/common/useAppMutation.ts` (fallback error text only).
 - `src/features/{assignment,masterShift,branch,users,roles,permissions}/hooks/*Mutations.ts`.
 - `src/features/{branch,users,roles,permissions,masterShift,subShift,taskTemplate}/**/schema*.ts`.
 - Delete `src/app/(auth)/login/loginForm.tsx`.
