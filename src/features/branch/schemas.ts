@@ -5,14 +5,14 @@ import { z } from "zod";
  * CreateBranchDto/UpdateBranchDto (see staffhub-backend/.../create-branch.dto.ts).
  */
 export const branchFormSchema = z.object({
-  name: z.string().min(1, { message: "Branch name is required" }),
-  abbreviation: z.string().min(1, { message: "Abbreviation is required" }),
-  address: z.string().min(1, { message: "Address is required" }),
+  name: z.string().min(1, { message: "Nhập tên chi nhánh" }),
+  abbreviation: z.string().min(1, { message: "Nhập tên viết tắt" }),
+  address: z.string().min(1, { message: "Nhập địa chỉ" }),
   phone: z.string().optional(),
   email: z
     .string()
     .refine((val) => val === "" || z.string().email().safeParse(val).success, {
-      message: "Invalid email format",
+      message: "Email không hợp lệ",
     })
     .optional(),
 });

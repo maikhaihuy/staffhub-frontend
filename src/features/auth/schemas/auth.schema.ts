@@ -16,7 +16,7 @@ export const registerSchema = z.object({
   password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Mật khẩu nhập lại không khớp",
   path: ['confirmPassword'],
 });
 
@@ -24,11 +24,11 @@ export const registerSchema = z.object({
  * Change Password Schema
  */
 export const changePasswordSchema = z.object({
-  currentPassword: z.string().min(1, 'Current password is required'),
+  currentPassword: z.string().min(1, 'Nhập mật khẩu hiện tại'),
   newPassword: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
   confirmPassword: z.string(),
 }).refine((data) => data.newPassword === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Mật khẩu nhập lại không khớp",
   path: ['confirmPassword'],
 });
 
@@ -47,6 +47,6 @@ export const resetPasswordSchema = z.object({
   password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Mật khẩu nhập lại không khớp",
   path: ['confirmPassword'],
 });

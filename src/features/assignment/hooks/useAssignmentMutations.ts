@@ -16,14 +16,14 @@ export const useUpdateAssignment = () =>
     ({ id, ...data }) => assignmentService.update(id, data),
     {
       invalidateKey: queryKeys.assignments.all(),
-      successMessage: "Assignment updated",
+      successMessage: "Đã cập nhật phân ca",
     }
   );
 
 export const useDeleteAssignment = () =>
   useAppMutation<void, number>((id) => assignmentService.remove(id), {
     invalidateKey: queryKeys.assignments.all(),
-    successMessage: "Assignment removed",
+    successMessage: "Đã gỡ phân ca",
   });
 
 export const useCheckInAssignment = () =>

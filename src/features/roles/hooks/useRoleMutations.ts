@@ -6,19 +6,19 @@ import { roleService } from "../services/role.service";
 export const useCreateRole = (form?: FormErrorSetter) =>
   useAppMutation<Role, CreateRoleDTO>((data) => roleService.create(data), {
     invalidateKey: queryKeys.roles.all(),
-    successMessage: "Role created",
+    successMessage: "Đã tạo vai trò",
     form,
   });
 
 export const useUpdateRole = (form?: FormErrorSetter) =>
   useAppMutation<Role, UpdateRoleInput>(({ id, ...data }) => roleService.update(id, data), {
     invalidateKey: queryKeys.roles.all(),
-    successMessage: "Role updated",
+    successMessage: "Đã cập nhật vai trò",
     form,
   });
 
 export const useDeleteRole = () =>
   useAppMutation<void, number>((id) => roleService.remove(id), {
     invalidateKey: queryKeys.roles.all(),
-    successMessage: "Role deleted",
+    successMessage: "Đã xoá vai trò",
   });

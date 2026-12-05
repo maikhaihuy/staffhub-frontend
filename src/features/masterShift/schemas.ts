@@ -11,10 +11,10 @@ export { SHIFT_STATUS };
 export const masterShiftFormSchema = z.object({
   branchId: z.number(),
   masterShiftTemplateId: z.number().optional(),
-  workDate: z.string().min(1, "Date is required"),
-  title: z.string().min(1, "Title is required"),
-  startTime: z.string().min(1, "Start time is required"),
-  endTime: z.string().min(1, "End time is required"),
+  workDate: z.string().min(1, "Chọn ngày"),
+  title: z.string().min(1, "Nhập tên ca"),
+  startTime: z.string().min(1, "Chọn giờ bắt đầu"),
+  endTime: z.string().min(1, "Chọn giờ kết thúc"),
   status: z.enum(SHIFT_STATUS).optional(),
   note: z.string().optional(),
 });

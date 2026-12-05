@@ -13,11 +13,11 @@ export const USER_STATUS = ["ACTIVE", "INACTIVE"] as const;
  * it against the user's current roles on save.
  */
 export const userFormSchema = z.object({
-  fullName: z.string().min(1, "Full name is required"),
-  phoneNumber: z.string().min(1, "Phone number is required"),
-  avatarUrl: z.string().url("Invalid URL").optional().or(z.literal("")),
+  fullName: z.string().min(1, "Nhập họ tên"),
+  phoneNumber: z.string().min(1, "Nhập số điện thoại"),
+  avatarUrl: z.string().url("Đường dẫn không hợp lệ").optional().or(z.literal("")),
   status: z.enum(USER_STATUS),
-  roleIds: z.array(z.number()).min(1, "At least one role is required"),
+  roleIds: z.array(z.number()).min(1, "Chọn ít nhất một vai trò"),
 });
 
 export const createUserSchema = userFormSchema;

@@ -165,7 +165,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       throw refreshError;
     }
 
-    toast.success('Đổi mật khẩu thành công!');
+    toast.success('Đổi mật khẩu thành công');
     const returnUrl = resolveReturnUrl(searchParamsRef.current.get('returnUrl'), '/');
     router.push(returnUrl);
   };
@@ -177,11 +177,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setAccessToken(response.tokens.accessToken);
       setRefreshToken(response.tokens.refreshToken);
 
-      toast.success('Registration successful!');
+      toast.success('Đăng ký tài khoản thành công');
       router.push('/');
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
-      toast.error(axiosError.response?.data?.message || 'Registration failed');
+      toast.error(axiosError.response?.data?.message || 'Đăng ký tài khoản không thành công');
       throw axiosError;
     }
   };
@@ -194,10 +194,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setAccessToken(null);
       setRefreshToken(null);
 
-      toast.success('Logged out successfully');
+      toast.success('Đã đăng xuất');
       router.push('/login');
     } catch (error) {
-      toast.error('Logout failed');
+      toast.error('Đăng xuất không thành công');
       throw error;
     }
   };

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const roleFormSchema = z.object({
-  name: z.string().min(1, { message: "Role name is required" }),
+  name: z.string().min(1, { message: "Nhập tên vai trò" }),
   description: z.string().optional(),
 });
 
