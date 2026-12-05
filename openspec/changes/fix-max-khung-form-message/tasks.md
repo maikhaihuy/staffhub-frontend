@@ -1,7 +1,7 @@
 ## 1. Fix
 
-- [ ] 1.1 Add `noValidate` to the Cấu hình chung `<form>` in `branch-schedule-config-form.tsx`
-- [ ] 1.2 `tsc --noEmit` and `pnpm lint` clean
+- [x] 1.1 Add `noValidate` to the Cấu hình chung `<form>` in `branch-schedule-config-form.tsx`
+- [x] 1.2 `tsc --noEmit` and `pnpm lint` clean
 
 ## 2. Manual QA checklist (Quin)
 
