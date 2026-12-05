@@ -6,6 +6,7 @@ import { EmployeeFormValues } from "../types";
 import { employeeFormSchema } from "../schemas/employee.schema";
 import DrawerForm from "@/components/shared/drawer-form";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
@@ -172,9 +173,15 @@ export default function EmployeeDetail({ id, open, setOpen }: EmployeeDetailProp
           </DialogHeader>
           <div className="flex items-center gap-2">
             <Input readOnly value={tempPassword ?? ""} className="font-mono" />
-            <Button type="button" variant="outline" size="icon" onClick={handleCopyTempPassword}>
+            <IconButton
+              type="button"
+              variant="outline"
+              label={copied ? "Đã sao chép mật khẩu tạm" : "Sao chép mật khẩu tạm"}
+              tooltip={copied ? "Đã sao chép" : "Sao chép"}
+              onClick={handleCopyTempPassword}
+            >
               {copied ? <CheckIcon /> : <CopyIcon />}
-            </Button>
+            </IconButton>
           </div>
           <DialogFooter>
             <Button type="button" onClick={() => setTempPassword(null)}>

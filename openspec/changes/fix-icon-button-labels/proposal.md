@@ -13,6 +13,8 @@ native `confirm()` caught it. A scan of `src/` finds 15 such buttons:
 | `/shifts/[id]` header | "…" menu |
 | `/shifts/[id]` khung row (`sub-shift-template-section`) | "…" menu |
 | `/shifts/[id]` › Sửa khung › Việc cần làm (`task-template-section`) | delete 🗑 per task |
+| `/schedule-settings` coverage rows (`coverage-requirement-section`) | edit ✎, delete 🗑: named "Sửa"/"Xoá" without the row, no tooltip, delete not red (found in review) |
+| Employee detail › Mật khẩu tạm (`employee/components/detail.tsx`) | copy ⧉, no name (found in review) |
 
 The delete confirmations on `/roles`, `/users`, `/branches` and `/permissions` are also English
 ("Delete role …?").
@@ -28,11 +30,17 @@ Design approved by Huy (2026-12-05): label + tooltip + red delete.
 - Delete buttons use the red destructive colour, so they no longer look like edit.
 - Every button in the table above uses `IconButton`.
 - `/roles` system-role delete stays disabled. Its tooltip becomes "Vai trò hệ thống không xoá được".
+- Row actions sit in a `flex justify-end gap-2` wrapper, so edit and delete no longer touch (part
+  of the approved design).
+- Task delete in Việc cần làm now asks `Xoá việc "…"?`, like every other delete here (it deleted
+  without asking).
 - English delete confirmations become Vietnamese: `Xoá vai trò "…"?`, `Xoá người dùng "…"?`,
   `Xoá chi nhánh "…"?`, `Xoá quyền "…"?`. This matches the existing `Xoá nhân viên "…"?`.
 
 Out of scope:
 - Icon links that already have a `title` (`/shifts` "Xem trong lịch làm việc" / "Xem chi tiết").
+- Icon buttons that already have a Vietnamese `aria-label` and are not row actions (week navigator
+  "Tuần trước"/"Tuần sau", roster grid cell menu): named already, no tooltip added.
 - Replacing `window.confirm` with a dialog.
 - Pagination keyboard access (separate note to Blaise).
 
@@ -48,6 +56,8 @@ Out of scope:
 ## Impact
 
 - New `src/components/shared/icon-button.tsx`.
+- Also `src/features/coverageRequirement/components/coverage-requirement-section.tsx` and
+  `src/features/employee/components/detail.tsx` (found in review).
 - Edited pages:
   - `src/app/(dashboard)/{employees,users,branches,permissions,roles,shifts}/page.tsx`
   - `src/app/(dashboard)/shifts/[id]/page.tsx`

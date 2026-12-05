@@ -77,7 +77,11 @@ export default function TaskTemplateSection({
                 label={`Xoá việc ${taskTemplate.title}`}
                 tooltip="Xoá"
                 destructive
-                onClick={() => deleteMutation.mutate(taskTemplate.id)}
+                onClick={() => {
+                  if (window.confirm(`Xoá việc "${taskTemplate.title}"?`)) {
+                    deleteMutation.mutate(taskTemplate.id);
+                  }
+                }}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </IconButton>

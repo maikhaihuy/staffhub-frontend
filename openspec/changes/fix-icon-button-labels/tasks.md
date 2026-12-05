@@ -9,11 +9,14 @@
 - [x] 2.3 `/shifts`: template delete → `IconButton`
 - [x] 2.4 `/shifts/[id]` header "…" and `sub-shift-template-section` khung "…" → `IconButton` inside `DropdownMenuTrigger asChild`
 - [x] 2.5 `task-template-section`: task delete → `IconButton` ("Xoá việc <title>")
-- [x] 2.6 Rescan: no icon-only `Button` without a name in `src/` (outside `components/ui`); `tsc --noEmit` and `pnpm lint` clean
+- [x] 2.6 Review fixes: `aria-disabled` instead of a span wrapper; no tooltip on menu focus return; coverage rows and the copy-password button → `IconButton`; task delete confirm; row actions `gap-2`
+- [x] 2.7 Rescan: no icon-only `Button` without a name in `src/` (outside `components/ui`); `tsc --noEmit` and `pnpm lint` clean
 
 ## 3. Manual QA checklist (Quin)
 
 - [ ] 3.1 Admin, `/employees`: accessibility tree names row buttons "Sửa <tên>" / "Xoá <tên>"; hover and Tab show "Sửa" / "Xoá"; delete icon red; confirm `Xoá nhân viên "…"?`
 - [ ] 3.2 `/users`, `/branches`, `/permissions`, `/roles`: same; confirms in Vietnamese; `/roles` system role: disabled delete, tooltip "Vai trò hệ thống không xoá được"; 🛡 named "Phân quyền <tên>" and still opens `/roles/<id>`
 - [ ] 3.3 `/shifts/[id]`: header "…" and khung "…" have names + tooltip "Tuỳ chọn"; the menu opens by click, Enter and Space
-- [ ] 3.4 Sửa khung › Việc cần làm: task delete named "Xoá việc <title>", red, still deletes
+- [ ] 3.4 Sửa khung › Việc cần làm: task delete named "Xoá việc <title>", red, asks `Xoá việc "…"?`, then deletes
+- [ ] 3.5 `/schedule-settings` coverage rows: "Sửa <rule>" / "Xoá <rule>", tooltips, delete red; Nhân viên › reset password › copy button named "Sao chép mật khẩu tạm"
+- [ ] 3.6 `/shifts/[id]`: open a "…" menu, press Escape → focus back on "…", no tooltip left showing; `/roles` system role: Tab reaches the disabled delete once, it reads "Xoá <tên>" and the tooltip gives the reason, Enter does nothing

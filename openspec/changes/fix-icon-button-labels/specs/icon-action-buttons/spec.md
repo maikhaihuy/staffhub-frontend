@@ -1,10 +1,14 @@
 ## ADDED Requirements
 
 ### Requirement: Icon-only buttons have a name and a tooltip
-Every icon-only action button SHALL have a Vietnamese accessible name. When the button acts on a
-list row, the name SHALL include that row's name, e.g. "Sửa Nguyễn Văn A". The button SHALL show a
-short Vietnamese tooltip ("Sửa", "Xoá", "Tuỳ chọn", "Phân quyền") on mouse hover and on keyboard
-focus.
+Every icon-only button SHALL have a Vietnamese accessible name. Icon-only row actions (edit,
+delete, permissions), the khung / loại ca "…" menus and the copy-password button SHALL also:
+- carry the row's name in their accessible name when they act on a list row, e.g. "Sửa Nguyễn
+  Văn A";
+- show a short Vietnamese tooltip ("Sửa", "Xoá", "Tuỳ chọn", "Phân quyền", "Sao chép") on mouse
+  hover and on keyboard focus.
+
+A menu button's tooltip SHALL NOT reappear just because focus returns to it when its menu closes.
 
 #### Scenario: Employee row actions
 - **WHEN** an Admin on `/employees` reads the row of employee "Nguyễn Văn A" with a screen reader
