@@ -12,7 +12,7 @@ import {
 import { WindowSheet } from "@/components/schedule/window-sheet";
 import { useUpdateAssignmentWindow } from "../hooks";
 import { WeekAssignment, WeekKhung } from "../types";
-import { activeAvailabilities, formatWindow, khungRange } from "../utils/week";
+import { activeAvailabilities, formatWindowLong, khungRange } from "../utils/week";
 
 interface WorkWindowSheetProps {
   open: boolean;
@@ -48,7 +48,7 @@ function SheetBody({ onOpenChange, khung, assignment }: Omit<WorkWindowSheetProp
       <div className="space-y-3 py-2">
         {registration && (
           <p className="text-sm text-muted-foreground">
-            Đăng ký: <span className="font-medium text-foreground">{formatWindow(registration)}</span>
+            Đăng ký: <span className="font-medium text-foreground">{formatWindowLong(registration)}</span>
           </p>
         )}
         <TimeWindowFields khung={khung} value={draft} onChange={setDraft} disabled={isPending} />

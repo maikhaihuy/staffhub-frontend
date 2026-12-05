@@ -29,7 +29,7 @@
 
 - [x] 5.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean
 - [x] 5.2 Smoke test on local backend (DEV week 07/12 or later, accounts from QA notes), desktop + 390 px
-- [ ] 5.3 Run `spec-reviewer` and `code-reviewer`, record findings + fixes in `review.md`
+- [x] 5.3 Run `spec-reviewer` and `code-reviewer`, record findings + fixes in `review.md`
 
 ## 6. Manual QA checklist (Quin)
 

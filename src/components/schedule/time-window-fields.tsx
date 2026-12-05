@@ -92,8 +92,10 @@ export function TimeWindowFields({ khung, value, onChange, disabled }: TimeWindo
     onChange({
       ...value,
       startTime,
-      // Vào later than (or equal to) Ra pushes Ra 30′ after Vào.
-      endTime: ms(value.endTime) > ms(startTime) ? value.endTime : new Date(ms(startTime) + STEP_MS).toISOString(),
+      // Vào later than (or equal to) Ra pushes Ra to the next slot - never
+      // past the khung end, even when its length isn't a multiple of 30′.
+      endTime:
+        ms(value.endTime) > ms(startTime) ? value.endTime : slots.find((s) => ms(s) > ms(startTime))!,
     });
 
   const radio = (partial: boolean, label: string) => (

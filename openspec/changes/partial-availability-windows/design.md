@@ -98,7 +98,8 @@ grid scrolls → (unchanged)
 (•) Cả khung   ( ) Một phần
 Vào [10:00▾]  Ra [12:00▾]
 [        Lưu        ]          ← full width
-[ Huỷ đăng ký ]
+[       Đóng        ]
+[ Huỷ đăng ký ]                ← only when editing
 ```
 
 ### Manager — Tab Lịch (`/rosters`)
@@ -131,7 +132,12 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
      a same-date ISO string with `Z`. It is not built with `getTimeFromString`, which uses the 1970
      date, and the backend would reject that as outside the khung.
    - A khung whose length isn't a multiple of 30′ (e.g. 16:00–21:30 is fine, 16:00–21:45 is not)
-     gets its end as the last option.
+     gets its end as the last option. Moving Vào onto or past Ra moves Ra to the next option, so
+     Ra can never pass the khung end.
+   - A khung whose end is not after its start is treated as crossing midnight (end + 1 day). No
+     template does this today and the backend would refuse a window ending after midnight
+     (it compares against the stored khung end) - cross-midnight khung are unsupported; the guard
+     only keeps the options from being empty.
 2. **Sheet = Dialog on desktop / Drawer on mobile**, the same `useIsMobile` pattern as `AssignPicker`.
    The manager's "Giờ làm" sheet uses the same shell.
 3. **Changing a partial registration back to "Cả khung" = `DELETE` then `POST` without times.**
@@ -139,8 +145,9 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
      the frontend makes two calls.
    - Both calls check the same deadline. The only failure between them is a khung closed in that
      instant, and staff can't act on a closed khung anyway.
-   - The registration gets a new id. That doesn't matter while it is `REGISTERED`, since no
-     assignment links to it yet.
+   - The registration gets a new id. That is harmless for a truly `REGISTERED` row, but see Risks:
+     before publish, the API shows a draft-assigned row to its employee as `REGISTERED`, so an
+     assignment *can* link to it.
    - **Note for Blaise (backlog, Ben):** let `PATCH /availability` take `null` for both times, as
      `PATCH /assignments` does. Then this becomes one PATCH.
    - *Alternative*: wait for Ben. Rejected, because the brief says no backend change.
@@ -149,6 +156,8 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
      page.
    - The flag is not persisted. A reload shows the buttons again, and the next attempt gets the
      same 409 (Q2 = keep it simple).
+   - The flag is compared by key, not cleared: other weeks/branches are unlocked, and coming back
+     to the refused week in the same visit shows it locked again (the API would refuse it anyway).
 5. **Assignments carry the window.**
    - `assignmentSchema` and `WeekAssignment` gain `plannedStartTime/plannedEndTime`.
    - Chips use `formatWindow`, the same function registrations use. The chip maps its assignment's
@@ -156,7 +165,13 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
    - `weeklyHours` uses `planned ?? khung`.
 6. **New `useUpdateAssignmentWindow`** in `features/weekSchedule/hooks`. It invalidates the same keys
    as the other week writes (`weekSchedule`, `assignments`, `masterShifts`, `availability`).
-7. **`/my-calendars`** prints `getTime(planned ?? khung)`. Period placement keeps using the khung,
+   Success toast: "Đã cập nhật giờ làm".
+9. **Copy.** Toasts: "Đã đăng ký ca", "Đã cập nhật đăng ký" (PATCH and the DELETE+POST path,
+   one toast), "Đã huỷ đăng ký", "Đã cập nhật giờ làm". Sheet descriptions: "Chọn cả khung, hoặc chỉ
+   phần giờ bạn đi làm được." (staff) / "Chọn cả khung, hoặc chỉ phần giờ người này làm." (manager).
+7. **`/my-calendars`** prints `getTime(planned ?? khung)`. On Đăng ký ca an `ASSIGNED` block keeps
+   showing the staff member's *registered* window (it is their registration); the window the manager
+   planned is what `/my-calendars` shows once the day is published. Period placement keeps using the khung,
    so blocks stay aligned with the rest of the week.
 8. **Branch settings**:
    - Remove the field from `branchScheduleConfigFormSchema`, the form defaults and the reset
@@ -165,6 +180,15 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
      whether the backend still returns it.
 
 ## Risks / Trade-offs
+
+- **[Known gap, Huy accepted 2026-12-05] Editing a registration a draft assignment already uses.**
+  Before the day is published, backend `present()` shows an `ASSIGNED` availability to its employee
+  as `REGISTERED`, and `PATCH`/`DELETE /availability` don't check for an assignment. So "Thay đổi"
+  can change the registered window while `Assignment.planned*` keeps the copied one, and the
+  DELETE+POST path (or "Huỷ đăng ký", already before this change) unlinks the assignment
+  (`onDelete: SetNull`). The frontend can't tell the cases apart. → Backend guard requested via
+  Blaise for Ben: `PATCH`/`DELETE /availability` answer 409 with a Vietnamese message when an
+  assignment references the row; this UI then shows that message with no frontend change.
 
 - [DELETE+POST isn't atomic] → this happens only on "Một phần → Cả khung", and only while the
   registration is `REGISTERED`. On a POST failure the toast shows the message and the block shows
