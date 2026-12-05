@@ -148,7 +148,7 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
    - The registration gets a new id. That is harmless for a truly `REGISTERED` row, but see Risks:
      before publish, the API shows a draft-assigned row to its employee as `REGISTERED`, so an
      assignment *can* link to it.
-   - **Note for Blaise (backlog, Ben):** let `PATCH /availability` take `null` for both times, as
+   - **Backlog B22 (Ben):** `PATCH /availability` will take `null` for both times, as
      `PATCH /assignments` does. Then this becomes one PATCH.
    - *Alternative*: wait for Ben. Rejected, because the brief says no backend change.
 4. **Closed-registration state is local.**
@@ -186,9 +186,11 @@ Giờ trong tuần:  Bình · 7,5h   An · 4h
   as `REGISTERED`, and `PATCH`/`DELETE /availability` don't check for an assignment. So "Thay đổi"
   can change the registered window while `Assignment.planned*` keeps the copied one, and the
   DELETE+POST path (or "Huỷ đăng ký", already before this change) unlinks the assignment
-  (`onDelete: SetNull`). The frontend can't tell the cases apart. → Backend guard requested via
-  Blaise for Ben: `PATCH`/`DELETE /availability` answer 409 with a Vietnamese message when an
-  assignment references the row; this UI then shows that message with no frontend change.
+  (`onDelete: SetNull`). The frontend can't tell the cases apart. → Closed by decision D8 and
+  backlog **B22** (backend, Ben, after this change merges): no more `ASSIGNED`→`REGISTERED`
+  masking, and `PATCH`/`DELETE /availability` answer `409 ALREADY_ASSIGNED` ("Bạn đã được xếp ca
+  này, liên hệ quản lý để đổi") when an assignment references the row; this UI shows that message
+  with no frontend change. **B23** (frontend, after B22) adds the greyed "Nháp" label.
 
 - [DELETE+POST isn't atomic] → this happens only on "Một phần → Cả khung", and only while the
   registration is `REGISTERED`. On a POST failure the toast shows the message and the block shows

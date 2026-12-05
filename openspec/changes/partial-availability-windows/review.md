@@ -16,7 +16,7 @@ Reviewed 2026-12-05 on `feature/partial-availability-windows` (commit `b9b6fd4` 
 
 | Severity | Finding | Resolution |
 |---|---|---|
-| major | Before publish the API shows a draft-`ASSIGNED` availability as `REGISTERED`; "Thay đổi" (PATCH / DELETE+POST) and "Huỷ đăng ký" can then desync or unlink the assignment. Needs a backend guard | **Huy accepted as a known gap (2026-12-05).** Recorded in design Risks, Decision 3 premise corrected; backend 409 guard requested from Ben via Blaise |
+| major | Before publish the API shows a draft-`ASSIGNED` availability as `REGISTERED`; "Thay đổi" (PATCH / DELETE+POST) and "Huỷ đăng ký" can then desync or unlink the assignment. Needs a backend guard | **Huy accepted as a known gap (2026-12-05).** Recorded in design Risks, Decision 3 premise corrected; closed by D8 / backlog B22 (backend `409 ALREADY_ASSIGNED`) and B23 (frontend Nháp label) |
 | minor | "Giờ làm" sheet showed "Đăng ký: x" | Fixed — `formatWindowLong` ("cả khung" / "10:00 – 12:00") |
 | minor | `ASSIGNED` block on Đăng ký ca shows the registered, not the planned, window | Kept (it is their registration); documented in Decision 7 — `/my-calendars` shows the planned window |
 | minor | Cross-midnight wrap would produce windows the backend refuses | Documented as unsupported (same as spec-reviewer low) |
