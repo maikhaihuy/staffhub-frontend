@@ -108,7 +108,7 @@ export default function TaskTemplateSection({
           onClick={handleAdd}
           disabled={createMutation.isPending || !title.trim()}
         >
-          Add
+          Thêm
         </Button>
       </div>
     </div>
