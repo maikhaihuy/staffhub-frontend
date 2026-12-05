@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
@@ -157,29 +158,29 @@ export default function CoverageRequirementSection({
                 </div>
                 <div className="flex gap-1">
                   {canUpdate && (
-                    <Button
+                    <IconButton
                       type="button"
                       variant="ghost"
-                      size="icon"
-                      aria-label="Sửa"
+                      label={`Sửa ${formatRequirement(r)}`}
+                      tooltip="Sửa"
                       onClick={() => {
                         setEditing(r);
                         setOpen(true);
                       }}
                     >
                       <Pen className="h-4 w-4" />
-                    </Button>
+                    </IconButton>
                   )}
                   {canDelete && (
-                    <Button
+                    <IconButton
                       type="button"
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Xoá"
+                      label={`Xoá ${formatRequirement(r)}`}
+                      tooltip="Xoá"
+                      destructive
                       onClick={() => handleDelete(r)}
                     >
                       <Trash2 className="h-4 w-4" />
-                    </Button>
+                    </IconButton>
                   )}
                 </div>
               </li>
