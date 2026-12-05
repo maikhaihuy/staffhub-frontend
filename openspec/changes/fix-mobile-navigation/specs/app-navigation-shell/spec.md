@@ -25,9 +25,10 @@ close the sheet. The sheet SHALL also close on tapping outside it or pressing Es
   "Xem lịch ca"
 - **THEN** `/my-calendars` opens, the sheet is closed, and the top bar shows "Xem lịch ca"
 
-#### Scenario: Staff sees no manager entries
+#### Scenario: Staff sees the same entries as on desktop
 - **WHEN** the Employee `0900000001` opens the menu on a phone
-- **THEN** the sheet shows the general entries only, with no "Quản lý" or "Quản trị" group
+- **THEN** the sheet shows the general entries and no "Quản lý" group, exactly the entries the
+  same user sees in the desktop sidebar
 
 #### Scenario: Manager sees their entries
 - **WHEN** the Manager `0900000009` opens the menu on a phone
@@ -48,3 +49,11 @@ after the label, and SHALL show which entry is the current page.
 #### Scenario: Tap beside the label
 - **WHEN** a user taps the icon of the "Đăng ký ca" row
 - **THEN** `/my-availabilities` opens
+
+### Requirement: Pages fit the screen width
+A dashboard page SHALL NOT scroll sideways as a whole at 390px wide. Content wider than the
+screen, such as a weekly grid, SHALL scroll inside its own area.
+
+#### Scenario: Weekly grid on a phone
+- **WHEN** the Employee opens `/my-calendars` on a 390px-wide screen
+- **THEN** the page itself does not scroll sideways, and the week grid scrolls inside its frame

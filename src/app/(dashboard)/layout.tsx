@@ -1,3 +1,4 @@
+import { AppHeader } from '@/components/app-header';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AuthGuard } from '@/components/auth-guard';
 import {
@@ -12,7 +13,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <main className="grid flex-1 items-start gap-2 p-4 sm:px-6 sm:py-4 md:gap-4 bg-muted/40">
+          <AppHeader />
+          <main className="grid min-w-0 grid-cols-1 flex-1 items-start gap-2 p-4 sm:px-6 sm:py-4 md:gap-4 bg-muted/40">
             {children}
           </main>
         </SidebarInset>
