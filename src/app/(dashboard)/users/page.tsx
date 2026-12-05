@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { RequireAbility } from "@/components/require-ability";
 import UserDetail from "@/features/users/components/detail";
 import UserList from "@/features/users/components/list";
@@ -55,28 +56,30 @@ export default function UserPage() {
         label: "",
         className: "w-1/8 text-right",
         render: (user) => (
-          <>
-            <Button
-              variant="secondary"
-              size="icon"
+          <div className="flex justify-end gap-2">
+            <IconButton
+              label={`Sửa ${user.fullName}`}
+              tooltip="Sửa"
               onClick={() => {
                 setSelectedUserId(user.id!);
                 setOpen(true);
               }}
             >
               <Pen />
-            </Button>
-            <Button
-              variant="ghost"
+            </IconButton>
+            <IconButton
+              label={`Xoá ${user.fullName}`}
+              tooltip="Xoá"
+              destructive
               onClick={() => {
-                if (window.confirm(`Delete user "${user.fullName}"?`)) {
+                if (window.confirm(`Xoá người dùng "${user.fullName}"?`)) {
                   deleteMutation.mutate(user.id);
                 }
               }}
             >
               <Trash2 />
-            </Button>
-          </>
+            </IconButton>
+          </div>
         ),
       },
     ],

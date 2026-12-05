@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
@@ -284,9 +285,14 @@ function SubShiftTemplateCard({
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="ghost" size="icon">
+              <IconButton
+                type="button"
+                variant="ghost"
+                label={`Tuỳ chọn khung ${subShiftTemplate.name}`}
+                tooltip="Tuỳ chọn"
+              >
                 <MoreHorizontal className="h-4 w-4" />
-              </Button>
+              </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={onEdit}>

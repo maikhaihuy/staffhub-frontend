@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { SHIFT_STATUS_LABEL } from "@/features/masterShiftTemplate/schemas";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/shared/icon-button";
 import {
   Select,
   SelectContent,
@@ -99,7 +100,7 @@ export default function ShiftTemplatesPage() {
         label: "",
         className: "w-1/8 text-right",
         render: (template) => (
-          <>
+          <div className="flex justify-end gap-2">
             <Button variant="ghost" size="icon" asChild>
               <Link
                 href={`/rosters?branchId=${branchId}`}
@@ -113,8 +114,10 @@ export default function ShiftTemplatesPage() {
                 <Pen />
               </Link>
             </Button>
-            <Button
-              variant="ghost"
+            <IconButton
+              label={`Xoá ${template.name}`}
+              tooltip="Xoá"
+              destructive
               onClick={() => {
                 if (window.confirm(`Xoá loại ca "${template.name}"?`)) {
                   deleteMutation.mutate(template.id);
@@ -122,8 +125,8 @@ export default function ShiftTemplatesPage() {
               }}
             >
               <Trash2 />
-            </Button>
-          </>
+            </IconButton>
+          </div>
         ),
       },
     ],
