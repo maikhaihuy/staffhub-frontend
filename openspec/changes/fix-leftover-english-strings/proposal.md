@@ -25,7 +25,7 @@ Copy only; no behaviour or layout change.
 | Login success toast | "Login successful!" | "Đăng nhập thành công" |
 | Login failure toast, when the API sends no message | "Login failed" | "Đăng nhập không thành công" |
 | Phone menu sheet title / description (sr-only) | "Sidebar" / "Displays the mobile sidebar." | "Menu" / "Chọn trang bạn muốn mở" |
-| Sidebar toggle (sr-only) and rail (`aria-label`, `title`) | "Toggle Sidebar" | "Mở/thu gọn menu" |
+| Sidebar toggle (sr-only) and rail (`aria-label`, `title`) | "Toggle Sidebar" | "Mở hoặc thu gọn menu" |
 | Pagination First / Previous / Next / Last | "Go to next page" ×3, "Go to previous page" | "Trang đầu" / "Trang trước" / "Trang sau" / "Trang cuối" |
 | Pagination ellipsis (sr-only) | "More pages" | "Các trang khác" |
 | Pagination landmark (`nav` `aria-label`) | "pagination" | "Phân trang" |
