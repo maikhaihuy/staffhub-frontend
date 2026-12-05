@@ -28,6 +28,7 @@ Copy only; no behaviour or layout change.
 | Sidebar toggle (sr-only) and rail (`aria-label`, `title`) | "Toggle Sidebar" | "Mở/thu gọn menu" |
 | Pagination First / Previous / Next / Last | "Go to next page" ×3, "Go to previous page" | "Trang đầu" / "Trang trước" / "Trang sau" / "Trang cuối" |
 | Pagination ellipsis (sr-only) | "More pages" | "Các trang khác" |
+| Pagination landmark (`nav` `aria-label`) | "pagination" | "Phân trang" |
 
 Out of scope:
 - The other English toasts (register, logout and the rest of the app) belong to backlog **B21**,
@@ -49,5 +50,5 @@ Out of scope:
   - `src/features/auth/context/AuthContext.tsx` (login toasts only)
   - `src/components/ui/dialog.tsx`, `sheet.tsx`, `sidebar.tsx`, `pagination.tsx`
 - The shadcn files are edited in place, so a future `shadcn add --overwrite` would bring the
-  English text back. Each changed string carries a short comment.
+  English text back. Each edited shadcn file starts with a short comment saying so.
 - No API change. Fixes GitHub issue #38.

@@ -124,7 +124,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setAccessToken(tokens.accessToken);
       setRefreshToken(tokens.refreshToken);
 
-      toast.success('Login successful!');
+      toast.success('Đăng nhập thành công');
       // Redirect về trang trước đó nếu có (chỉ khi an toàn, cùng origin)
       const returnUrl = resolveReturnUrl(searchParamsRef.current.get('returnUrl'), '/');
       router.push(returnUrl);
@@ -132,7 +132,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       const axiosError = error as AxiosError<{ message?: string }>;
       console.error('Login error:', axiosError);
-      toast.error(axiosError.response?.data?.message || 'Login failed');
+      toast.error(axiosError.response?.data?.message || 'Đăng nhập không thành công');
       throw axiosError;
     }
   };
