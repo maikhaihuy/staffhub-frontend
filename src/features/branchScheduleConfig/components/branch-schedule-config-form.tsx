@@ -65,7 +65,10 @@ export default function BranchScheduleConfigForm({
           <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
         ) : (
           <Form {...form}>
+            {/* noValidate: the browser's own check on min={1} would block the
+                submit before zod shows its Vietnamese message (issue #37). */}
             <form
+              noValidate
               onSubmit={form.handleSubmit((data) => saveMutation.mutate(data))}
               className="flex flex-col gap-4"
             >
