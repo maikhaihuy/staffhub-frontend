@@ -16,7 +16,11 @@ export const availabilityFormSchema = z.object({
 
 export const createAvailabilitySchema = availabilityFormSchema;
 
-export const updateAvailabilitySchema = availabilityFormSchema.partial();
+// `null` for both times = back to the whole khung (backend #73).
+export const updateAvailabilitySchema = availabilityFormSchema.partial().extend({
+  startTime: z.string().nullable().optional(),
+  endTime: z.string().nullable().optional(),
+});
 
 /**
  * Full entity as returned by the backend - embeds enough of employee/subShift
@@ -48,6 +52,8 @@ export const availabilitySchema = availabilityFormSchema.extend({
           branchId: z.number(),
           title: z.string(),
           workDate: z.string(),
+          // null = draft (Nháp) day; missing = not known, treated as published.
+          publishedAt: z.string().nullable().optional(),
         })
         .optional(),
     })

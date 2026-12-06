@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Availability } from "@/features/availability/types";
 import { SubShiftLite } from "@/features/subShift/types";
-import { formatWindowLong } from "@/features/weekSchedule/utils/week";
+import { DRAFT_LABEL, formatWindowLong, isDraftDay } from "@/features/weekSchedule/utils/week";
 import { ClockCheck, ClockPlus } from "lucide-react";
 import { RegistrationSheet } from "./registration-sheet";
 
@@ -67,6 +67,9 @@ export default function AvailabilityItem({
         <p className="text-center text-xs text-muted-foreground tabular-nums">
           {formatWindowLong(availability)}
         </p>
+      )}
+      {availability?.status === "ASSIGNED" && isDraftDay(availability.subShift?.masterShift) && (
+        <p className="text-center text-xs text-muted-foreground">{DRAFT_LABEL}</p>
       )}
       <div className="w-full flex flex-row justify-center gap-2">
         {closed ? (
