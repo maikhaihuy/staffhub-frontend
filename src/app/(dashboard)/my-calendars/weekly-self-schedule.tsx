@@ -53,8 +53,8 @@ export function WeeklySelfSchedule({ weekDays, assignments, branchNameById }: We
               periods: getPeriodsForRange(new Date(subShift.startTime), new Date(subShift.endTime)),
               element: (
                 <ShiftBlock
-                  title={subShift.title}
-                  className={draft ? "border-dashed bg-muted/60 [&>p:first-child]:text-muted-foreground" : undefined}
+                  title={draft ? <span className="text-muted-foreground">{subShift.title}</span> : subShift.title}
+                  className={draft ? "border-dashed bg-muted/60" : undefined}
                 >
                   <p className="text-muted-foreground">
                     {getTime(new Date(shown.startTime))} - {getTime(new Date(shown.endTime))}

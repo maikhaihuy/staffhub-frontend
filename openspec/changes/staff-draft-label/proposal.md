@@ -37,7 +37,7 @@ exactly like a confirmed one, so staff can't tell that it may still change. Back
 - Code: `src/app/(dashboard)/my-calendars/weekly-self-schedule.tsx`,
   `src/app/(dashboard)/my-availabilities/[id]/employeeScheduleView/{availability-item,registration-sheet}.tsx`,
   `src/features/availability/{schemas.ts,hooks/useAvailabilityMutations.ts}`,
-  `src/features/assignment/schemas.ts`.
+  `src/features/assignment/schemas.ts`, `src/features/weekSchedule/utils/week.ts` (`isDraftDay`, `DRAFT_LABEL`).
 - API: none new. Uses backend #73 (`fde90cd`) and #76 (`8a80e0c`), both on backend `develop`.
   Needs a DEV DB re-seed (from #73) for staff to read draft assignments.
 - Release: ship together with or right after backend #73 on each environment, otherwise staff see
