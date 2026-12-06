@@ -15,5 +15,7 @@ export const useGetWeekValidation = (branchId: number, weekStart: string, enable
   useAppQuery<ScheduleWarning[]>(
     queryKeys.weekSchedule.validation(branchId, weekStart),
     () => weekScheduleService.getValidation(branchId, weekStart),
-    { enabled: enabled && !!branchId && !!weekStart, retry: false }
+    // staleTime 0: coverage, khung limits and employee dates are edited on
+    // other screens that don't invalidate this key - refetch on every visit.
+    { enabled: enabled && !!branchId && !!weekStart, retry: false, staleTime: 0 }
   );

@@ -38,7 +38,7 @@ week has opened days (a not-opened week returns `[]` anyway; this saves a reques
   map has it.
 - `coverageByDate: Map<date, ScheduleWarning[]>`: `UNDER_COVERAGE`, rendered under the day label as
   `HH:mm–HH:mm` via `getTime()`; `to` is exclusive and shown as is.
-- `byDate`: for the panel's grouping.
+- The panel groups by date with `groupByDate(warnings)` (API order kept).
 
 `RosterGrid` gets `warnings?: WarningIndex`. When it is undefined (loading or error), no markers are
 drawn and the counter is neutral.
@@ -80,8 +80,10 @@ drawn and the counter is neutral.
   gets `aria-description` with the messages for screen readers.
 
 ### D5 Counter
-`under` (amber, own numbers) is removed. The counter is red with the ⚠ icon only when
-`underHeadcount.has(khung.id)`. While validation is loading or failed it is neutral. The amber cell
+`under` (amber, own numbers) is removed. The counter is red only when
+`underHeadcount.has(khung.id)`. A khung with any warning also gets a small red ⚠ icon next to the
+counter: it is focusable and is the trigger for the cell's tooltip, so the counter's colour keeps one
+meaning. While validation is loading or failed it is neutral. The amber cell
 background goes too, because the red border now marks a khung with any warning.
 
 ### D6 Publish dialog

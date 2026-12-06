@@ -46,17 +46,16 @@ const messagesOf = (warnings: ScheduleWarning[]) => [...new Set(warnings.map((w)
 
 /**
  * Hover / keyboard-focus tooltip listing warning messages (design D4); the
- * child must be focusable. The messages are also its accessible description.
- * Touch users read them in the warnings panel.
+ * child must be a button. Radix links the open tooltip as the trigger's
+ * description, so screen readers hear the messages on focus. Touch users
+ * read them in the warnings panel.
  */
 function WarningTip({ warnings, children }: { warnings: ScheduleWarning[]; children: ReactElement }) {
   if (warnings.length === 0) return children;
   const messages = messagesOf(warnings);
   return (
     <Tooltip>
-      <TooltipTrigger asChild aria-description={messages.join(". ")}>
-        {children}
-      </TooltipTrigger>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
       <TooltipContent className="max-w-72">
         <ul className="space-y-1">
           {messages.map((m) => (
@@ -183,11 +182,19 @@ function KhungCell({
             >
               {chipLabel(a)}
             </button>
-          ) : (
-            // Focusable only when it has a tooltip to show.
-            <span tabIndex={flagged.length > 0 ? 0 : undefined} className="rounded-full focus-visible:outline-2 focus-visible:outline-ring">
+          ) : flagged.length > 0 ? (
+            // A button only to reach the tooltip by keyboard; it must not
+            // open the cell's picker.
+            <button
+              type="button"
+              className="rounded-full focus-visible:outline-2 focus-visible:outline-ring"
+              onClick={stop}
+              onKeyDown={stop}
+            >
               {chipLabel(a)}
-            </span>
+            </button>
+          ) : (
+            chipLabel(a)
           );
           return (
             <span
@@ -197,7 +204,7 @@ function KhungCell({
                 flagged.length > 0 ? "bg-destructive/15 text-destructive" : "bg-primary/10 text-foreground"
               )}
             >
-              <WarningTip warnings={flagged}>{label}</WarningTip>
+              {typeof label === "string" ? label : <WarningTip warnings={flagged}>{label}</WarningTip>}
               {perms.canUnassign && (
                 <button
                   type="button"
@@ -218,19 +225,29 @@ function KhungCell({
         })}
       </div>
       <div className="mt-auto flex items-center justify-end gap-1">
-        <WarningTip warnings={khungWarnings}>
-          <span
-            tabIndex={khungWarnings.length > 0 ? 0 : undefined}
-            className={cn(
-              "inline-flex items-center gap-0.5 rounded text-xs tabular-nums focus-visible:outline-2 focus-visible:outline-ring",
-              under ? "font-semibold text-destructive" : "text-muted-foreground",
-              !under && khungWarnings.length > 0 && "text-destructive"
-            )}
-          >
-            {khungWarnings.length > 0 && <AlertTriangle className="h-3 w-3" />}
-            {required != null ? `${count}/${required}` : count}
-          </span>
-        </WarningTip>
+        {khungWarnings.length > 0 && (
+          // The cell's messages; the counter itself stays neutral unless
+          // the khung is under headcount (design D5).
+          <WarningTip warnings={khungWarnings}>
+            <button
+              type="button"
+              aria-label={`${khungWarnings.length} cảnh báo khung ${khung.title} ${dayShortLabel(day.workDate)}`}
+              className="inline-flex rounded text-destructive focus-visible:outline-2 focus-visible:outline-ring"
+              onClick={stop}
+              onKeyDown={stop}
+            >
+              <AlertTriangle className="h-3.5 w-3.5" />
+            </button>
+          </WarningTip>
+        )}
+        <span
+          className={cn(
+            "text-xs tabular-nums",
+            under ? "font-semibold text-destructive" : "text-muted-foreground"
+          )}
+        >
+          {required != null ? `${count}/${required}` : count}
+        </span>
         {menu}
       </div>
       {editing && (
@@ -315,12 +332,12 @@ export function RosterGrid({
                     </div>
                     {coverage.length > 0 && (
                       <WarningTip warnings={coverage}>
-                        <span
-                          tabIndex={0}
-                          className="mt-1 block rounded text-xs font-normal tabular-nums text-destructive focus-visible:outline-2 focus-visible:outline-ring"
+                        <button
+                          type="button"
+                          className="mt-1 block rounded text-left text-xs font-normal tabular-nums text-destructive focus-visible:outline-2 focus-visible:outline-ring"
                         >
                           {coverage.map((w) => warningRange(w)).filter(Boolean).join(", ")}
-                        </span>
+                        </button>
                       </WarningTip>
                     )}
                   </th>

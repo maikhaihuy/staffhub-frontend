@@ -16,7 +16,7 @@
 ## 3. Verify
 
 - [x] 3.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean (no `pnpm build` while the dev server runs)
-- [ ] 3.2 Run `spec-reviewer` and `code-reviewer`; fix findings; record them in `review.md`
+- [x] 3.2 Run `spec-reviewer` and `code-reviewer`; fix findings; record them in `review.md`
 
 ## 4. Manual QA (DEV re-seeded after backend #72, NVL with the QĐ-39 config; Manager `0900000009`)
 

@@ -196,9 +196,12 @@ function WeekBody({
   const { data: week, isLoading, error, refetch, isFetching } = useGetWeekSchedule(branchId, weekStart);
   // A separate query: a failed validation never hides the grid (design D1).
   const validation = useGetWeekValidation(branchId, weekStart, (week?.days.length ?? 0) > 0);
+  // After a failed refetch React Query keeps the old data: show nothing
+  // rather than stale markers (design D2/D6).
+  const warningsData = validation.error ? undefined : validation.data;
   const warningIndex = useMemo(
-    () => (validation.data ? indexWarnings(validation.data) : undefined),
-    [validation.data]
+    () => (warningsData ? indexWarnings(warningsData) : undefined),
+    [warningsData]
   );
 
   if (isLoading || staffState.loading) {
@@ -259,7 +262,7 @@ function WeekBody({
         status={status}
         canOpen={perms.canOpen}
         canPublish={perms.canPublish}
-        warningCount={validation.data?.length}
+        warningCount={warningsData?.length}
       />
       <Tabs value={tab} onValueChange={(v) => onTab(v as Tab)}>
         <TabsList>
@@ -283,7 +286,7 @@ function WeekBody({
             </div>
             <div className="order-first lg:order-last">
               <WarningsPanel
-                warnings={validation.data}
+                warnings={warningsData}
                 loading={validation.isLoading}
                 error={!!validation.error}
                 onRetry={() => validation.refetch()}

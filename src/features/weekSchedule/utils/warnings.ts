@@ -61,13 +61,29 @@ export const warningRange = (w: ScheduleWarning) =>
 export const khungAnchorId = (subShiftId: number) => `khung-${subShiftId}`;
 export const dayAnchorId = (date: string) => `day-${date}`;
 
-/** Scrolls the grid to a warning's khung (or its day row) and flashes it. */
+const FLASH = ["ring-2", "ring-destructive"];
+let flash: { el: HTMLElement; timer: number } | null = null;
+
+/**
+ * Scrolls the grid to a warning's khung (or its day row) and flashes it for
+ * 1.5 s. One flash at a time: a new jump clears the previous one, so quick
+ * taps never cut a highlight short. (A transient class on a React node: a
+ * re-render that changes its className may drop it early, which is fine.)
+ */
 export function jumpToWarning(w: ScheduleWarning) {
   const el =
     (w.subShiftId != null && document.getElementById(khungAnchorId(w.subShiftId))) ||
     document.getElementById(dayAnchorId(w.date));
   if (!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
-  el.classList.add("ring-2", "ring-destructive");
-  window.setTimeout(() => el.classList.remove("ring-2", "ring-destructive"), 1500);
+  if (flash) {
+    window.clearTimeout(flash.timer);
+    flash.el.classList.remove(...FLASH);
+  }
+  el.classList.add(...FLASH);
+  const timer = window.setTimeout(() => {
+    el.classList.remove(...FLASH);
+    if (flash?.el === el) flash = null;
+  }, 1500);
+  flash = { el, timer };
 }
