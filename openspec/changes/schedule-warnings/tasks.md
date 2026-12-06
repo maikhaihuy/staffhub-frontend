@@ -1,21 +1,21 @@
 ## 1. Data
 
-- [ ] 1.1 `types/index.ts`: `ScheduleWarningCode` (8 codes), `ScheduleWarning`
-- [ ] 1.2 `endpoints.ts` `SCHEDULES.WEEKS.VALIDATION(weekStart)`; `queryKeys.weekSchedule.validation(branchId, weekStart)` under the `["weekSchedule"]` prefix
-- [ ] 1.3 `weekSchedule.service.ts` `getValidation(branchId, weekStart)`; hook `useGetWeekValidation(branchId, weekStart, enabled)`
-- [ ] 1.4 `utils/warnings.ts` `indexWarnings()` (D2)
+- [x] 1.1 `types/index.ts`: `ScheduleWarningCode` (8 codes), `ScheduleWarning`
+- [x] 1.2 `endpoints.ts` `SCHEDULES.WEEKS.VALIDATION(weekStart)`; `queryKeys.weekSchedule.validation(branchId, weekStart)` under the `["weekSchedule"]` prefix
+- [x] 1.3 `weekSchedule.service.ts` `getValidation(branchId, weekStart)`; hook `useGetWeekValidation(branchId, weekStart, enabled)`
+- [x] 1.4 `utils/warnings.ts` `indexWarnings()` (D2)
 
 ## 2. UI
 
-- [ ] 2.1 `warnings-panel.tsx`: header count, grouped list, loading / empty / error, item → scroll + highlight (D3)
-- [ ] 2.2 `week-screen.tsx`: fetch validation, lay out panel (right column ≥ lg, collapsible above the grid below lg)
-- [ ] 2.3 `roster-grid.tsx`: cell red border, red chips (incl. `MAX_KHUNG_PER_DAY`), day-row coverage line, tooltips + `aria-description`, `id`s for scrolling (D4)
-- [ ] 2.4 Counter colour from `UNDER_HEADCOUNT` only; drop the amber logic (D5)
-- [ ] 2.5 Publish dialog "Còn N cảnh báo đỏ." (D6)
+- [x] 2.1 `warnings-panel.tsx`: header count, grouped list, loading / empty / error, item → scroll + highlight (D3)
+- [x] 2.2 `week-screen.tsx`: fetch validation, lay out panel (right column ≥ lg, collapsible above the grid below lg)
+- [x] 2.3 `roster-grid.tsx`: cell red border, red chips (incl. `MAX_KHUNG_PER_DAY`), day-row coverage line, tooltips + `aria-description`, `id`s for scrolling (D4)
+- [x] 2.4 Counter colour from `UNDER_HEADCOUNT` only; drop the amber logic (D5)
+- [x] 2.5 Publish dialog "Còn N cảnh báo đỏ." (D6)
 
 ## 3. Verify
 
-- [ ] 3.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean (no `pnpm build` while the dev server runs)
+- [x] 3.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean (no `pnpm build` while the dev server runs)
 - [ ] 3.2 Run `spec-reviewer` and `code-reviewer`; fix findings; record them in `review.md`
 
 ## 4. Manual QA (DEV re-seeded after backend #72, NVL with the QĐ-39 config; Manager `0900000009`)

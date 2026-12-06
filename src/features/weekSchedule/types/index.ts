@@ -74,3 +74,29 @@ export interface OpenWeekDTO {
 }
 
 export type WeekStatus = "NOT_OPENED" | "DRAFT" | "PARTIAL" | "PUBLISHED";
+
+/** Backend `ScheduleWarningDto` (GET /schedules/weeks/:weekStart/validation, P3). */
+export type ScheduleWarningCode =
+  | "NOT_REGISTERED"
+  | "OUTSIDE_REGISTERED_WINDOW"
+  | "TERMINATED"
+  | "MAX_KHUNG_PER_DAY"
+  | "PROBATION_WITHOUT_OFFICIAL"
+  | "UNDER_HEADCOUNT"
+  | "UNDER_COVERAGE"
+  | "OVER_CAPACITY";
+
+export interface ScheduleWarning {
+  /** Only hard rules for now; warnings never block (D7). */
+  level: "hard";
+  code: ScheduleWarningCode;
+  /** Work date `YYYY-MM-DD`. */
+  date: string;
+  subShiftId?: number;
+  employeeId?: number;
+  /** Floating wall-clock range of a time-range warning; `to` is exclusive. */
+  from?: string;
+  to?: string;
+  /** Ready-made Vietnamese text for the manager. */
+  message: string;
+}

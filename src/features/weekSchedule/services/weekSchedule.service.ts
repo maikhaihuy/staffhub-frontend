@@ -1,11 +1,20 @@
 import axios from "@/lib/api/axios";
 import { API_ENDPOINTS } from "@/lib/api/endpoints";
-import { OpenWeekDTO, WeekSchedule } from "../types";
+import { OpenWeekDTO, ScheduleWarning, WeekSchedule } from "../types";
 
 export const weekScheduleService = {
   getWeek: async (branchId: number, weekStart: string): Promise<WeekSchedule> => {
     const res = await axios.get<WeekSchedule>(
       API_ENDPOINTS.SCHEDULES.WEEKS.BY_WEEK(weekStart),
+      { params: { branchId } }
+    );
+    return res.data;
+  },
+
+  /** Rule warnings of the week (P3); `[]` for a week not opened. Never blocks anything. */
+  getValidation: async (branchId: number, weekStart: string): Promise<ScheduleWarning[]> => {
+    const res = await axios.get<ScheduleWarning[]>(
+      API_ENDPOINTS.SCHEDULES.WEEKS.VALIDATION(weekStart),
       { params: { branchId } }
     );
     return res.data;

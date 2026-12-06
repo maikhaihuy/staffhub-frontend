@@ -15,11 +15,13 @@ import { allowedBranchIds } from "@/lib/casl/branchScope";
 import { toDateOnlyString } from "@/lib/utils/dateTimeHelpers";
 import { AxiosError } from "axios";
 import { ValidationErrorBody } from "@/lib/api/errors";
-import { useGetWeekSchedule } from "../hooks";
+import { useGetWeekSchedule, useGetWeekValidation } from "../hooks";
 import { addDays, branchStaff, mondayOf, weekStatus } from "../utils/week";
+import { indexWarnings } from "../utils/warnings";
 import { HoursFooter } from "./hours-footer";
 import { RegistrationGrid } from "./registration-grid";
 import { RosterGrid } from "./roster-grid";
+import { WarningsPanel } from "./warnings-panel";
 import { OpenWeekButton, WeekHeader, WeekStatusChip, weekRangeLabel } from "./week-header";
 
 type Tab = "lich" | "dang-ky";
@@ -192,6 +194,12 @@ function WeekBody({
   };
 }) {
   const { data: week, isLoading, error, refetch, isFetching } = useGetWeekSchedule(branchId, weekStart);
+  // A separate query: a failed validation never hides the grid (design D1).
+  const validation = useGetWeekValidation(branchId, weekStart, (week?.days.length ?? 0) > 0);
+  const warningIndex = useMemo(
+    () => (validation.data ? indexWarnings(validation.data) : undefined),
+    [validation.data]
+  );
 
   if (isLoading || staffState.loading) {
     return (
@@ -251,6 +259,7 @@ function WeekBody({
         status={status}
         canOpen={perms.canOpen}
         canPublish={perms.canPublish}
+        warningCount={validation.data?.length}
       />
       <Tabs value={tab} onValueChange={(v) => onTab(v as Tab)}>
         <TabsList>
@@ -266,8 +275,22 @@ function WeekBody({
               </AlertDescription>
             </Alert>
           )}
-          <RosterGrid days={days} staff={staff} perms={perms} />
-          <HoursFooter days={days} />
+          {/* Panel above the grid on a phone, a right column from lg (design D3). */}
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+            <div className="min-w-0 space-y-4 lg:order-first">
+              <RosterGrid days={days} staff={staff} perms={perms} warnings={warningIndex} />
+              <HoursFooter days={days} />
+            </div>
+            <div className="order-first lg:order-last">
+              <WarningsPanel
+                warnings={validation.data}
+                loading={validation.isLoading}
+                error={!!validation.error}
+                onRetry={() => validation.refetch()}
+                retrying={validation.isFetching}
+              />
+            </div>
+          </div>
         </TabsContent>
         <TabsContent value="dang-ky">
           <RegistrationGrid days={days} staff={staff} />
