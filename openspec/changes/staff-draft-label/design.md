@@ -25,7 +25,7 @@ locked even from a stale screen; Cả khung via one `PATCH`.
 ## Decisions
 
 ### D1 Draft look: grey + dashed border + a text line
-`/my-calendars` passes `className` and an extra child to the existing `ShiftBlock` (no new prop, so
+`/my-calendars` passes `className`, a muted `<span>` as `title` and an extra child to the existing `ShiftBlock` (no new prop, so
 the other screens using it are untouched):
 
 ```
@@ -76,7 +76,7 @@ links to the same row, and removes the half-done risk of DELETE succeeding and P
 `publishedAt: z.string().nullable().optional()` on `masterShift` in `assignment/schemas.ts` and
 `availability/schemas.ts` (optional so mock data and older payloads still parse; `undefined` = not
 known = no label). Helper `isDraftDay(masterShift?)` returns `masterShift?.publishedAt === null`, in
-`features/weekSchedule/utils/week.ts` next to the other week helpers.
+`features/weekSchedule/utils/week.ts` next to the other week helpers, with the shared copy `DRAFT_LABEL` ("Nháp – có thể thay đổi") used by D1 and D2.
 
 ## Risks / Trade-offs
 
