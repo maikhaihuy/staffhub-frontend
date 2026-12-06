@@ -99,6 +99,7 @@ export const API_ENDPOINTS = {
       BASE: '/schedules/weeks',
       BY_WEEK: (weekStart: string) => `/schedules/weeks/${weekStart}`,
       PUBLISH: (weekStart: string) => `/schedules/weeks/${weekStart}/publish`,
+      VALIDATION: (weekStart: string) => `/schedules/weeks/${weekStart}/validation`,
     },
   },
 

@@ -99,10 +99,13 @@ export function PublishWeekButton({
   branchId,
   weekStart,
   className,
+  warningCount,
 }: {
   branchId: number;
   weekStart: string;
   className?: string;
+  /** Warnings left (P3); undefined while unknown → nothing added. Never blocks. */
+  warningCount?: number;
 }) {
   const [confirming, setConfirming] = useState(false);
   const { mutate: publish, isPending } = usePublishWeek();
@@ -117,7 +120,12 @@ export function PublishWeekButton({
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Chốt lịch tuần {weekRangeLabel(weekStart)}?</DialogTitle>
-            <DialogDescription>Nhân viên sẽ thấy lịch ngay.</DialogDescription>
+            <DialogDescription>
+              Nhân viên sẽ thấy lịch ngay.
+              {!!warningCount && (
+                <span className="font-medium text-destructive"> Còn {warningCount} cảnh báo đỏ.</span>
+              )}
+            </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirming(false)} disabled={isPending}>
@@ -147,6 +155,7 @@ export function WeekHeader({
   status,
   canOpen,
   canPublish,
+  warningCount,
 }: {
   branchId: number;
   weekStart: string;
@@ -154,6 +163,7 @@ export function WeekHeader({
   status: WeekStatus;
   canOpen: boolean;
   canPublish: boolean;
+  warningCount?: number;
 }) {
   const opened = week.days.length;
   const hasUnpublished = week.days.some((d) => !d.publishedAt);
@@ -176,7 +186,12 @@ export function WeekHeader({
           <OpenWeekButton branchId={branchId} weekStart={weekStart} className="flex-1 sm:flex-none" />
         )}
         {opened > 0 && hasUnpublished && canPublish && (
-          <PublishWeekButton branchId={branchId} weekStart={weekStart} className="flex-1 sm:flex-none" />
+          <PublishWeekButton
+            branchId={branchId}
+            weekStart={weekStart}
+            warningCount={warningCount}
+            className="flex-1 sm:flex-none"
+          />
         )}
       </div>
     </div>

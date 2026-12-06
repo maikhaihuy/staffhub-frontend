@@ -49,6 +49,8 @@ export const queryKeys = {
   weekSchedule: {
     all: () => ["weekSchedule"],
     byWeek: (branchId: number, weekStart: string) => ["weekSchedule", branchId, weekStart],
+    // Under the same prefix, so every week refresh refetches the warnings too.
+    validation: (branchId: number, weekStart: string) => ["weekSchedule", "validation", branchId, weekStart],
   },
   masterShifts: {
     all: () => ["masterShifts"],
