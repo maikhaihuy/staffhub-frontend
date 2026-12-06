@@ -5,9 +5,7 @@
 The Manager's screen for a branch's scheduling rules — khung limits per employee, partial
 availability, and time-window headcount requirements — replacing the `Khung`/`Quy tắc` tabs of
 the manager Google Sheet.
-
 ## Requirements
-
 ### Requirement: Schedule settings page per managed branch
 The system SHALL provide a `/schedule-settings` page ("Cấu hình lịch") in the Manager navigation,
 shown and rendered only when the user can `update` `branch-schedule-configs` (not `read`, which
@@ -22,15 +20,20 @@ rule meaning every branch — so a Manager sees only branches they manage and Ad
 
 ### Requirement: Branch schedule config can be edited
 The page SHALL show and edit the branch's `maxKhungPerDay` (empty = no limit, otherwise an
-integer ≥ 1) and `allowCustomAvailabilityTime`. When the branch has no schedule config yet the
-first save SHALL create it (`POST /branch-schedule-configs`); later saves SHALL update it
-(`PATCH /branch-schedule-configs/:id`).
+integer ≥ 1). It SHALL NOT show or send `allowCustomAvailabilityTime` (partial registration is always
+allowed). When the branch has no schedule config yet the first save SHALL create it
+(`POST /branch-schedule-configs`); later saves SHALL update it (`PATCH /branch-schedule-configs/:id`).
 
 #### Scenario: First save creates the config
 - **GIVEN** NVL has no schedule config (`GET /branch-schedule-configs/branch/:id` → 404)
 - **WHEN** the Manager sets "Tối đa số khung / người / ngày" to 2 and saves
 - **THEN** the app sends `POST /branch-schedule-configs` with `branchId` and `maxKhungPerDay: 2`
   and shows the saved value
+
+#### Scenario: Custom-time setting is gone
+- **WHEN** the Manager opens the schedule settings page and saves
+- **THEN** no "Cho phép đăng ký rảnh một phần khung" checkbox is shown and the request body has no
+  `allowCustomAvailabilityTime`
 
 ### Requirement: Coverage requirements can be managed
 The page SHALL list the branch's coverage requirements (weekdays, time window, minimum people)
@@ -48,3 +51,26 @@ be enforced before submitting.
 #### Scenario: Invalid window
 - **WHEN** the end time is not after the start time
 - **THEN** the form shows an error on the end time and nothing is sent
+
+### Requirement: Invalid max khung shows a Vietnamese message
+When "Tối đa số khung / người / ngày" holds a value that is not a whole number of at least 1, pressing
+"Lưu" SHALL send nothing, SHALL show a Vietnamese message under the field ("Ít nhất 1" for values
+below 1, "Phải là số nguyên" for fractions, "Vui lòng nhập một số" for text that is not a number),
+and SHALL mark the field invalid. The browser's own
+validation tooltip SHALL NOT be shown. Leaving the field empty stays valid (no limit).
+
+#### Scenario: Zero
+- **WHEN** the Admin enters `0` and presses "Lưu"
+- **THEN** no request is sent, "Ít nhất 1" appears under the field, and the input has
+  `aria-invalid="true"`
+
+#### Scenario: Fraction
+- **WHEN** the Admin enters `1.5` and presses "Lưu"
+- **THEN** no request is sent and "Phải là số nguyên" appears under the field
+
+#### Scenario: Text that is not a number
+- **GIVEN** the branch's limit is 2
+- **WHEN** the Admin types `2e` (or `-`) in the field and presses "Lưu"
+- **THEN** no request is sent, "Vui lòng nhập một số" appears under the field, and the limit is
+  not cleared to "no limit"
+
