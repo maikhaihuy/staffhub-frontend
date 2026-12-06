@@ -33,11 +33,13 @@
 
 ## 6. Manual QA checklist (Quin)
 
-- [ ] 6.1 Employee `0900000001`, next open week, Mon Sáng → Một phần 10:00–12:00 → block `10:00 – 12:00`; request body has `…T10:00:00.000Z`/`…T12:00:00.000Z` on that day's date; 07:00 not offered. Manager Đăng ký tab shows `10-12`
-- [ ] 6.2 Thay đổi → Cả khung → block "cả khung" (DELETE + POST in network); Thay đổi → Huỷ đăng ký → Đăng ký again
-- [ ] 6.3 Current week (past deadline): Đăng ký → Lưu → toast "Đã hết hạn đăng ký ca của tuần này", line turns amber, buttons disabled
-- [ ] 6.4 Manager `0900000009`: assign the `10-12` registrant → chip `Tên 10-12`; also assign them Mon Tối → footer `7,5h`
-- [ ] 6.5 Manager: assign an `x` registrant, chip → Một phần 10–12 → chip `Tên 10-12`; → Cả khung → chip `Tên`, PATCH body `null`/`null`
-- [ ] 6.6 Publish; Employee `/my-calendars` shows "Sáng" "10:00 - 12:00"
-- [ ] 6.7 Schedule settings page: no partial-time checkbox; save body has no `allowCustomAvailabilityTime`
-- [ ] 6.8 390 px: sheets open as bottom drawers, no page horizontal scroll
+- [x] 6.1 Employee `0900000001`, next open week, Mon Sáng → Một phần 10:00–12:00 → block `10:00 – 12:00`; request body has `…T10:00:00.000Z`/`…T12:00:00.000Z` on that day's date; 07:00 not offered. Manager Đăng ký tab shows `10-12`
+- [x] 6.2 Thay đổi → Cả khung → block "cả khung" (DELETE + POST in network); Thay đổi → Huỷ đăng ký → Đăng ký again
+- [x] 6.3 Current week (past deadline): Đăng ký → Lưu → toast "Đã hết hạn đăng ký ca của tuần này", line turns amber, buttons disabled
+- [x] 6.4 Manager `0900000009`: assign the `10-12` registrant → chip `Tên 10-12`; also assign them Mon Tối → footer `7,5h`
+- [x] 6.5 Manager: assign an `x` registrant, chip → Một phần 10–12 → chip `Tên 10-12`; → Cả khung → chip `Tên`, PATCH body `null`/`null`
+- [x] 6.6 Publish; Employee `/my-calendars` shows "Sáng" "10:00 - 12:00"
+- [x] 6.7 Schedule settings page: no partial-time checkbox; save body has no `allowCustomAvailabilityTime`
+- [x] 6.8 390 px: sheets open as bottom drawers, no page horizontal scroll
+
+QA passed 2026-12-05 (Quin): `staffhub-docs/qa/2026-12-05-partial-availability-windows.md`; re-checked on 2026-12-06 in `staffhub-docs/qa/2026-12-06-prs-52-53-54-and-p2b.md`.

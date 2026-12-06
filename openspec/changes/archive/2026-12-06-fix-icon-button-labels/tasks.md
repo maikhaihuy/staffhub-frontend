@@ -20,3 +20,5 @@
 - [ ] 3.4 Sửa khung › Việc cần làm: task delete named "Xoá việc <title>", red, asks `Xoá việc "…"?`, then deletes
 - [ ] 3.5 `/schedule-settings` coverage rows: "Sửa <rule>" / "Xoá <rule>", tooltips, delete red; Nhân viên › reset password › copy button named "Sao chép mật khẩu tạm"
 - [ ] 3.6 `/shifts/[id]`: open a "…" menu, press Escape → focus back on "…", no tooltip left showing; `/roles` system role: Tab reaches the disabled delete once, it reads "Xoá <tên>" and the tooltip gives the reason, Enter does nothing
+
+Archived on 2026-12-06 before QA. The manual checks above are still open for Quin.

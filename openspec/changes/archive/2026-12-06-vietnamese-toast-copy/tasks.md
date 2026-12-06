@@ -14,3 +14,5 @@
 - [ ] 2.5 Stop the backend, then save any form (e.g. Admin edits a branch) → toast "Có lỗi xảy ra, vui lòng thử lại", not "Network Error"
 - [ ] 2.3 Admin: create / edit / delete a branch, user, role and permission → Vietnamese toasts; submit each form empty → Vietnamese messages under the fields
 - [ ] 2.4 `/login` still renders and logs in (the deleted `loginForm.tsx` was unused)
+
+Archived on 2026-12-06 before QA. The manual checks above are still open for Quin.

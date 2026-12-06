@@ -9,8 +9,10 @@
 
 ## 2. Manual QA checklist (Quin)
 
-- [ ] 2.1 Admin, `/shifts/[id]` › Sửa khung › Việc cần làm: button reads "Thêm"
-- [ ] 2.2 Any dialog: accessibility tree names the close button "Đóng"
-- [ ] 2.3 Log in → toast "Đăng nhập thành công"; wrong password → the API's message (or "Đăng nhập không thành công")
-- [ ] 2.4 390px: menu sheet is announced as "Menu"; the top bar button is still "Mở menu" (from #36); desktop rail tooltip "Mở hoặc thu gọn menu"
-- [ ] 2.5 `/employees` pagination: buttons named "Trang đầu", "Trang trước", "Trang sau", "Trang cuối"
+- [x] 2.1 Admin, `/shifts/[id]` › Sửa khung › Việc cần làm: button reads "Thêm"
+- [x] 2.2 Any dialog: accessibility tree names the close button "Đóng"
+- [x] 2.3 Log in → toast "Đăng nhập thành công"; wrong password → the API's message (or "Đăng nhập không thành công")
+- [x] 2.4 390px: menu sheet is announced as "Menu"; the top bar button is still "Mở menu" (from #36); desktop rail tooltip "Mở hoặc thu gọn menu"
+- [x] 2.5 `/employees` pagination: buttons named "Trang đầu", "Trang trước", "Trang sau", "Trang cuối"
+
+QA passed 2026-12-06 (Quin): `staffhub-docs/qa/2026-12-06-prs-52-53-54-and-p2b.md`.
