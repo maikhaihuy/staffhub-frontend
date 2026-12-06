@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import {
   TimeWindow,
@@ -16,11 +17,11 @@ import { SubShiftLite } from "@/features/subShift/types";
 import {
   useCreateAvailability,
   useDeleteAvailability,
-  useResetAvailabilityToWholeKhung,
   useUpdateAvailabilityWindow,
 } from "@/features/availability/hooks/useAvailabilityMutations";
 import { dayShortLabel, khungRange } from "@/features/weekSchedule/utils/week";
 import { getErrorCode } from "@/lib/api/errors";
+import { queryKeys } from "@/lib/queryKeys";
 
 /** The stored window of a registration; `null` = cả khung. */
 export const availabilityWindow = (a: Pick<Availability, "startTime" | "endTime">): TimeWindow =>
@@ -41,8 +42,8 @@ interface RegistrationSheetProps {
  * Đăng ký / Thay đổi sheet: Cả khung or Một phần (Vào / Ra). Save paths
  * (design.md "Staff — registration sheet", Decision 3):
  * - new → POST, with times only for Một phần;
- * - edit to another partial window → PATCH with both times;
- * - edit Một phần → Cả khung → DELETE then POST without times;
+ * - edit to another window → PATCH with both times (both `null` = Cả khung,
+ *   so the registration keeps its id - staff-draft-label D4);
  * - Huỷ đăng ký → DELETE.
  */
 function SheetBody({
@@ -57,9 +58,9 @@ function SheetBody({
 
   const create = useCreateAvailability();
   const update = useUpdateAvailabilityWindow();
-  const reset = useResetAvailabilityToWholeKhung();
   const remove = useDeleteAvailability();
-  const pending = create.isPending || update.isPending || reset.isPending || remove.isPending;
+  const qc = useQueryClient();
+  const pending = create.isPending || update.isPending || remove.isPending;
 
   const next = windowFromDraft(subShift, draft);
   const unchanged = !!availability && sameWindow(next, initial);
@@ -69,8 +70,14 @@ function SheetBody({
     onError: (error: unknown) => {
       // Other refusals (SHIFT_CLOSED, BRANCH_NOT_MEMBER, …) keep the sheet
       // open; useAppMutation already toasts the API's Vietnamese message.
-      if (getErrorCode(error) === "REGISTRATION_CLOSED") {
+      const code = getErrorCode(error);
+      if (code === "REGISTRATION_CLOSED") {
         onRegistrationClosed();
+        onOpenChange(false);
+      } else if (code === "ALREADY_ASSIGNED") {
+        // The manager assigned this khung after the screen loaded: refetch so
+        // the block shows "Đã được xếp ca" without Thay đổi (D3).
+        qc.invalidateQueries({ queryKey: queryKeys.availability.all() });
         onOpenChange(false);
       }
     },
@@ -79,10 +86,8 @@ function SheetBody({
   const save = () => {
     if (!availability) {
       create.mutate({ employeeId, subShiftId: subShift.id, ...(next ?? {}) }, handlers);
-    } else if (next) {
-      update.mutate({ id: availability.id, ...next }, handlers);
     } else {
-      reset.mutate({ id: availability.id, employeeId, subShiftId: subShift.id }, handlers);
+      update.mutate({ id: availability.id, ...(next ?? { startTime: null, endTime: null }) }, handlers);
     }
   };
 

@@ -3,6 +3,7 @@ import { getTime, toDateOnlyString, Weekday } from "@/lib/utils/dateTimeHelpers"
 import { getPeriodsForRange } from "@/components/schedule/periods";
 import { ShiftBlock } from "@/components/schedule/shift-block";
 import { WeeklyPeriodGrid } from "@/components/schedule/weekly-period-grid";
+import { DRAFT_LABEL, isDraftDay } from "@/features/weekSchedule/utils/week";
 import { CalendarX2 } from "lucide-react";
 
 interface WeeklySelfScheduleProps {
@@ -44,11 +45,17 @@ export function WeeklySelfSchedule({ weekDays, assignments, branchNameById }: We
               assignment.plannedStartTime && assignment.plannedEndTime
                 ? { startTime: assignment.plannedStartTime, endTime: assignment.plannedEndTime }
                 : subShift;
+            // D8: a draft day's shift may still change - greyed, dashed, and
+            // labelled in text so it isn't told by colour alone.
+            const draft = isDraftDay(subShift.masterShift);
             return {
               key: String(assignment.id),
               periods: getPeriodsForRange(new Date(subShift.startTime), new Date(subShift.endTime)),
               element: (
-                <ShiftBlock title={subShift.title}>
+                <ShiftBlock
+                  title={subShift.title}
+                  className={draft ? "border-dashed bg-muted/60 [&>p:first-child]:text-muted-foreground" : undefined}
+                >
                   <p className="text-muted-foreground">
                     {getTime(new Date(shown.startTime))} - {getTime(new Date(shown.endTime))}
                   </p>
@@ -57,6 +64,7 @@ export function WeeklySelfSchedule({ weekDays, assignments, branchNameById }: We
                       {branchNameById[subShift.masterShift.branchId] ?? "Chi nhánh"}
                     </p>
                   )}
+                  {draft && <p className="text-[11px] italic text-muted-foreground">{DRAFT_LABEL}</p>}
                 </ShiftBlock>
               ),
             };

@@ -63,6 +63,8 @@ export const assignmentSchema = assignmentFormSchema.extend({
           branchId: z.number(),
           title: z.string(),
           workDate: z.string(),
+          // null = draft (Nháp) day; missing = not known, treated as published.
+          publishedAt: z.string().nullable().optional(),
         })
         .optional(),
     })

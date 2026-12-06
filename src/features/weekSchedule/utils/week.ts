@@ -45,6 +45,16 @@ export const weekStatus = (week: WeekSchedule | undefined): WeekStatus => {
   return "PARTIAL";
 };
 
+/**
+ * A day not published yet (Nháp, D8). Only an explicit `null` counts: a
+ * payload without `publishedAt` is treated as published, so no false label.
+ */
+export const isDraftDay = (masterShift?: { publishedAt?: string | null } | null) =>
+  masterShift?.publishedAt === null;
+
+/** Shown on staff screens for a shift or assignment on a draft day. */
+export const DRAFT_LABEL = "Nháp – có thể thay đổi";
+
 export const WEEK_STATUS_LABEL: Record<WeekStatus, string> = {
   NOT_OPENED: "Chưa mở",
   DRAFT: "Nháp",

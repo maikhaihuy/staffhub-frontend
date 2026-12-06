@@ -1,19 +1,19 @@
 ## 1. Types and helpers
 
-- [ ] 1.1 `features/assignment/schemas.ts` and `features/availability/schemas.ts`: `publishedAt: z.string().nullable().optional()` on `subShift.masterShift`
-- [ ] 1.2 `features/availability/schemas.ts`: update schema times `.nullable().optional()`
-- [ ] 1.3 `features/weekSchedule/utils/week.ts`: `isDraftDay(masterShift?)` (`publishedAt === null` → true; missing → false)
+- [x] 1.1 `features/assignment/schemas.ts` and `features/availability/schemas.ts`: `publishedAt: z.string().nullable().optional()` on `subShift.masterShift`
+- [x] 1.2 `features/availability/schemas.ts`: update schema times `.nullable().optional()`
+- [x] 1.3 `features/weekSchedule/utils/week.ts`: `isDraftDay(masterShift?)` (`publishedAt === null` → true; missing → false)
 
 ## 2. Screens
 
-- [ ] 2.1 `/my-calendars` (`weekly-self-schedule.tsx`): draft blocks get muted bg, dashed border, muted title and the line "Nháp – có thể thay đổi" (design D1)
-- [ ] 2.2 "Đăng ký ca" (`availability-item.tsx`): `ASSIGNED` + draft day shows "Nháp – có thể thay đổi" under the window line (D2)
-- [ ] 2.3 `registration-sheet.tsx`: on `ALREADY_ASSIGNED` close the sheet and invalidate `queryKeys.availability.all()` (D3)
-- [ ] 2.4 Cả khung saves with one `PATCH` `startTime: null, endTime: null`; widen `useUpdateAvailabilityWindow`, delete `useResetAvailabilityToWholeKhung`, update the sheet's doc comment (D4)
+- [x] 2.1 `/my-calendars` (`weekly-self-schedule.tsx`): draft blocks get muted bg, dashed border, muted title and the line "Nháp – có thể thay đổi" (design D1)
+- [x] 2.2 "Đăng ký ca" (`availability-item.tsx`): `ASSIGNED` + draft day shows "Nháp – có thể thay đổi" under the window line (D2)
+- [x] 2.3 `registration-sheet.tsx`: on `ALREADY_ASSIGNED` close the sheet and invalidate `queryKeys.availability.all()` (D3)
+- [x] 2.4 Cả khung saves with one `PATCH` `startTime: null, endTime: null`; widen `useUpdateAvailabilityWindow`, delete `useResetAvailabilityToWholeKhung`, update the sheet's doc comment (D4)
 
 ## 3. Verify
 
-- [ ] 3.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean (no `pnpm build` while the dev server runs)
+- [x] 3.1 `pnpm exec tsc --noEmit` and `pnpm lint` clean (no `pnpm build` while the dev server runs)
 - [ ] 3.2 Run `spec-reviewer` and `code-reviewer`; fix findings; record them in `review.md`
 
 ## 4. Manual QA (DEV, re-seeded after backend #73; backend `develop` with #76)
